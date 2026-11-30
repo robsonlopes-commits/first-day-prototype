@@ -32,14 +32,14 @@ import '../../sections/explorations/sesame/sesame.css';
 // generic phrases, never a word about the product; no character on a call to action; Meet The Gang to scale; legal notice), the street scene under the buy box, the Limited Edition strip.
 // A DUPLICATE of /products/the-no-junk-toddlers-multivitamin (the NEW PDP template, src/data/pdp/toddlersMultivitamin.js, rendered like src/pages/ProductNew.jsx) made a Sesame Street
 // edition with the playbook of the skill `sesamestreetize`. Header and footer untouched. Rules: every picture or video slot stays a FILE (the live one, or one generated with the real
-// Sesame bottle of this page, Big Bird on the label); the library SVGs only sit on top (stickers, <Stick>) or live in new sections; only Sofia Pro; no shadows; headings with a small
+// Sesame bottle of this page, Elmo on the label); the library SVGs only sit on top (stickers, <Stick>) or live in new sections; only Sofia Pro; no shadows; headings with a small
 // play on the show; every line of a character tied to the product. The new template already has flat waves and its own rhythm, so only colors and the pieces below change.
 const BOTTLE_MULTI_SQ = '/assets/sesame/bottle-multi-square.jpg';
 
 // ---------- the gallery: the live slides (files). 0 = the Sesame bottle of the owner, 1 and 2 get a sticker, 5, 7 and 8 are generated ----------
 const IM = BASE.main.PRODUCT.images;
 const IMAGES = IM.map((im, i) => {
-  if (i === 0) return { ...im, src: BOTTLE_MULTI_SQ, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Big Bird on the label.' };
+  if (i === 0) return { ...im, src: BOTTLE_MULTI_SQ, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Elmo on the label.' };
   if (i === 1) return { ...im, overlay: <OvNutrients /> };
   if (i === 2) return { ...im, overlay: <OvDesigned /> };
   if (i === 5) return { ...im, src: '/assets/custom/ssm-why.jpg', overlay: <OvWhyMulti /> };

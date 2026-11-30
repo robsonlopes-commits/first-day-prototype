@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import SiteLink from '../layout/SiteLink.jsx';
 import { useCart } from '../layout/CartContext.jsx';
+import { useAddOn } from '../components/upsell/AddOnContext.jsx';
 import AccordionTab from '../components/AccordionTab.jsx';
 import { openIngredients } from '../components/IngredientsPopup.jsx';
 import { JudgeMePreviewBadge } from './JudgeMeReviewWidget.jsx';
@@ -289,14 +290,20 @@ export default function MainProductLegacy() {
   const sum = useMemo(() => priceSummary(kind, qty), [kind, qty]);
   const opt = BUY_BOX.options.find((o) => o.kind === kind);
 
+  const addOn = useAddOn(); // the production add-on dialog: only on the PDPs wrapped in AddOnProvider (not on the explorations)
   const addToCart = () => {
     const item = { handle: PDP_PRODUCT.handle, title: PDP_PRODUCT.title, image: PDP_PRODUCT.media[1].src, price: PDP_PRODUCT.variants[0].price };
-    for (let i = 0; i < qty; i += 1) cart?.addLine?.(item, kind === 'subscription');
-    main.onAddToCart?.({ qty, kind }); // opt-in (explorations): a page can react to the click (for example a celebration)
-    cart?.openCart?.();
-    setAdded(true);
-    clearTimeout(addedTimer.current);
-    addedTimer.current = setTimeout(() => setAdded(false), 2500);
+    // commit adds the product of the PDP; options.keepCartClosed lets the add-on dialog add its cards first and open the cart itself
+    const commit = (options = {}) => {
+      for (let i = 0; i < qty; i += 1) cart?.addLine?.(item, kind === 'subscription');
+      main.onAddToCart?.({ qty, kind }); // opt-in (explorations): a page can react to the click (for example a celebration)
+      if (!options.keepCartClosed) cart?.openCart?.();
+      setAdded(true);
+      clearTimeout(addedTimer.current);
+      addedTimer.current = setTimeout(() => setAdded(false), 2500);
+    };
+    if (addOn?.request({ handle: PDP_PRODUCT.handle, monthly: kind === 'subscription', commit })) return;
+    commit();
   };
   useEffect(() => () => clearTimeout(addedTimer.current), []);
 

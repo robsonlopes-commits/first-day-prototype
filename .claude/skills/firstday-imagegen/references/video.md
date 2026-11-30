@@ -1,3 +1,6 @@
+# UPDATE 2026-11-25: Veo 3.1 Lite is RETIRED from the Gemini API ("model not found"; the key lists no Veo model)
+`tools/generate-video.mjs` now calls **Gemini Omni 1.2 Flash** through the Interactions API (`POST /v1beta/interactions`, `input` = [image, text], `response_format` = `{ type: 'video', duration: '4s', resolution: '360p', aspect_ratio: '16:9' }`, the video comes back as base64 in `steps[]`). Lowest setting is **360p, about $0.023 per second** (720p about $0.07; durations 3 to 15 s). Same CLI (`--image`, `--seconds 3..15`, `--out`). Still no audio switch: `tools/stitch-video.swift` (`trim`, 640x352 for 16:9) drops the audio track; Omni clips have no black bars, the 4 px trim is harmless. The rule "never Omni unless the owner asks" is replaced by "Omni is the only video model now; ask the owner before 720p or longer clips". First use: the two Sesame landing hero videos (4 clips of 4 s each, about $0.74 for the 8 clips, key frames about $0.25 more); prompts in `src/data/btsVideos.js`.
+
 # Video (owner rules, 2026-10-17): always the cheapest model, never audio, 10 to 15 seconds
 
 Moved out of SKILL.md on 2026-11-11 (video is rarely needed). Same rules as before.

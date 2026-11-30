@@ -1,0 +1,26 @@
+/* The Sesame Street announcement bar (SesameAnnouncement.jsx). No shadows, only Sofia Pro. */
+body.ss-home-bar #shopify-section-announcement > .sale-announcement-bar { display: none; }
+.ss-ann { position: relative; z-index: 30; width: 100%; }
+.ss-ann__btn { position: relative; display: block; width: 100%; height: 46px; padding: 0; border: 0; overflow: hidden; background: linear-gradient(180deg, #a9dcf7 0%, #d2eefc 100%); color: #1f3a70; cursor: pointer; font-family: 'sofia-pro', sans-serif; }
+.ss-ann__sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ss-ann__cloud { position: absolute; display: block; max-width: none; height: auto; user-select: none; animation: ss-ann-cloud var(--cd, 40s) ease-in-out infinite alternate; }
+.ss-ann__cloud--1 { left: 8%; top: 10%; width: 64px; --cd: 44s; --ca: 40px; }
+.ss-ann__cloud--2 { left: 62%; top: 24%; width: 52px; --cd: 36s; --ca: -34px; animation-delay: -12s; }
+.ss-ann__cloud--3 { left: 86%; top: 8%; width: 58px; --cd: 50s; --ca: 28px; animation-delay: -20s; }
+@keyframes ss-ann-cloud { from { transform: translateX(calc(var(--ca, 40px) * -1)); } to { transform: translateX(var(--ca, 40px)); } }
+.ss-ann__row { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px; height: 100%; padding: 0 20px; }
+.ss-ann__logo { display: block; width: 66px; height: auto; flex: none; user-select: none; }
+.ss-ann__text { font: 400 16px / 1 'sofia-pro', sans-serif; color: #1f3a70; white-space: nowrap; }
+.ss-ann__text strong { font-weight: 700; }
+.ss-ann__badge { display: inline-flex; align-items: center; padding: 5px 9px 6px; border-radius: 4px; background: #ffd83d; color: #1f3a70; font: 700 13px / 1 'sofia-pro', sans-serif; letter-spacing: 0.02em; white-space: nowrap; }
+.ss-ann__arrow { flex: none; color: #1f3a70; transition: transform 160ms ease; }
+.ss-ann__btn:hover .ss-ann__arrow, .ss-ann__btn:focus-visible .ss-ann__arrow { transform: translateX(3px); }
+@media (max-width: 749px) {
+  .ss-ann__btn { height: 44px; }
+  .ss-ann__row { gap: 10px; padding: 0 12px; }
+  .ss-ann__logo { width: 58px; }
+  .ss-ann__text { font-size: 15px; }
+  .ss-ann__arrow { display: none; }
+  .ss-ann__cloud--2 { left: 54%; } .ss-ann__cloud--3 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ss-ann__cloud, .ss-ann__arrow { animation: none !important; transition: none; } }

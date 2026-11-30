@@ -1,6 +1,6 @@
 import { Sticker, Layer } from './Stickers.jsx';
 
-// Stickers of the Toddlers' Multi exploration (/explorations/sesame-toddlers-multi). The bottle of this page has Big Bird on the label, so Big Bird leads. Same rules as Stickers.jsx, with the Sesame Workshop
+// Stickers of the Toddlers' Multi exploration (/explorations/sesame-toddlers-multi). The bottle of this page now has Elmo on the label (official bottle, 2026-11-25); the stickers still use Big Bird as the lead (to review). Same rules as Stickers.jsx, with the Sesame Workshop
 // guidelines: every line is a catchphrase or a generic phrase true to the character, never a word about the product (no bottle, vitamins, superfoods or dose in a mouth).
 // the pictures are files of the theme, the SVGs sit on top, every line is tied to the picture or the section. `Ov*` are full layers for the gallery slides (`overlay` of an image);
 // `St*` are fragments rendered by <Stick> (ss.jsx) inside the picture of a shared section.

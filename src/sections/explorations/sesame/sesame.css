@@ -323,7 +323,7 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 /* Real Wholesome as the first section under the buy box (the bundle page): no section above to tuck under */
 .ss-page .ss-wholesome--first { margin-top: 0; padding-top: var(--ss-pad); }
 
-/* ===== Behind the Science landing (/explorations/sesame-toddlers-bts): sections keep their own layout, the colors are set here and the seams between them are <Seam> ===== */
+/* ===== Behind the Science landings (/explorations/sesame-toddlers-bts and -probiotic-bts, edition files SesameBtsEdition.jsx): sections keep their own layout, the colors are set here and the seams between them are <Seam> ===== */
 .ss-page--bts #shopify-section-timeline_section_N69qEe .kids-timeline { background: #d6efff; }
 .ss-page--bts { background: #fff; } /* the transparent sections (sell-out notice, the second accordion, the reviews) show the page color: white, like the seams expect */
 
@@ -332,23 +332,15 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 .ss-page--bts .general-frontrow-brand-badge, .ss-page--bts .general-frontrow-brand-badge *, .ss-page--bts .sellout-alert-section, .ss-page--bts .sellout-alert-section * { font-family: 'sofia-pro', sans-serif !important; }
 .ss-page--bts [class*='pbfcm-comparison-title'] { font-family: 'sofia-pro', sans-serif !important; font-weight: 700 !important; }
 
-/* the 6 symptoms: white section, the icon of each symptom is a friend of the library (a head framed inside a round badge in the tone of the card) */
+/* the first accordion (symptoms or gut helpers): the icon of each card is the LIVE icon in a round badge in the tone of the card (a character next to a claim would be a character promoting a benefit) */
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion { border-radius: 22px !important; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__icon-badge { position: relative; overflow: hidden; border-radius: 50%; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__icon-badge img { position: absolute !important; max-width: none !important; height: auto !important; object-fit: fill !important; }
+.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__icon-badge { overflow: hidden; border-radius: 50%; }
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(1) .accordion-block__icon-badge { background: #efe6fb; }
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(2) .accordion-block__icon-badge { background: #fff1a8; }
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(3) .accordion-block__icon-badge { background: #d4f5df; }
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(4) .accordion-block__icon-badge { background: #ffe0ec; }
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(5) .accordion-block__icon-badge { background: #d6efff; }
 .ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(6) .accordion-block__icon-badge { background: #ffe2bf; }
-/* head framing (percent of the badge): Elmo, Cookie Monster, Grover, Big Bird, Ernie, Oscar */
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(1) .accordion-block__icon-badge img { width: 151%; left: -33%; top: 21%; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(2) .accordion-block__icon-badge img { width: 253%; left: -99%; top: 8%; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(3) .accordion-block__icon-badge img { width: 185%; left: -61%; top: 11%; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(4) .accordion-block__icon-badge img { width: 208%; left: -29%; top: 6%; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(5) .accordion-block__icon-badge img { width: 167%; left: -33%; top: 12.5%; }
-.ss-page--bts #shopify-section-accordion_block_driBft .accordion-block__accordion:nth-child(6) .accordion-block__icon-badge img { width: 139%; left: -12.5%; top: -4%; }
 
 /* the timeline: a sky section, white round cards, the only color is the yellow of the day badges; the Count at the title */
 .ss-page--bts #shopify-section-timeline_section_N69qEe .kids-timeline__card { border-radius: 28px; background: #fff; }
@@ -357,30 +349,17 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 .ss-page--bts #shopify-section-timeline_section_N69qEe .kids-timeline__heading-wrap > .ss-ov { z-index: 2; }
 @media (max-width: 749px) { .ss-page--bts #shopify-section-timeline_section_N69qEe .kids-timeline__heading-wrap > .ss-ov { display: none; } }
 
-/* hero of the Behind the Science landing: the CTA with Big Bird's head, a character badge on the review photo */
-.ss-page--bts .v1-hero-cta, .ss-page--bts .v1-hero-cta-mobile { position: relative; }
-.ss-page--bts .v1-hero-cta::before, .ss-page--bts .v1-hero-cta-mobile::before { content: ''; position: absolute; left: 16px; top: -20px; width: 62px; height: 60px; background: url('/assets/sesame/characters/bigbird-head.svg') center / 100% 100% no-repeat; pointer-events: none; transform-origin: 50% 100%; animation: ss-bird-bob 2.8s ease-in-out infinite; }
-.ss-page--bts .tc-card__avatar-wrap { position: relative; }
-.ss-page--bts .tc-card__avatar-wrap::after { content: ''; position: absolute; right: -10px; bottom: -6px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; background: #ffd400 url('/assets/sesame/characters/bigbird-head.svg') center 55% / 78% no-repeat; }
-
 /* the Clinicians' Choice band between two waves: the navy of the wave under it adds to its bottom, so the padding is moved to the top to center the text between the two wave edges */
 .ss-page--bts .general-frontrow-brand-badge { padding: 86px 0 14px !important; }
 @media (max-width: 749px) { .ss-page--bts .general-frontrow-brand-badge { padding: 56px 0 10px !important; } }
-@media (max-width: 749px) { .ss-page--bts .v1-hero-cta::before, .ss-page--bts .v1-hero-cta-mobile::before { left: 14px; top: -34px; width: 52px; height: 50px; } }
-/* the badge on the review photo: Cookie Monster (blue) on yellow, the head centered inside the 40px circle (the figure is 86px wide here, his head is the top third: offset -30px 9px) */
-.ss-page--bts .tc-card__avatar-wrap::after { background: #ffe27a url('/assets/sesame/characters/cookie-wave.svg') -30px 9px / 86px auto no-repeat; }
-/* the Sesame Street logo above the stars of the hero (a button: the ducks fall) */
+/* the hero has no character on the CTA or on the review photo (guidelines). The Sesame Street logo above the stars of the hero (a button: the ducks fall) */
 .ss-page--bts .ss-hero-logo { margin: 0 0 14px; line-height: 0; }
 .ss-page--bts .ss-hero-logo__btn { padding: 0; border: 0; background: none; cursor: pointer; transition: transform 140ms ease; }
 .ss-page--bts .ss-hero-logo__btn:hover { transform: scale(1.04); }
 .ss-page--bts .ss-hero-logo__btn img { width: 124px; height: auto; display: block; }
 @media (max-width: 749px) { .ss-page--bts .ss-hero-logo__btn img { width: 104px; } }
 
-/* the hero picture is a placeholder for now: a square that holds the video script (HeroScript in the page) */
-.ss-page--bts .v1-hero-image-placeholder { width: 100%; max-width: 600px; aspect-ratio: 1 / 1; height: auto; min-height: 0; margin: 0 auto; display: block; padding: 18px 20px; box-sizing: border-box; overflow-y: auto; border: 3px dashed #9ccdf5; border-radius: 16px; background: #eaf5ff; color: #1f3a70; text-align: left; }
-.ss-page--bts .ss-script h3 { margin: 0 0 8px; font: 700 15px/1.2 var(--ss-font); }
-.ss-page--bts .ss-script p { margin: 0 0 7px; font: 500 12.5px/1.4 var(--ss-font); }
-.ss-page--bts .ss-script b { font-weight: 700; }
+/* the hero video (placeholder slot): see src/pages/explorations/btsVideo.css */
 
 /* ===== Sesame Workshop guidelines (2026-11-13), applied to the Toddlers' Probiotic page ===== */
 /* the Add To Cart button has no character on it (a character may not give a call to action) */
@@ -397,6 +376,7 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 .ss-wholesome--plain .ss-wholesome__icon { position: static; width: auto; height: 64px; margin: 0 auto 2px; }
 .ss-wholesome--plain .ss-wholesome__icon svg { height: 100%; width: auto; max-width: 100%; overflow: visible; }
 .ss-count-wrap--plain .ss-count__inner { grid-template-columns: 1fr; }
+.ss-count-wrap .ss-h2 { text-wrap: balance; } /* no lone last word on a phone */
 .ss-count-wrap--plain .ss-count__main { padding-bottom: 30px; }
 /* legal notice required on every Sesame Street material */
 .ss-legal { margin: 0; padding: 18px 20px 28px; background: #fff; color: #5b6b82; font: 400 12px/1.5 var(--ss-font); text-align: center; }

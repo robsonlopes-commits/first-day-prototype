@@ -38,7 +38,8 @@ function accordionProps(sec, c) {
   };
 }
 
-export default function LandingBTS({ audience = 'kde' }) {
+// `ex`: opt-in slots of the explorations, passed to the buy box (slotAfterQty: the "Choose The Edition" picker)
+export default function LandingBTS({ audience = 'kde', ex }) {
   usePageClass('template-page lp-BTS-master');
   const c = LANDING[audience] || LANDING.kde;
   const P = c.product;
@@ -90,7 +91,7 @@ export default function LandingBTS({ audience = 'kde' }) {
       <FrontrowBrandBand id={T.custom_liquid_rkHyT8.id} />
       <AccordionBlock {...accordionProps(T.accordion_block_driBft, c.accordion1)} />
       {c.science && <TempScienceModule id={sciSec.id} settings={withCss(sciSec, { heading: c.science.heading })} blocks={sciBlocks} />}
-      <StandaloneProduct id={spSec.id} settings={withCss(spSec)} blocks={spSec.blocks} product={P} />
+      <StandaloneProduct id={spSec.id} settings={withCss(spSec)} blocks={spSec.blocks} product={P} ex={ex} />
       <TempSelloutNotice id={sellSec.id} settings={sellSec.settings} />
       {c.timeline && (
         <TimelineSection id={tlSec.id}
@@ -103,7 +104,7 @@ export default function LandingBTS({ audience = 'kde' }) {
           blocks={c.benefits.cards.map((it, i) => ({ id: `b-${i}`, settings: { ...benefitProto, icon: sh(it.icon), icon_pos: it.pos, title: it.title, text: it.text } }))} />
       )}
       <AccordionBlock {...accordionProps(T.accordion_block_QpghhN, c.accordion2)} />
-      <PbfcmComparisonTable {...COMPARISON_LP} />
+      <PbfcmComparisonTable {...COMPARISON_LP} settings={{ ...COMPARISON_LP.settings, ...(c.compareLabel ? { onetime_label: c.compareLabel } : {}) }} />
       {c.clinicianReviews && <FrontrowmdCliniciansReviews id={T.frontrowmd_clinicians_reviews_z8btGd.id} settings={{ ...FRONTROWMD_PDP_NEW.settings, ...T.frontrowmd_clinicians_reviews_z8btGd.settings }} />}
       <Apps id={T['1771530273b0a25f6d'].id} settings={T['1771530273b0a25f6d'].settings} customCss={[]} reviews={reviews} productTitle={P.title} />
       <TempReploHero id={lastSec.id} settings={last} blocks={[]} video={c.founder.video && extImg(c.founder.video)} mobileVideo={c.founder.mobileVideo && extImg(c.founder.mobileVideo)} />

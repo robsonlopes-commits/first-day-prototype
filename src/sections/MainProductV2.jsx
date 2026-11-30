@@ -4,6 +4,7 @@ import Img from '../components/Img.jsx';
 import { openIngredients } from '../components/IngredientsPopup.jsx';
 import { getIngredients } from '../data/ingredients.js';
 import { useCart } from '../layout/CartContext.jsx';
+import { useAddOn } from '../components/upsell/AddOnContext.jsx';
 import FrontrowBadge from './FrontrowBadge.jsx';
 import { JudgeMePreviewBadge } from './JudgeMeReviewWidget.jsx';
 import { usePdpNew } from '../lib/pdpData.jsx'; // the data of the product (Kids' Multi by default, see src/lib/pdpData.jsx)
@@ -244,12 +245,18 @@ function PurchaseContent() {
   const onSale = saving > 0.004;
   const sd = SAVINGS_DISPLAY;
 
+  const addOn = useAddOn(); // the production add-on dialog: only on the PDPs wrapped in AddOnProvider (not on the explorations)
   const addToCart = () => {
     const line = { handle: PRODUCT.handle, title: PRODUCT_TITLE, image: PRODUCT.cartImage || PRODUCT.images[1].src, price: PRODUCT.price * 100 }; // cartImage: opt-in (explorations)
-    cart.addLine(line, monthly);
-    if (qty > 1) cart.changeQty(`${PRODUCT.handle}:${monthly ? 'sub' : 'otp'}`, qty - 1);
-    cart.openCart();
-    ex.onAddToCart?.(); // opt-in (explorations)
+    // commit adds the product of the PDP; options.keepCartClosed lets the add-on dialog add its cards first and open the cart itself
+    const commit = (options = {}) => {
+      cart.addLine(line, monthly);
+      if (qty > 1) cart.changeQty(`${PRODUCT.handle}:${monthly ? 'sub' : 'otp'}`, qty - 1);
+      if (!options.keepCartClosed) cart.openCart();
+      ex.onAddToCart?.(); // opt-in (explorations)
+    };
+    if (addOn?.request({ handle: PRODUCT.handle, monthly, commit })) return;
+    commit();
   };
   const onQtyKey = (e) => {
     const k = e.key;

@@ -18,7 +18,12 @@ const PHOTO_M = { src: '/assets/custom/ss-park-inside-mobile-v2.webp', sky: '#5c
 const isPhone = () => window.matchMedia('(max-width: 749px)').matches;
 const SCENE = { w: 958, h: 327 };
 const RUNWAY = 6.4; // screen heights of scroll
-const A_END = 0.3; const B_END = 0.5; const C_END = 0.58; const D_END = 0.82; // the phases (see above)
+// the phases (see above) as fractions of the scroll. Wide screens: A 1.6, B 1.1, C 0.4, D 1.3 and 1.0 of rest, in screens of scroll (runway 6.4, so 5.4 screens of scroll)
+const PH_D = { A_END: 0.3, B_END: 0.5, C_START: 0.49, C_END: 0.58, D_END: 0.82 };
+// Phones (owner, 2026-11-25: the scene was too long): about 22 percent less scroll, nothing removed. Runway 5.2 (4.2 screens of scroll): A 1.4, B 0.8 (the sky is the emptiest part), C 0.35 that
+// starts before the sky has finished rising, D 1.1 and 0.55 of rest. The characters' hops follow the pan (pa), so they still finish all their hops. The CSS twin of RUNWAY_M is --ss-park-runway-m.
+const RUNWAY_M = 5.2;
+const PH_M = { A_END: 0.333, B_END: 0.524, C_START: 0.484, C_END: 0.607, D_END: 0.869 };
 const CX_START = 150; // phone: where the camera looks at the start of the pan (clamped to the scene)
 const CX_START_D = 560; const CX_PAN_END_D = 330; // on desktop the camera starts further right (Elmo, the bridge and the lamp) and 'walks' left to the rest of the gang
 const CX_PAN_END_M = 410; // on a phone the pan goes a little further right, so that all of Elmo is on screen before the camera tilts up to the sky
@@ -124,6 +129,8 @@ export default function ParkScroll() {
       document.body.classList.toggle('ss-in-park', r.top < vh && r.bottom > 0);
       const runway = Math.max(1, r.height - vh);
       const P = still ? 0 : clamp(-r.top / runway, 0, 1);
+      const phone = vw < 750;
+      const { A_END, B_END, C_START, C_END, D_END } = phone ? PH_M : PH_D;
       const pa = clamp(P / A_END, 0, 1); // pan progress
       const tB = ease(clamp((P - A_END) / (B_END - A_END), 0, 1)); // tilt up and zoom into the sky
 
@@ -131,7 +138,6 @@ export default function ParkScroll() {
       const z0 = Math.max(vw / SCENE.w, vh / SCENE.h);
       const z = z0 * (1 + (TILT_ZOOM - 1) * tB);
       const half0 = vw / (2 * z0);
-      const phone = vw < 750;
       const camA = phone ? CX_START : CX_START_D; const camB = phone ? CX_PAN_END_M : CX_PAN_END_D;
       const cxStart = clamp(camA, half0, SCENE.w - half0);
       const cx = clamp(lerp(camA, camB, ease(pa)), half0, SCENE.w - half0);
@@ -167,7 +173,7 @@ export default function ParkScroll() {
       if (ph) {
         const M = isPhone() ? PHOTO_M : PHOTO;
         sec.style.setProperty('--ss-park-sky', M.sky);
-        const fade = clamp((P - B_END + 0.01) / (C_END - B_END), 0, 1);
+        const fade = clamp((P - C_START) / (C_END - C_START), 0, 1);
         const out = ease(clamp((P - C_END) / (D_END - C_END), 0, 1));
         ph.style.opacity = String(fade);
         ph.style.visibility = fade > 0 ? 'visible' : 'hidden';
@@ -191,7 +197,7 @@ export default function ParkScroll() {
 
   const cls = (l) => `ss-park__layer${l.tw ? ` ss-park__tw${l.tw.spin ? ' is-star' : ''}` : ''}${l.cloud ? ' ss-park__cloud' : ''}${l.deep ? ' ss-park__deep' : ''}`;
   return (
-    <section ref={section} className={`ss-park${still ? ' is-still' : ''}`} style={still ? undefined : { '--ss-park-runway': RUNWAY, '--ss-park-sky': PHOTO.sky }} aria-label="A Sesame Street park. Keep scrolling to look up at the sky and find a family on a bench.">
+    <section ref={section} className={`ss-park${still ? ' is-still' : ''}`} style={still ? undefined : { '--ss-park-runway': RUNWAY, '--ss-park-runway-m': RUNWAY_M, '--ss-park-sky': PHOTO.sky }} aria-label="A Sesame Street park. Keep scrolling to look up at the sky and find a family on a bench.">
       {/* the flat wave of the Sesame pages where the buy box (white) meets the scene, instead of a straight line. It belongs to the top of the runway, so it scrolls away once the stage sticks */}
       {still ? null : <div className="ss-park__wave" aria-hidden="true"><ModernWave position="bottom" color="#ffffff" containerBackground="transparent" /></div>}
       <div ref={stage} className="ss-park__stage">

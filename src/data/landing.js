@@ -300,7 +300,73 @@ trmv.reviews = {
 };
 trmv.clinicianReviews = false;
 
+// ---- trpb: Toddlers' 3-in-1 Pre+ Post+ Probiotic. THERE IS NO LIVE Behind the Science page for this product (checked on the sitemap, 2026-11-25), so this entry is the same template
+// (page.lp-BTS-master) filled ONLY with the live words of /products/toddlers-3-in-1-probiotic (the section texts, the ingredient notes, the Judge.me reviews, the gallery files) and the shared
+// live blocks (founder, trust, comparison). Everything that is a headline or a sub heading here is marketing copy written for the exploration: pending the owner's review. No timeline and no
+// percent cards: the live probiotic page has no time based result and no survey percentages, and none was invented. ----
+const TRPB_GALLERY = [
+  ['toddlers-prob.png', 'First Day Toddlers Pre + Post Probiotic'], ['trtb_3_-_Features_-_Toddlers_Tribiotics_result.webp', 'promote gut health'], ['trtb4_-_Gummies_Nutrients_-_Toddlers_Tribiotics_result.webp', 'probiotics'],
+  ['ingredients-trtb.webp', 'supplement label'], ['trtb5_-_Benefits_-_Toddlers_Tribiotics_result.webp', 'immunity support'], ['trtb6_-_Nutrition_-_Toddlers_Tribiotics_result.webp', "Nourish Your Toddler's Gut with 3 Powerful Strains"],
+  ['trtb7_-_Benefits_-_Toddlers_Tribiotics_result.webp', 'no fillers'], ['trtb8_-_3_features_-_Toddlers_Tribiotics_result.webp', 'healthier poops'], ['trtb_10_-_Why_First_Day__-_Toddlers_Tribiotics_result.webp', 'Why First Day?'],
+  ['trtb11_-_Social_Proof_-_Toddlers_Tribiotics_result.webp', '1 million customers'], ['trtb_2_-_Lifestyle_Image_-_Toddlers_Tribiotics_result.webp', 'bottle on table'], ['trtb_12_-_Back_Panel_-_Toddlers_Tribiotics_result.webp', 'back of bottle'],
+];
+const trpb = {
+  hero: {
+    starsText: heroCommon.starsText,
+    cta: 'Start Healthy Habits Today',
+    creator: { avatar: '', name: 'Kayla Martin', quote: '<p>Child enjoys the taste of the gummies &amp; looks forward to taking them each day.</p>' }, // a live review of the product page
+    headline: 'The [Gentle 3\u2060-\u2060In\u2060-\u20601 Gummy] For Softer, Easier\u2060-\u2060To\u2060-\u2060Pass\u00a0Stools',
+    description: '<p>Potty problems aren’t just a training issue, they’re often a gut issue. Helping your toddler’s gut grow healthy, strong, and balanced is one of the best things you can do for their digestion, behavior, immunity, and confidence.</p>',
+    image: 'trtb_2_-_Lifestyle_Image_-_Toddlers_Tribiotics_result.webp', mobileImage: 'trtb_2_-_Lifestyle_Image_-_Toddlers_Tribiotics_result.webp', mobileImageFullWidth: true,
+  },
+  accordion1: {
+    heading: 'Three Gut Helpers In One Yummy Daily Gummy',
+    image: '7_352cdc12-6973-4bf6-b201-7df3c284dd88.png', imgPos: '50% 50%', imgW: 1080, imgH: 1080,
+    items: [
+      { icon: 'old-icon-microscope.avif', pos: '49.121% 49.121%', title: 'Probiotic', body: '<p>Bacillus coagulans SNZ 1969® is designed to survive the trip through the stomach and all the way to the intestines, where it can germinate and flourish. These probiotics help aid in overall immune health.</p>' },
+      { icon: 'icon-broccoli.avif', pos: '49.121% 56.445%', title: 'Prebiotic', body: '<p>Livaux® is made from whole fruit golden kiwi powder. It helps increase the probiotics in the microbiome, and helps improve gut transit, fecal bulking and mucus production.</p>' },
+      { icon: 'old-icon-atom-chemistry.avif', pos: '50.684% 51.66%', title: 'Postbiotic', body: '<p>Heat-treated Bifidobacterium lactis helps maintain a healthy immune response via stimulating health markers.</p>' },
+    ],
+  },
+  accordion2: {
+    heading: 'Raising the Bar on Toddler Gut Health',
+    image: '6_dcab81b5-2b73-4f1a-ac77-6fc56a8f2dd6.png', imgPos: '50% 50%', imgW: 1080, imgH: 1080,
+    items: [
+      { icon: 'icon-jenga-blocks.avif', pos: '48.535% 50%', title: 'Designed Just For Toddlers', body: '<p>Toddlers’ digestive systems are still developing, and their gut bacteria can easily become imbalanced, contributing to irregular or uncomfortable stools. Our 3-in-1 Pre+ Post+ Probiotic supports the gut in multiple ways, adding beneficial bacteria, feeding those bacteria, and providing calming compounds they produce.</p>' },
+      { icon: 'icon-immunity.avif', pos: '50.098% 47.656%', title: 'Safe For Daily Use', body: '<p>A yummy daily gummy designed for long-term gut support can be a gentler option that works with the digestive system instead of forcing a bowel movement.</p>' },
+      { icon: 'Rivo-Icon-Checkmark.svg', alt: 'A blue circle with a white check mark in the center, surrounded by a scalloped edge, resembling a verification badge.', title: 'Clean Label Project® Purity Award', body: '<p>Our products were independently tested by Clean Label Project® for harmful chemicals like heavy metals, pesticides, and plasticizers, exceeding typical industry practices.</p>' },
+    ],
+  },
+  founder: { headline: 'From our Founder', description: FOUNDER_DESC, cta: 'Try Now', image: 'founder-alice.png' },
+};
+trpb.product = {
+  ...productCommon, price: 49, savingsPerBottle: 19.6, handle: 'toddlers-3-in-1-probiotic', title: "Toddlers' 3-in-1 Pre+ Post+ Probiotic", activeTab: 0, reviewsBadge: '256 reviews', rating: 4.75,
+  vanity: 'Gentle 3\u2060-\u2060in\u2060-\u20601 Gummy For [Softer, Easier\u2060-\u2060To\u2060-\u2060Pass\u00a0Stools]',
+  intro: '<p>Potty problems aren’t just a training issue, they’re often a gut issue. Helping your toddler’s gut grow healthy, strong, and balanced is one of the best things you can do for their digestion, behavior, immunity, and confidence.<br>\n<br>\n<strong>Flavor: Golden Kiwi</strong></p>',
+  benefits: [], // the live probiotic page has no survey percentages
+  tabs: [{ label: "Toddlers'", href: '/products/toddlers-3-in-1-probiotic' }, { label: "Kids'", href: '/products/kids-belly-biotic' }, { label: "Teens'", href: '/products/teens-gut-sustainer' }],
+  gallery: TRPB_GALLERY,
+  ingredientsHtml: getIngredients('toddlers-3-in-1-probiotic').html,
+  factsImage: 'ingredients-trtb.webp', factsPos: '50% 50%', subscriptionHtml: SUBSCRIPTION_HTML,
+  crossAge: 'This Product is For Toddlers Ages <b>2 - 3</b>',
+  cross: [{ title: 'Kids', subtitle: 'Ages 4 - 12', href: '/products/kids-belly-biotic' }, { title: 'Teens', subtitle: 'Ages 13 - 17', href: '/products/teens-gut-sustainer' }],
+};
+trpb.reviews = {
+  rating: '4.75', count: '256 reviews',
+  summary: 'Customers praised this gummy probiotic for delivering impressive digestive health results. One parent reported their daughter is now "off all prescription medications" after struggling with constipation. Kids love the "delicious" taste and eagerly take them daily. Parents appreciate the easy administration and effectiveness.',
+  highlights: ['“Off all prescription medications, able to pass stool regularly without any pain!”', '“She LOVES these and would eat more than two if she could!”', '“They are delicious. Really easy to take daily.”'],
+  items: [
+    star5({ name: 'Tabby', date: '11/07/2026', title: 'Fixed gut of autistic grandchild', body: 'I buy the probiotics for my autistic grandson who was having problems with daily bowel movements. Within a week of starting these pre/probiotcs, his digestive system straightened out and he no longer has any issues! Definitely recommend this product!' }),
+    star5({ name: 'Kayla Martin', date: '10/12/2026', title: 'Child enjoys the taste of the gummies & looks', body: 'Child enjoys the taste of the gummies & looks forward to taking them each day.' }),
+    star5({ name: 'Anonymous', date: '10/10/2026', title: 'awesome! great wway to get in my kitchen', body: 'awesome! great way to get in my kitchen probiotic gut health' }),
+    star5({ name: 'Anonymous', date: '10/05/2026', title: 'No junk!', body: 'My kids love them! No junk vitamin that actually taste great!' }),
+    star5({ name: 'Anonymous', date: '09/30/2026', title: 'Love this product for my kids!! I know the', body: 'Love this product for my kids!! I know the nutrition gaps (if any) will definitely be filled! Highly recommend!' }),
+  ],
+};
+trpb.clinicianReviews = false;
+trpb.compareLabel = 'Other Probiotics'; // the comparison table says "Other Multis" on the other pages
+
 //@@MORE@@
 
-export const LANDING = { kde, tdk, trmv };
+export const LANDING = { kde, tdk, trmv, trpb };
 export { TRUST_LP, COMPARISON_LP };

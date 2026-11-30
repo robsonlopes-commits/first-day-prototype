@@ -81,3 +81,9 @@ body.ss-in-street .ss-mascot, body.ss-in-street .ss-tango { opacity: 0; visibili
 
 /* the stage is as tall as the LARGEST viewport (lvh), so it never changes size when the browser bar of a phone shows or hides. The hint is lifted by the height of that bar so it is never under it. */
 .ss-street__hint { bottom: calc(28px + 100lvh - 100svh); }
+
+/* phones: a shorter runway (about 19 percent less scroll), the phases are rescaled in StreetScroll.jsx (A_END_M, TB_END_M) */
+@media (max-width: 749px) {
+  .ss-street { height: calc(var(--ss-street-runway-m, var(--ss-street-runway, 5)) * 100vh); height: calc(var(--ss-street-runway-m, var(--ss-street-runway, 5)) * 100lvh); }
+  .ss-street.is-still { height: auto; }
+}

@@ -13,6 +13,7 @@ import Apps from '../sections/Apps.jsx';
 import CustomLiquid from '../sections/CustomLiquid.jsx';
 import { PdpLegacyContext } from '../lib/pdpData.jsx';
 import { KIDS_LEGACY_PAGE } from '../data/pdp/defaults.js';
+import { AddOnProvider } from '../components/upsell/AddOnContext.jsx';
 
 // templates/product.unified-default.json: main-product + the enabled sections below it (disabled ones are not rendered).
 // Per-section aspect ratios of lazy "adapt" images (theme reads image.aspect_ratio from the file metadata).
@@ -36,13 +37,15 @@ const renderSection = (sec, { FRONTROW, main }) => {
   }
 };
 
-export default function ProductLegacy({ page = KIDS_LEGACY_PAGE }) {
+// addOnDialog: the production dialog that opens on Add To Cart (components/upsell); only the real PDP routes pass it, the explorations do not.
+export default function ProductLegacy({ page = KIDS_LEGACY_PAGE, addOnDialog = false }) {
   usePageClass('template-product unified-default');
-  return (
+  const body = (
     <PdpLegacyContext.Provider value={page.main}>
       <MainProductLegacy />
       {page.SECTIONS.map((sec) => renderSection(sec, page))}
       <IngredientsPopup />
     </PdpLegacyContext.Provider>
   );
+  return addOnDialog ? <AddOnProvider>{body}</AddOnProvider> : body;
 }

@@ -15,10 +15,12 @@ const MixedBundleBuilderQuizV1 = lazy(() => import('./pages/explorations/MixedBu
 const MixedBundleBuilderQuizV13 = lazy(() => import('./pages/explorations/MixedBundleBuilderQuizV13.jsx'));
 const MixedBundleBuilderQuizV12 = lazy(() => import('./pages/explorations/MixedBundleBuilderQuizV12.jsx'));
 const MixedBundleBuilderQuizV2 = lazy(() => import('./pages/explorations/MixedBundleBuilderQuizV2.jsx'));
+const SesameHome = lazy(() => import('./pages/explorations/SesameHome.jsx'));
 const SesameToddlersProbiotic = lazy(() => import('./pages/explorations/SesameToddlersProbiotic.jsx'));
 const SesameToddlersMulti = lazy(() => import('./pages/explorations/SesameToddlersMulti.jsx'));
 const SesameToddlersBundle = lazy(() => import('./pages/explorations/SesameToddlersBundle.jsx'));
 const SesameToddlersBts = lazy(() => import('./pages/explorations/SesameToddlersBts.jsx'));
+const SesameToddlersProbioticBts = lazy(() => import('./pages/explorations/SesameToddlersProbioticBts.jsx'));
 const FamilyBoxBuilder = lazy(() => import('./pages/explorations/FamilyBoxBuilder.jsx'));
 const ProductToddlersMultivitamin = lazy(() => import('./pages/pdp/ProductToddlersMultivitamin.jsx'));
 const ProductToddlersProbiotic = lazy(() => import('./pages/pdp/ProductToddlersProbiotic.jsx'));
@@ -41,8 +43,8 @@ export default function App() {
               <Suspense fallback={null}>
                 <Routes>
                   <Route path="/" element={<Home />} />
-                  <Route path="/products/kids-calming-magnesium" element={<ProductLegacy />} />
-                  <Route path="/products/kids-enrichment-vitamin" element={<ProductNew />} />
+                  <Route path="/products/kids-calming-magnesium" element={<ProductLegacy addOnDialog />} />
+                  <Route path="/products/kids-enrichment-vitamin" element={<ProductNew addOnDialog />} />
                   <Route path="/products/the-no-junk-toddlers-multivitamin" element={<ProductToddlersMultivitamin />} />
                   <Route path="/products/toddlers-3-in-1-probiotic" element={<ProductToddlersProbiotic />} />
                   <Route path="/products/toddler-tlc-starter-pack" element={<ProductToddlerTlcStarterPack />} />
@@ -58,9 +60,11 @@ export default function App() {
                   <Route path="/explorations/mixed-bundle-builder-quiz-v1-3" element={<MixedBundleBuilderQuizV13 />} />
                   <Route path="/explorations/mixed-bundle-builder-quiz-v1-2" element={<MixedBundleBuilderQuizV12 />} />
                   <Route path="/explorations/mixed-bundle-builder-quiz-v2" element={<MixedBundleBuilderQuizV2 />} />
+                  <Route path="/explorations/sesame-home" element={<SesameHome />} />
                   <Route path="/explorations/sesame-toddlers-probiotic" element={<SesameToddlersProbiotic />} />
                   <Route path="/explorations/sesame-toddlers-multi" element={<SesameToddlersMulti />} />
                   <Route path="/explorations/sesame-toddlers-bts" element={<SesameToddlersBts />} />
+                  <Route path="/explorations/sesame-toddlers-probiotic-bts" element={<SesameToddlersProbioticBts />} />
                   <Route path="/explorations/sesame-toddlers-bundle" element={<SesameToddlersBundle />} />
                   <Route path="/explorations/family-box-builder" element={<FamilyBoxBuilder />} />
                   <Route path="/pages/sale" element={<Sale />} />

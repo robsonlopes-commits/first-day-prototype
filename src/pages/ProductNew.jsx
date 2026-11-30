@@ -17,11 +17,13 @@ import TempHero from '../sections/TempHero.jsx';
 import CustomLiquid from '../sections/CustomLiquid.jsx';
 import { PdpNewContext } from '../lib/pdpData.jsx';
 import { KIDS_NEW_PAGE } from '../data/pdp/defaults.js';
+import { AddOnProvider } from '../components/upsell/AddOnContext.jsx';
 
 // templates/product.uniified-default-v2.json (production body class has the "uniified" typo). Sections in template order.
-export default function ProductNew({ page = KIDS_NEW_PAGE }) {
+// addOnDialog: the production dialog that opens on Add To Cart (components/upsell); only the real PDP routes pass it, the explorations do not.
+export default function ProductNew({ page = KIDS_NEW_PAGE, addOnDialog = false }) {
   usePageClass('template-product uniified-default-v2');
-  return (
+  const body = (
     <PdpNewContext.Provider value={page.main}>
       <MainProductV2 />
       <FdPdpJumpNav {...page.JUMP_NAV} />
@@ -44,4 +46,5 @@ export default function ProductNew({ page = KIDS_NEW_PAGE }) {
       <IngredientsPopup />
     </PdpNewContext.Provider>
   );
+  return addOnDialog ? <AddOnProvider>{body}</AddOnProvider> : body;
 }

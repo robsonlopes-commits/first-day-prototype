@@ -63,7 +63,7 @@ const GANG = [
   ['cookie-eat', 'Cookie Monster', 'Me love cookies! Om nom nom!'],
 ];
 
-// the headings (marketing only; a rewrite with a play on the show, not a prefix; the claim words are kept). The two bottles are a pair: Big Bird and Elmo are on the labels.
+// the headings (marketing only; a rewrite with a play on the show, not a prefix; the claim words are kept). The two bottles are a pair: Elmo (Multi) and Cookie Monster (Probiotic) are on the labels.
 const SECTIONS = [
   custom('ss-street', () => <StreetScroll wide copy={STREET_COPY} pictures={STREET_PICS} />), // right under the buy box: the street scene that moves with the scroll and zooms into a window (StreetScroll.jsx)
   custom('ss-street-seam', () => <Seam from={MINT} to="transparent" flip className="ss-seam--up" />), // the mint wave of the next section lies over the end of the picture of the inside

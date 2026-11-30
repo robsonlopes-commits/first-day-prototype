@@ -98,3 +98,9 @@ body.ss-in-park .ss-mascot, body.ss-in-park .ss-tango { opacity: 0; visibility: 
 
 /* the stage is as tall as the LARGEST viewport (lvh), so it never changes size when the browser bar of a phone shows or hides (the scene would jump and leave an empty strip). The hint is lifted by the height of that bar so it is never under it. */
 .ss-park__hint { bottom: calc(28px + 100lvh - 100svh); }
+
+/* phones: a shorter runway (about 22 percent less scroll), the phases are rescaled in ParkScroll.jsx (PH_M) */
+@media (max-width: 749px) {
+  .ss-park { height: calc(var(--ss-park-runway-m, var(--ss-park-runway, 5)) * 100vh); height: calc(var(--ss-park-runway-m, var(--ss-park-runway, 5)) * 100lvh); }
+  .ss-park.is-still { height: auto; }
+}

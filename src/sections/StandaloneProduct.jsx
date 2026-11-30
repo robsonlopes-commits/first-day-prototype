@@ -359,6 +359,7 @@ function PurchaseContent({ block, freqBlocks, savings, product, sid, onBeforeAdd
             })}
           </div>
         </div>
+        {ex.slotAfterQty /* opt-in (explorations): a node under the quantity cards, right above Add To Cart (the "Choose The Edition" picker) */}
       </div>
 
       {/* savings_display (move_cart_summary): [cta mount] ATC button, [wrapper] Subtotal row, [rows mount] gift line */}
@@ -413,7 +414,7 @@ function CollapsibleTab({ s, product }) {
   );
 }
 
-// `ex` = opt-in slots of the explorations: { slotInfoTop, slotQtyHeader({ qty }), onAddToCart }; a gallery entry may be [file, alt, overlay] and a file starting with '/' is used as is
+// `ex` = opt-in slots of the explorations: { slotInfoTop, slotQtyHeader({ qty }), slotAfterQty, onAddToCart }; a gallery entry may be [file, alt, overlay] and a file starting with '/' is used as is
 export default function StandaloneProduct({ id, settings: s, blocks = [], product, templateSuffix, onBeforeAdd, incrementalTiers = false, ex = {} }) {
   const sid = id;
   const active = blocks.filter((b) => !b.disabled);

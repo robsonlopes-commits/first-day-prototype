@@ -1,0 +1,68 @@
+/* The modal of the Limited Edition banner (LimitedModal.jsx). Desktop: a dialog. Phone: a bottom sheet. No shadows, only Sofia Pro. */
+body.ss-limm-open { overflow: hidden; }
+.ss-limm { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(31, 58, 112, 0.5); animation: ss-limm-fade 220ms ease both; font-family: 'sofia-pro', sans-serif; }
+.ss-limm__sheet { position: relative; width: min(1040px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: #fff; animation: ss-limm-pop 380ms cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+.ss-limm__handle { display: none; }
+.ss-limm__close { position: absolute; top: 14px; right: 14px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #1f3a70; color: #fff; cursor: pointer; }
+.ss-limm__close:hover, .ss-limm__close:focus-visible { background: #2c4f95; }
+.ss-limm__head { position: relative; overflow: hidden; padding: 32px 64px 66px; text-align: center; background: linear-gradient(180deg, #a9dcf7 0%, #d2eefc 100%); }
+.ss-limm__headtext { position: relative; z-index: 2; }
+/* a soft white cloud behind the words, like the one of the banner and of the park scene, so the clouds and the lawn never fight with the text */
+.ss-limm__headtext::before { content: ''; position: absolute; z-index: -1; inset: -26px 22% -20px 22%; background: radial-gradient(closest-side ellipse at 50% 50%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0) 100%); filter: blur(8px); pointer-events: none; }
+/* the sky of the header: clouds that drift, a lawn, and the two friends standing on it, facing the middle (Elmo and Big Bird keep the scale of the banner, nobody is flipped) */
+.ss-limm__sky { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.ss-limm__cloud { position: absolute; display: block; max-width: none; height: auto; user-select: none; animation: ss-limm-cloud var(--cd, 40s) ease-in-out infinite alternate; }
+.ss-limm__cloud--1 { left: 14%; top: 12%; width: 120px; --cd: 46s; --ca: 50px; }
+.ss-limm__cloud--2 { left: 74%; top: 30%; width: 96px; --cd: 38s; --ca: -44px; animation-delay: -12s; }
+.ss-limm__cloud--3 { left: 31%; top: 56%; width: 76px; --cd: 52s; --ca: 36px; animation-delay: -20s; }
+@keyframes ss-limm-cloud { from { transform: translateX(calc(var(--ca, 50px) * -1)); } to { transform: translateX(var(--ca, 50px)); } }
+.ss-limm__hill { position: absolute; display: block; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.ss-limm__hill--back { left: -8%; right: -8%; bottom: 0; height: 46px; background: #8fd16a; }
+.ss-limm__hill--front { left: -20%; right: 30%; bottom: -18px; height: 46px; background: #6cbf4b; }
+.ss-limm__char { position: absolute; display: block; opacity: 0; }
+.ss-limm__char img { display: block; width: 100%; height: 100%; max-width: none; transform-origin: 50% 100%; user-select: none; }
+.ss-limm__char--elmo { left: 8%; bottom: 10px; height: 122px; aspect-ratio: 205.35 / 281.11; }
+.ss-limm__char--bigbird { right: 8%; bottom: 6px; height: 214px; aspect-ratio: 352.87 / 502.761; }
+.ss-limm__char { animation: ss-limm-charin 700ms cubic-bezier(0.3, 1.45, 0.5, 1) 200ms both; }
+.ss-limm__char--bigbird { animation-delay: 320ms; }
+.ss-limm__char--elmo img { animation: ss-limm-hop 2.8s ease-in-out 1.4s infinite; }
+.ss-limm__char--bigbird img { animation: ss-limm-sway 5s ease-in-out infinite alternate; }
+@keyframes ss-limm-charin { from { opacity: 0; transform: translateY(40px) scale(0.88); } to { opacity: 1; transform: none; } }
+@keyframes ss-limm-hop { 0%, 55%, 100% { transform: none; } 65% { transform: scale(1.03, 0.95); } 78% { transform: translateY(-12px) scale(0.98, 1.03); } 90% { transform: scale(1.03, 0.96); } }
+@keyframes ss-limm-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+.ss-limm__logo { display: block; width: 150px; height: auto; margin: 0 auto 14px; user-select: none; }
+.ss-limm .ss-limm__title { margin: 0 0 8px; font: 400 32px / 1.2 'sofia-pro', sans-serif !important; color: #2c3d50; text-wrap: balance; }
+.ss-limm .ss-limm__title strong { font-weight: 700; }
+.ss-limm__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ss-limm__sub { margin: 0; font: 400 17px / 1.4 'sofia-pro', sans-serif; color: #2c3d50; }
+.ss-limm__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px 24px 26px; }
+.ss-limm__item { min-width: 0; }
+.ss-limm .ss-limm__list { --pc-alt-border: #e5e5e5; } /* the gray border of the cards of the Home (HOME_PRODUCT_CAROUSEL borderColor) */
+.ss-limm__item .alt-product-card-shell { padding: 0; }
+/* the pictures of the cards are photos of the bottles on white (AI mockups, public/assets/custom/ss-card-*.jpg), like the pictures of the carousel of the Home */
+.ss-limm .alt-product-card__media-img { object-fit: cover; object-position: 50% 34%; }
+.ss-limm .alt-product-card__badge { background: #2c3d50; }
+@keyframes ss-limm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ss-limm-pop { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* phones: a bottom sheet; the three cards are a row you swipe */
+@media (max-width: 749px) {
+  .ss-limm { align-items: flex-end; padding: 0; }
+  .ss-limm__sheet { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 16px 16px 0 0; animation-name: ss-limm-up; animation-duration: 420ms; }
+  .ss-limm__handle { display: block; position: sticky; top: 0; z-index: 4; width: 44px; height: 5px; margin: 8px auto -13px; border-radius: 3px; background: #1f3a70; opacity: 0.35; }
+  .ss-limm__close { top: 12px; right: 12px; width: 34px; height: 34px; }
+  .ss-limm__head { padding: 26px 56px 82px; }
+  .ss-limm__char--bigbird { display: none; } /* one friend on a phone: the sheet is narrow */
+  .ss-limm__char--elmo { left: 50%; margin-left: -34px; height: 78px; bottom: 6px; }
+  .ss-limm__cloud--1 { left: 4%; top: 8%; width: 84px; } .ss-limm__cloud--2 { left: 70%; top: 56%; width: 70px; } .ss-limm__cloud--3 { left: 8%; top: 62%; width: 60px; }
+  .ss-limm__hill--back { height: 40px; }
+  .ss-limm__logo { width: 124px; margin-bottom: 10px; }
+  .ss-limm__headtext::before { inset: -20px -10px -4px; }
+  .ss-limm .ss-limm__title { font-size: 26px !important; }
+  .ss-limm__sub { font-size: 15px; }
+  .ss-limm__list { display: flex; gap: 12px; padding: 20px 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .ss-limm__list::-webkit-scrollbar { display: none; }
+  .ss-limm__item { flex: 0 0 78%; scroll-snap-align: start; }
+  }
+@keyframes ss-limm-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ss-limm, .ss-limm__sheet, .ss-limm__cloud, .ss-limm__char, .ss-limm__char img { animation: none !important; } .ss-limm__char { opacity: 1; } }

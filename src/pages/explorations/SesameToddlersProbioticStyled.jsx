@@ -83,7 +83,7 @@ const SECTIONS = [
 
 // the gallery: the live slides (files). The first one is the Sesame bottle of the owner, two are generated (the comparison and the lifestyle one), two live infographics get a sticker, the rest are the live ones.
 const MEDIA = BASE.main.PDP_PRODUCT.media.map((m, i) => {
-  if (i === 0) return { ...m, src: BOTTLE_SQ, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Elmo on the label.', width: 1600, height: 1600 };
+  if (i === 0) return { ...m, src: BOTTLE_SQ, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Cookie Monster on the label.', width: 1600, height: 1600 };
   if (i === 5) return { ...m, overlay: <OvStrains /> };
   if (i === 6) return { ...m, overlay: <OvFruity /> };
   if (i === 8) return { ...m, src: '/assets/custom/ss-why.jpg', width: 2048, height: 2048, overlay: <OvWhy /> };

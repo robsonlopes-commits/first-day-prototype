@@ -19,8 +19,11 @@ const isPhone = () => window.matchMedia('(max-width: 749px)').matches;
 const SCENE = { w: 641, h: 314 };
 const PANE = { x: 103, y: 97, w: 19, h: 30 }; // the glass of the highlighted window (second floor, the one above the little plant)
 const RUNWAY = 5.2; // screen heights of scroll
-const A_END = 0.44; // end of the pan (phase A)
-const TB_END = 0.86; // end of the zoom (phase B); the rest of the runway keeps the picture and its text still on screen so there is time to read them
+const A_END_D = 0.44; // end of the pan (phase A)
+const TB_END_D = 0.86; // end of the zoom (phase B); the rest of the runway keeps the picture and its text still on screen so there is time to read them
+// Phones (owner, 2026-11-25: the scenes were too long): about 19 percent less scroll, nothing removed. Runway 4.4 (3.4 screens of scroll): A 1.4 (was 1.85), B 1.35 (was 1.76), 0.65 of rest (was 0.59).
+// The hops follow the pan (pa), so they still finish. The CSS twin of RUNWAY_M is --ss-street-runway-m.
+const RUNWAY_M = 4.4; const A_END_M = 0.412; const TB_END_M = 0.809;
 const CX_START = 510; const CX_PAN_END = 150; // where the camera looks at the start and at the end of the pan (clamped to the scene)
 
 // the layers back to front. x y w h: where the picture sits in the scene (units). f: how fast it moves with the camera (1 = like the street, less = farther away, more = closer)
@@ -132,6 +135,7 @@ export default function StreetScroll({ copy: c, pictures, wide: wideProp = false
       document.body.classList.toggle('ss-in-street', r.top < vh && r.bottom > 0);
       const runway = Math.max(1, r.height - vh);
       const P = still ? 0 : clamp(-r.top / runway, 0, 1);
+      const A_END = vw < 750 ? A_END_M : A_END_D; const TB_END = vw < 750 ? TB_END_M : TB_END_D;
       const pa = clamp(P / A_END, 0, 1); // pan progress
       const tb = ease(clamp((P - A_END) / (TB_END - A_END), 0, 1)); // zoom progress
 
@@ -199,7 +203,7 @@ export default function StreetScroll({ copy: c, pictures, wide: wideProp = false
   }, [still, LY]);
 
   return (
-    <section ref={section} className={`ss-street${still ? ' is-still' : ''}`} style={still ? undefined : { '--ss-street-runway': RUNWAY }} aria-label="A Sesame Street scene. Keep scrolling to look through a window into the house.">
+    <section ref={section} className={`ss-street${still ? ' is-still' : ''}`} style={still ? undefined : { '--ss-street-runway': RUNWAY, '--ss-street-runway-m': RUNWAY_M }} aria-label="A Sesame Street scene. Keep scrolling to look through a window into the house.">
       {/* the flat wave of the Sesame pages where the buy box (white) meets the scene, instead of a straight line. It belongs to the top of the runway, so it scrolls away once the stage sticks */}
       {still ? null : <div className="ss-street__wave" aria-hidden="true"><ModernWave position="bottom" color="#ffffff" containerBackground="transparent" /></div>}
       <div ref={stage} className="ss-street__stage">
