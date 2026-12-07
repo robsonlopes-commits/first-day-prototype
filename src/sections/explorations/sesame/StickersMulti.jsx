@@ -33,7 +33,7 @@ export const OvNutritionMulti = () => (
 );
 
 /* ---- section pictures (fragments for <Stick>) ---- */
-export const StBanner = () => (<Sticker n="bigbird" say="Hello, neighbor!" tail="right" style={{ right: '2cqw', bottom: '0', height: '40cqw' }} bubbleStyle={{ right: '60%', bottom: '86%', width: 'max-content' }} />);
+export const StBanner = () => (<Sticker n="bigbird" say="Hello, neighbor!" tail="left" style={{ left: '1cqw', bottom: '0', height: '32cqw' }} bubbleStyle={{ left: '60%', bottom: '86%', width: 'max-content' }} />); // bottom LEFT: in the photo of Marketing (two children holding the bottles, Multi PDP) the bottles are in the middle and on the right
 export const StWords = () => (<Sticker n="bigbird" say="Big Bird loves new words!" tail="right" style={{ right: '2cqw', bottom: '0', height: '38cqw' }} bubbleStyle={{ right: '62%', bottom: '70%', width: 'max-content' }} />);
 export const StMeltdown = () => (<Sticker n="elmo-hello" say="Big feelings? Elmo has them too!" tail="right" style={{ right: '2cqw', bottom: '0', height: '36cqw' }} bubbleStyle={{ right: '62%', bottom: '70%', width: 'max-content' }} />);
 export const StMilestones = () => (<Sticker n="count-1" say="Count every milestone! Ah ah ah!" tail="right" style={{ right: '2cqw', bottom: '0', height: '40cqw' }} bubbleStyle={{ right: '62%', bottom: '70%', width: 'max-content' }} />);

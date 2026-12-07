@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import ProductLegacy from '../ProductLegacy.jsx';
 import { TODDLERS_PROBIOTIC_PAGE as BASE } from '../../data/pdp/toddlersProbiotic.js';
 import { OvWhy, OvLifestyle, OvKitchen, OvBath, OvEssentials, OvBerries, OvBoy, OvCompare, OvStrains, OvFruity } from '../../sections/explorations/sesame/Stickers.jsx';
-import { BOTTLE_SQ, LOGO } from '../../sections/explorations/sesame/ss.jsx';
+import { LOGO } from '../../sections/explorations/sesame/ss.jsx';
 import { SignBadge, CountBubble, Wholesome, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
 import Waves from '../../components/Waves.jsx';
 import TempHero from '../../sections/TempHero.jsx';
@@ -12,6 +12,8 @@ import SesameFx from '../../sections/explorations/sesame/Fx.jsx';
 import ParkScroll from '../../sections/explorations/sesame/ParkScroll.jsx';
 import Seam from '../../sections/explorations/sesame/Seam.jsx';
 import '../../sections/explorations/sesame/sesame.css';
+import { MK } from '../../data/marketingImages.js';
+import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 
 // EXPLORATION (not a production page): /explorations/sesame-toddlers-probiotic  ("Sesame Street Toddlers' Probiotic")
 // A DUPLICATE of /products/toddlers-3-in-1-probiotic (the legacy PDP, src/data/pdp/toddlersProbiotic.js) made fully Sesame Street. The header and the footer are the real ones and
@@ -56,14 +58,14 @@ const custom = (id, render) => ({ id, type: 'custom', render });
 const SECTIONS = [
   custom('ss-street2', () => <ParkScroll />), // right under the buy box: the street scene that moves with the scroll and zooms into a window (ParkScroll.jsx)
   custom('ss-street2-seam', () => <Seam from={SKY} to="transparent" flip className="ss-seam--up" />), // the sky blue wave of the next section lies over the end of the picture of the inside, whatever that picture is (before, the wave was a flat color that clashed with it)
-  head(tint('image_with_text_6Q3NK6', SKY, SKY, 'transparent', <OvKitchen />, '/assets/custom/ss-kitchen.jpg'), 'Potty Time Feeling Stuck? We Can Help, Neighbor!'),
+  head(tint('image_with_text_6Q3NK6', SKY, SKY, 'transparent', <OvKitchen />, MK.probioticDadToddler.src), 'Potty Time Feeling Stuck? We Can Help, Neighbor!'),
   custom('ss-wholesome', () => <Wholesome friends={false} />),
   custom('ss-wave-join', () => <div className="ss-wave-join"><Waves position="top" color="#f2fbff" containerBackground="transparent" modern /></div>),
   head({ ...byId('c321e181-639c-4980-9b70-3f399c6c3e96'), settings: { ...byId('c321e181-639c-4980-9b70-3f399c6c3e96').settings, background_color: '#ffffff', colors_text: '#00ab4e' } }, 'What Is Going On In That Little Tummy, Neighbor?'),
-  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, '#f2fbff', LILAC, <OvBath />, '/assets/custom/ss-bath.jpg', { bottom_waves: false }), 'Easy Does It, Rubber Duckie! Softer Potty Time'),
-  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', LILAC, MINT, ROSE, <OvEssentials />, '/assets/custom/ss-essentials.jpg', { bottom_waves: false }), 'One, Two, Three Helpers In One Gummy'),
-  head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', ROSE, LILAC, SKY, <OvBerries />, '/assets/custom/ss-berries.jpg', { bottom_waves: false }), 'Every Day Counts, And This One Is Safe For Daily Use'),
-  head(tint('image_with_text_iUBfca', SKY, ROSE, SUN, <OvBoy />, '/assets/custom/ss-boy.jpg', { bottom_waves: false }), 'Filling In The Gaps, One Sunny Day At A Time'),
+  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, '#f2fbff', LILAC, <OvBath />, MK.probioticBathroom.src, { bottom_waves: false }), 'Easy Does It, Rubber Duckie! Softer Potty Time'),
+  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', LILAC, MINT, ROSE, <OvEssentials />, MK.probioticDuffel.src, { bottom_waves: false }), 'One, Two, Three Helpers In One Gummy'),
+  head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', ROSE, LILAC, SKY, <OvBerries />, MK.probioticBoyBerries.src, { bottom_waves: false }), 'Every Day Counts, And This One Is Safe For Daily Use'),
+  head(tint('image_with_text_iUBfca', SKY, ROSE, SUN, <OvBoy />, MK.probioticBoyEating.src, { bottom_waves: false }), 'Filling In The Gaps, One Sunny Day At A Time'),
   head(tint('image_with_text_yraceP', SUN, SKY, '#f2fbff', <OvCompare />, '/assets/custom/ss-compare.jpg'), 'No Junk Here, So Nothing To Grouch About'),
   head(byId('f2ccb107-33fa-4ce5-9679-3345884e6e32'), 'Meet The Grown Ups Behind The Science'),
   custom('ss-gang', () => <MeetTheGang scaled gang={GANG} />),
@@ -78,12 +80,12 @@ const SECTIONS = [
     </div>
   )),
   byId('1686676858452369a6'),
-  custom('ss-legal', () => <p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p>),
+  custom('ss-legal', () => <><p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p><FooterLegal /></>),
 ].filter(Boolean);
 
 // the gallery: the live slides (files). The first one is the Sesame bottle of the owner, two are generated (the comparison and the lifestyle one), two live infographics get a sticker, the rest are the live ones.
 const MEDIA = BASE.main.PDP_PRODUCT.media.map((m, i) => {
-  if (i === 0) return { ...m, src: BOTTLE_SQ, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Cookie Monster on the label.', width: 1600, height: 1600 };
+  if (i === 0) return { ...m, src: MK.galleryProbiotic.src, alt: MK.galleryProbiotic.alt, width: 2000, height: 2000 }; // main image of the gallery: the Limited Edition art of Marketing
   if (i === 5) return { ...m, overlay: <OvStrains /> };
   if (i === 6) return { ...m, overlay: <OvFruity /> };
   if (i === 8) return { ...m, src: '/assets/custom/ss-why.jpg', width: 2048, height: 2048, overlay: <OvWhy /> };

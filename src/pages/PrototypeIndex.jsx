@@ -12,6 +12,7 @@ const GROUPS = {
 // { to: route, name, desc: 8 words or fewer, date: 'YYYY-MM-DD' (day it was started), group?: key of GROUPS }
 const explorations = [
   { to: '/explorations/sesame-home', name: 'Home', desc: 'Plain copy of the homepage, nothing changed yet.', date: '2026-11-24', group: 'sesame' },
+  { to: '/explorations/sesame-sale', name: 'Sale', desc: 'Copy of the sale page with Sesame Street as a category.', date: '2026-12-07', group: 'sesame' },
   { to: '/explorations/mixed-bundle-builder-quiz-v1-3', name: 'Quiz v1-3', desc: 'Text only footer, no pictures.', date: '2026-11-18', group: 'mbb' },
   { to: '/explorations/mixed-bundle-builder-quiz-v1-2', name: 'Quiz v1-2', desc: 'Footer with a small next gift picture.', date: '2026-11-18', group: 'mbb' },
   { to: '/explorations/sesame-toddlers-bts', name: 'Toddlers Multi Behind the Science', desc: 'Landing of the Toddlers Multi: original first, Sesame Street edition with the street scene (redone 2026-11-25).', date: '2026-11-25', group: 'sesame' },

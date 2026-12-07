@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { LOGO } from './ss.jsx';
 import '../../../styles/ui-kit.css';
 import '../../../styles/theme/fd-button.css';
-import LimitedModal from './LimitedModal.jsx';
 import './limitedBanner.css';
 
-// EXPLORATION Sesame Street (the Home): the banner of the Limited Edition. Same place and same frame as the coupon banner of the Home (rounded box, text on the left, a button on the right),
+// EXPLORATION Sesame Street (the Home): the banner of the Limited Edition. Its button goes to the Sesame Street copy of the Sale page (/explorations/sesame-sale), like the first card of the offers modal (owner, 2026-12-07); the old modal with the three products (LimitedModal.jsx) is no longer opened from here. Same place and same frame as the coupon banner of the Home (rounded box, text on the left, a button on the right),
 // but a sky and a lawn instead of the beach, no coupon, only the news: the two Sesame Street toddler bottles. Sesame Workshop rules: the characters say nothing and do not hold or touch a
 // bottle, they stand on the lawn at their own scale (Big Bird is taller than Elmo), nobody is flipped, and there is (no legal notice here, the owner removed it). It all moves a little (clouds, a float,
 // a hop, a sway, twinkles, the bottles pop in when the banner comes on screen) and everything stops with prefers-reduced-motion.
@@ -17,7 +17,6 @@ const STARS = [
 export default function LimitedBanner() {
   const root = useRef(null);
   const [seen, setSeen] = useState(false); // the banner has come on screen (the bottles and characters pop in): in the state, so React never drops it from the class list
-  const [modal, setModal] = useState(false); // the modal with the three products
   const [wow, setWow] = useState(false); // Elmo of the right edge sent the shopper here: the characters wake up for a moment
   useEffect(() => {
     const el = root.current;
@@ -26,11 +25,6 @@ export default function LimitedBanner() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }), { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-  useEffect(() => { // the Sesame Street announcement bar (SesameAnnouncement.jsx) opens the same modal
-    const open = () => setModal(true);
-    window.addEventListener('ss:open-limited', open);
-    return () => window.removeEventListener('ss:open-limited', open);
   }, []);
   useEffect(() => {
     let t = 0;
@@ -68,10 +62,9 @@ export default function LimitedBanner() {
             <span className="ss-lim__it ss-lim__it--bigbird" style={{ '--d': '0.14s' }}><img src={`${A}/characters/bigbird.svg`} alt="" draggable="false" /></span>
           </div>
 
-          <button type="button" className="ss-lim__cta fd-btn fd-btn--large fd-btn--primary fd-btn-shape--pill" onClick={() => setModal(true)} aria-haspopup="dialog"><span className="fd-btn-text">Shop The Edition</span></button>
+          <Link to="/explorations/sesame-sale" className="ss-lim__cta fd-btn fd-btn--large fd-btn--primary fd-btn-shape--pill"><span className="fd-btn-text">Shop The Edition</span></Link>
         </div>
       </div>
-      <LimitedModal open={modal} onClose={() => setModal(false)} />
     </section>
   );
 }

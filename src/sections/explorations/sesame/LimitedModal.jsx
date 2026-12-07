@@ -14,7 +14,7 @@ import './limitedModal.css';
 // The title, the picture and the link of each card go to the SESAME edition of its page (?sesame=1 opens it directly). Desktop: a dialog with three cards. Phone: a bottom sheet
 // with the cards in a row you swipe. Closes with the X, the backdrop, the Escape key or the handle of the sheet. Prices are the Home prices (30% off).
 const A = '/assets/sesame';
-const STARTER = { // the Toddlers' Starter Pack is not in the catalog of the Home (data/products.js), so it is described here (price and rating of its PDP, data/pdp/toddlerTlcStarterPack.js)
+export const STARTER = { // the Toddlers' Starter Pack is not in the catalog of the Home (data/products.js), so it is described here (price and rating of its PDP, data/pdp/toddlerTlcStarterPack.js)
   handle: 'toddler-tlc-starter-pack', title: "Toddlers' Starter Pack", pdpTitle: "Toddlers' TLC Starter Pack", group: 'toddlers', category: 'starter', price: 88, rating: 4.75, reviews: 255,
   blurb: 'Both together, for daily nutrition and gut health.', // invented, pending owner review
 };

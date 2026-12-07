@@ -12,7 +12,7 @@ import '../styles/theme/fd-tabs-v3.css';
 import '../styles/theme/pbfcm-product-carousel-alt.css';
 
 // sections/pbfcm-product-carousel.liquid. Props = section settings (camelCase). Defaults = the /pages/sale instances.
-//   blocks: [{ handle, customImage?, showBadge?, badgeText?, badgeColor?, showDescription?, descriptionText? }] (or plain handles)
+//   blocks: [{ handle, product?, url?, customImage?, showBadge?, badgeText?, badgeColor?, showDescription?, descriptionText? }] (or plain handles)
 //   tabs (alt view / enableTabFilter): [{ key: "kids'", label: "Kids'", handles: [...] }]  -> one panel per tab (pbfcm-carousel-extended)
 //   imageSource: 'saleImage' | 'homeImage'  (which catalog image the cards use when no customImage is given)
 const ARROW_PREV = <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -113,7 +113,8 @@ export default function PbfcmProductCarousel({
 
   const toItem = (b, tab) => {
     const block = toBlock(b);
-    const product = getProduct(block.handle);
+    const base = block.product || getProduct(block.handle); // block.product: a product that is not in the catalog (the Sesame Street Starter Pack); block.url: another page for the same product (its Sesame Street edition)
+    const product = base && block.url ? { ...base, url: block.url } : base;
     return product ? { ...block, product, image: imgUrl(block.customImage) || product[imageSource] } : null;
   };
   const panels = useMemo(

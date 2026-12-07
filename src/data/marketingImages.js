@@ -1,0 +1,25 @@
+// The lifestyle photos of the Sesame Street editions, sent by Marketing on 2026-12-07 (public/assets/marketing/). They REPLACE every lifestyle picture we had generated here (ss-kitchen, ss-bath, ss-essentials,
+// ss-berries, ss-boy, ss-lifestyle in the page body, ssm-banner, ssm-lifestyle in the page body).
+// The park and street scroll scenes (ParkScroll, StreetScroll) KEEP their own photos at the end (owner, 2026-12-07: "reverte os parallaxes"): ss-park-inside, ssm-house-inside, ssp-house-inside.
+// NOT replaced (the owner will send other pictures for them): the gallery of the buy box and the product list components (ss-card-*). The infographics (comparison tables, "Nutrition Never Tasted
+// So Good", "Developed with Harvard and Yale", the symptoms wheel) are not lifestyle pictures and stay.
+// Where there was no matching picture the same photo is used again. Multi bottle (Elmo): kids, girl, kitchen, tote. Probiotic bottle (Cookie Monster): all the others.
+const D = '/assets/marketing/';
+export const MK = {
+  // The MAIN image of the gallery of the buy box (2000 x 2000, "Limited Edition" art with the official bottle), sent by Marketing on 2026-12-07. Only the first slide of each gallery changes.
+  galleryMulti: { src: `${D}mk-gallery-multi-limited-edition.webp`, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Elmo on the label, in front of a Sesame Street scene with the words Limited Edition.' },
+  galleryProbiotic: { src: `${D}mk-gallery-probiotic-limited-edition.webp`, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Cookie Monster on the label, in front of a park scene with the words Limited Edition.' },
+  // Toddlers' Multi
+  multiKidsSky: { src: `${D}mk-multi-kids-sky.jpg`, alt: 'Two children laugh at the camera against a blue sky, each holding The Multi bottle.' },
+  multiGirlSoup: { src: `${D}mk-multi-girl-soup.jpg`, alt: 'A girl eats a bowl of chicken noodle soup at a table seen from above, with nuggets, carrot sticks, an apple, blueberries and The Multi bottle beside her.' },
+  multiKitchen: { src: `${D}mk-multi-kitchen-berries.webp`, alt: 'The Multi bottle on a wooden board in a bright kitchen, with strawberries, blueberries and bananas.' },
+  multiTote: { src: `${D}mk-multi-tote-bag.jpg`, alt: 'A parent packs a tote bag on a picnic blanket with a bunny, a sippy cup, toys and The Multi bottle.' },
+  // Toddlers' Pre + Post Probiotic
+  probioticBathroom: { src: `${D}mk-probiotic-bathroom-shelf.jpg`, alt: 'The Pre + Post Probiotic bottle on a bathroom shelf beside folded towels, a rubber duck, a succulent and two toothbrushes.' },
+  probioticBoyEating: { src: `${D}mk-probiotic-boy-eating.jpg`, alt: 'A toddler boy laughs and eats a gummy, holding the Pre + Post Probiotic bottle, with nuggets, mac and cheese and a fried egg on the table.' },
+  probioticDadToddler: { src: `${D}mk-probiotic-dad-toddler.jpg`, alt: 'A father and his toddler daughter laugh together at a table, with the Pre + Post Probiotic bottle, blocks, books and a teddy bear.' },
+  probioticBoyBerries: { src: `${D}mk-probiotic-boy-berries.jpg`, alt: 'A toddler boy laughs and eats a blueberry from a bowl of berries, with the Pre + Post Probiotic bottle on the kitchen table.' },
+  probioticPicnic: { src: `${D}mk-probiotic-picnic.jpg`, alt: 'Two toddlers play with picture cards on a picnic blanket in a park, with the Pre + Post Probiotic bottle, grapes, popcorn and sandwiches.' },
+  probioticKitchen: { src: `${D}mk-probiotic-kitchen-veg.jpg`, alt: 'The Pre + Post Probiotic bottle on a wooden board in a sunny kitchen, with broccoli, carrots, red pepper, spinach, blueberries, an apple and an orange.' },
+  probioticDuffel: { src: `${D}mk-probiotic-duffel-bag.jpg`, alt: 'The Pre + Post Probiotic bottle in an open yellow sports bag with soccer shoes, a jersey, a water bottle and a towel.' },
+};

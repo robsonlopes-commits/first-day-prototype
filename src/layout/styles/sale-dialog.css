@@ -1,34 +1,62 @@
-/* The "Limited Time Offers" dialog of the announcement bar (SaleDialog.jsx), as it looks on the live site. */
+/* The "Limited Time Offers" dialog of the announcement bar (SaleDialog.jsx). Same rules as the live site (the sale-dialog section of the header/overlay group), re-read from firstday.com on 2026-12-07:
+   a white card on a dark overlay, heading and subheading on one line with a divider on desktop, cards with a 160px picture and a button over the picture, 4 columns from 1200px, 2 from 990px, 1 below.
+   Only the names changed: the live <sale-dialog> element is a div.sale-dialog here, and the body class is fd-sale-dialog-open. */
+.sale-dialog { --dialog-bg: 255, 255, 255; --dialog-text: 44, 61, 80; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; }
+.sale-dialog__overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+.sale-dialog__container { background: rgb(var(--dialog-bg)); border-radius: 20px; width: 100%; max-height: 90dvh; position: relative; animation: fd-sale-slide-up 0.3s ease-out; }
+.sale-dialog__header { top: 0; right: 0; display: flex; justify-content: space-between; padding: 18px 24px; border-radius: 20px; z-index: 10; }
+.sale-dialog__close { position: absolute; right: 34px; z-index: 20; background: white; cursor: pointer; padding: 10px 20px; color: rgb(44, 61, 80); border-radius: 2000px; box-shadow: rgb(44, 61, 80) 5px 5px 0 0; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid rgb(44, 61, 80); display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; }
+.sale-dialog__close:hover { transform: translate(2px, 2px); box-shadow: rgb(44, 61, 80) 3px 3px 0 0; }
+.sale-dialog__close:active { transform: translate(5px, 5px); box-shadow: rgb(44, 61, 80) 0 0 0 0; }
+.sale-dialog__content { padding: 0 8px 19px 24px; }
+.sale-dialog__heading { font-family: sofia-pro, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.4; color: rgb(var(--dialog-text)); margin: 0; }
+.sale-dialog__subheading { font-family: sofia-pro, sans-serif; font-weight: 400; font-size: 18px; line-height: 1.4; color: rgb(var(--dialog-text)); margin: 0; text-align: center; }
+.sale-dialog__offers { display: grid; gap: 16px; }
+.sale-offer-card { border: 1px solid rgb(215, 239, 250); border-radius: 8px; overflow: hidden; background: white; }
+.sale-offer-card__image { position: relative; width: 100%; height: 160px; overflow: hidden; border-bottom: 1px solid rgb(215, 239, 250); }
+.sale-offer-card__image img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.sale-offer-card__content { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.sale-offer-card__text { display: flex; flex-direction: column; gap: 8px; }
+.sale-offer-card__title { font-family: sofia-pro, sans-serif; font-weight: 708; font-size: 16px; line-height: 1.4; color: rgb(44, 61, 80); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sale-offer-card__description { font-family: sofia-pro, sans-serif; font-weight: 400; font-size: 14px; line-height: 1.4; color: rgb(44, 61, 80); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sale-offer-card__description p { margin: 0; }
+.sale-offer-card__button { background: rgb(71, 109, 237); color: white; border: none; border-radius: 2000px; padding: 16px 28px; font-family: sofia-pro, sans-serif; font-weight: 591; font-size: 16px; line-height: 1.4; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: rgb(44, 61, 80) 5px 5px 0 0; transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; width: 100%; height: 40px; }
+.sale-offer-card__button:hover { transform: translate(2px, 2px); box-shadow: rgb(44, 61, 80) 3px 3px 0 0; }
+.sale-offer-card__button:active { transform: translate(5px, 5px); box-shadow: rgb(44, 61, 80) 0 0 0 0; }
+.sale-offer-card__button--overlay { position: absolute; right: 30px; bottom: 20px; width: auto; height: auto; padding: 8px 18px; font-size: 14px; box-shadow: rgb(44, 61, 80) 3px 3px 0 0; }
+.sale-offer-card__button--overlay:hover { box-shadow: rgb(44, 61, 80) 1px 1px 0 0; }
+.sale-offer-card__button--overlay:active { box-shadow: rgb(44, 61, 80) 0 0 0 0; }
 body.fd-sale-dialog-open { overflow: hidden; }
-.sale-dialog { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0, 0, 0, 0.5); font-family: 'sofia-pro', sans-serif; animation: fd-sale-fade 200ms ease both; }
-.sale-dialog__panel { width: min(1040px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); border-radius: 20px; background: #fff; overflow: hidden; animation: fd-sale-pop 320ms cubic-bezier(0.2, 1.1, 0.4, 1) both; }
-.sale-dialog__scrollable { max-height: inherit; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; padding: 36px 36px 32px; }
-.sale-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.sale-dialog__title { margin: 0 0 4px; font: 500 32px / 1.25 'sofia-pro', sans-serif; color: #2c3d50; }
-.sale-dialog__sub { margin: 0; font: 400 20px / 1.4 'sofia-pro', sans-serif; color: #2c3d50; }
-.sale-dialog__close { flex: none; display: flex; align-items: center; justify-content: center; width: 70px; height: 44px; padding: 0; border: 1px solid #2c3d50; border-radius: 999px; background: #fff; color: #2c3d50; cursor: pointer; box-shadow: 4px 4px 0 #2c3d50; transition: transform 120ms ease, box-shadow 120ms ease; }
-.sale-dialog__close:hover, .sale-dialog__close:focus-visible { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #2c3d50; }
-.sale-dialog__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.sale-dialog__card { overflow: hidden; border: 1px solid #d7effa; border-radius: 12px; background: #fff; }
-.sale-dialog__media { position: relative; aspect-ratio: 800 / 476; overflow: hidden; background: #e8f4fd; }
-.sale-dialog__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sale-dialog__cta { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px; border-radius: 999px; background: #476ded; color: #fff; font: 500 17px / 1 'sofia-pro', sans-serif; text-decoration: none; box-shadow: 3px 3px 0 #2c3d50; transition: transform 120ms ease, box-shadow 120ms ease; }
-.sale-dialog__cta:hover, .sale-dialog__cta:focus-visible { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2c3d50; }
-.sale-dialog__body { padding: 18px 20px 22px; }
-.sale-dialog__card-title { margin: 0 0 10px; font: 500 22px / 1.3 'sofia-pro', sans-serif; color: #2c3d50; }
-.sale-dialog__card-text { margin: 0; font: 400 17px / 1.5 'sofia-pro', sans-serif; color: #2c3d50; }
-@keyframes fd-sale-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fd-sale-pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
-@media (max-width: 749px) {
-  .sale-dialog { align-items: flex-end; padding: 0; }
-  .sale-dialog__panel { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 16px 16px 0 0; animation-name: fd-sale-up; }
-  .sale-dialog__scrollable { max-height: 92vh; max-height: 92dvh; padding: 22px 16px calc(24px + env(safe-area-inset-bottom)); }
-  .sale-dialog__title { font-size: 24px; }
-  .sale-dialog__sub { font-size: 16px; }
-  .sale-dialog__close { width: 56px; height: 38px; }
-  .sale-dialog__grid { grid-template-columns: 1fr; gap: 16px; }
-  .sale-dialog__card-title { font-size: 20px; }
-  .sale-dialog__card-text { font-size: 16px; }
+@keyframes fd-sale-slide-up { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+@media screen and (max-width: 749px) {
+  .sale-dialog__heading { font-size: 22px; }
+  .sale-dialog__header { padding: 24px 24px 16px; }
+  .sale-dialog__container { max-height: 100dvh; overflow-y: auto; }
+  .sale-dialog__close { position: fixed; }
+  .sale-dialog__subheading { font-size: 16px; }
+  .sale-dialog__content { padding: 0 24px 24px; }
+  .sale-dialog__overlay { padding: 20px; }
 }
-@keyframes fd-sale-up { from { transform: translateY(100%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .sale-dialog, .sale-dialog__panel { animation: none !important; } .sale-dialog__close, .sale-dialog__cta { transition: none; } }
+@media screen and (min-width: 990px) {
+  .sale-dialog__container { max-width: 740px; }
+  .sale-dialog__scrollable { margin: 5px 5px 5px 0; max-height: calc(100dvh - 130px); overflow-y: auto; }
+  .sale-dialog__heading { font-size: 24px; }
+  .sale-dialog__subheading { font-size: 18px; }
+  .sale-dialog__offers { grid-template-columns: repeat(2, 1fr); }
+  .sale-offer-card__title { font-size: 18px; }
+  .sale-offer-card__description { font-size: 16px; }
+  .sale-offer-card__content { padding: 12px 12px 20px; gap: 20px; }
+  .sale-dialog__header > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; padding-right: 72px; }
+  .sale-dialog__heading + .sale-dialog__subheading::before { content: "|"; margin-right: 14px; opacity: 0.45; }
+}
+@media screen and (min-width: 1200px) {
+  .sale-dialog--cols-4 .sale-dialog__container { max-width: 1200px; }
+  .sale-dialog--cols-4 .sale-dialog__offers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sale-dialog--cols-4 .sale-offer-card { display: flex; flex-direction: column; }
+  .sale-dialog--cols-4 .sale-offer-card__content { flex: 1 1 0%; justify-content: space-between; }
+  .sale-dialog--cols-4 .sale-offer-card__title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .sale-dialog--cols-4 .sale-offer-card__description { -webkit-line-clamp: 3; }
+  .sale-dialog--cols-4 .sale-offer-card__button:not(.sale-offer-card__button--overlay) { padding: 0 14px; font-size: 15px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .sale-dialog__container { animation: none; } .sale-dialog__close, .sale-offer-card__button { transition: none; } }

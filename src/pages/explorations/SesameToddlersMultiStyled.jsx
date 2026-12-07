@@ -26,6 +26,8 @@ import { OvNutrients, OvDesigned, OvWhyMulti, OvLifestyleMulti, OvNutritionMulti
 import Seam from '../../sections/explorations/sesame/Seam.jsx';
 import SesameFx from '../../sections/explorations/sesame/Fx.jsx';
 import '../../sections/explorations/sesame/sesame.css';
+import { MK } from '../../data/marketingImages.js';
+import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 
 // EXPLORATION (not a production page): /explorations/sesame-toddlers-multi  ("Sesame Street Toddlers' Multi"). THIS file is the Sesame Street EDITION; the page starts as the original (SesameToddlersMulti.jsx)
 // and loads this one when the shopper picks it in "Choose The Edition". Same rules as the Toddlers' Probiotic edition: Sesame Workshop license guidelines (characters only say catchphrases or
@@ -39,7 +41,7 @@ const BOTTLE_MULTI_SQ = '/assets/sesame/bottle-multi-square.jpg';
 // ---------- the gallery: the live slides (files). 0 = the Sesame bottle of the owner, 1 and 2 get a sticker, 5, 7 and 8 are generated ----------
 const IM = BASE.main.PRODUCT.images;
 const IMAGES = IM.map((im, i) => {
-  if (i === 0) return { ...im, src: BOTTLE_MULTI_SQ, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Elmo on the label.' };
+  if (i === 0) return { ...im, src: MK.galleryMulti.src, alt: MK.galleryMulti.alt }; // main image of the gallery: the Limited Edition art of Marketing (the cart keeps the plain bottle)
   if (i === 1) return { ...im, overlay: <OvNutrients /> };
   if (i === 2) return { ...im, overlay: <OvDesigned /> };
   if (i === 5) return { ...im, src: '/assets/custom/ssm-why.jpg', overlay: <OvWhyMulti /> };
@@ -58,7 +60,7 @@ const main = {
 
 // the headings of the page (marketing only; a play on the show; the claim words are kept)
 const set = (sec, settings) => ({ ...sec, settings: { ...sec.settings, ...settings } });
-const BRAND = set(BASE.BRAND_NARRATIVE, { image: '/assets/custom/ssm-banner.jpg', heading: 'Our Neighbors Made Us The [#1 Fastest Growing] Teens & Kids Vitamin' });
+const BRAND = set(BASE.BRAND_NARRATIVE, { image: MK.multiKidsSky.src, heading: 'Our Neighbors Made Us The [#1 Fastest Growing] Teens & Kids Vitamin' });
 const PAD = { padding_top_desktop: 75, padding_bottom_desktop: 75, padding_top_mobile: 48, padding_bottom_mobile: 48 }; // --ss-pad, the vertical rhythm of the page
 const NOWAVE = { wave_top: false, wave_bottom: false }; // the tall theme waves are replaced by <Seam> (the flat modern wave) between the sections
 const BLUE = '#486ced';
@@ -162,6 +164,7 @@ export default function SesameToddlersMultiStyled({ editionPicker }) {
         </div>
         <RichText {...page.RICH_TEXT_LEGAL} />
         <p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p>
+        <FooterLegal />
         <IngredientsPopup />
       </PdpNewContext.Provider>
       <SesameFx />

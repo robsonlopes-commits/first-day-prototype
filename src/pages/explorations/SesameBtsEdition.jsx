@@ -22,6 +22,7 @@ import { Stick, LOGO, useSofiaInIframes } from '../../sections/explorations/sesa
 import { SignBadge, CountBubble, CountSection, MeetTheGang, celebrate, duckRain } from '../../sections/explorations/sesame/Sections.jsx';
 import HeroVideo from './BtsHeroVideo.jsx';
 import '../../sections/explorations/sesame/sesame.css';
+import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 
 // The Sesame Street EDITION of a Behind the Science landing (the pages start directly as this edition: no "Choose The Edition" picker, owner 2026-11-25). One layout for
 // every audience, one config per page (SesameToddlersBtsStyled.jsx, SesameToddlersProbioticBtsStyled.jsx). Rules: the Sesame Workshop license guidelines (the characters only say
@@ -152,6 +153,7 @@ export default function SesameBtsEdition({ cfg, editionPicker }) {
         <Benefits {...BENEFITS_HOME} />
       </div>
       <p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p>
+      <FooterLegal />
       <IngredientsPopup />
       <SesameFx />
     </div>

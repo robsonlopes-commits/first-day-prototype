@@ -14,6 +14,8 @@ import Benefits from '../../sections/Benefits.jsx';
 import { TEMP_HERO_HOME, BENEFITS_HOME } from '../../data/sharedSections.js';
 import SesameFx from '../../sections/explorations/sesame/Fx.jsx';
 import '../../sections/explorations/sesame/sesame.css';
+import { MK } from '../../data/marketingImages.js';
+import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 
 // EXPLORATION (not a production page): /explorations/sesame-toddlers-bundle  ("Sesame Street Toddlers' Starter Pack"). THIS file is the Sesame Street EDITION; the page starts as the original
 // (SesameToddlersBundle.jsx) and loads this one when the shopper picks it in "Choose The Edition". It follows what was learned on the Probiotic and the Multi pages: the Sesame Workshop license guidelines
@@ -67,10 +69,10 @@ const GANG = [
 const SECTIONS = [
   custom('ss-street', () => <StreetScroll wide copy={STREET_COPY} pictures={STREET_PICS} />), // right under the buy box: the street scene that moves with the scroll and zooms into a window (StreetScroll.jsx)
   custom('ss-street-seam', () => <Seam from={MINT} to="transparent" flip className="ss-seam--up" />), // the mint wave of the next section lies over the end of the picture of the inside
-  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, MINT, 'transparent', <OvBMulti />, '/assets/custom/ssm-banner.jpg'), 'Count Them Up, Neighbor! 21 Organic Superfoods Are Inside'),
+  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, MINT, 'transparent', <OvBMulti />, MK.multiKitchen.src), 'Count Them Up, Neighbor! 21 Organic Superfoods Are Inside'),
   custom('ss-wholesome', () => <Wholesome friends={false} />),
   custom('ss-wave-join', () => <div className="ss-wave-join"><Waves position="top" color={PALE} containerBackground="transparent" modern /></div>),
-  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', ROSE, PALE, SKY, <OvBProbiotic />, '/assets/custom/ss-lifestyle.jpg', { bottom_waves: false }), 'Hello, Happy Tummy! Pre, Post And Probiotic Are Inside'),
+  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', ROSE, PALE, SKY, <OvBProbiotic />, MK.probioticKitchen.src, { bottom_waves: false }), 'Hello, Happy Tummy! Pre, Post And Probiotic Are Inside'),
   head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', SKY, ROSE, SUN, <OvBSugar />, null, { bottom_waves: false }), 'Sunny Days Need Less Sugar, Up To 75% Less Than Others'),
   head(tint('image_with_text_yraceP', SUN, SKY, PALE, <OvBCompare />, null), 'Smooth, Fruity, Sweet And Natural, So Nothing To Grouch About'),
   head(byId('f2ccb107-33fa-4ce5-9679-3345884e6e32'), 'Meet The Grown Ups Behind The Science'),
@@ -86,7 +88,7 @@ const SECTIONS = [
     </div>
   )),
   byId('1686676858452369a6'),
-  custom('ss-legal', () => <p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p>),
+  custom('ss-legal', () => <><p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p><FooterLegal /></>),
 ].filter(Boolean);
 
 // the gallery: the live slides (files). First = the two Sesame bottles of the owner side by side (real cutouts on the flat #e7f4fe), the nutrition slide is the Sesame one made for the Multi
