@@ -91,10 +91,10 @@ const SECTIONS = [
   custom('ss-legal', () => <><p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p><FooterLegal /></>),
 ].filter(Boolean);
 
-// the gallery: the live slides (files). First = the two Sesame bottles of the owner side by side (real cutouts on the flat #e7f4fe), the nutrition slide is the Sesame one made for the Multi
+// the gallery: the live slides (files). First = the Marketing hero of the two Sesame bottles side by side (2000 x 2000, 2026-12-07; before: our own composite of the real cutouts), the nutrition slide is the Sesame one made for the Multi
 // page, three live infographics get a sticker, the rest are the live ones.
 const MEDIA = BASE.main.PDP_PRODUCT.media.map((m, i) => {
-  if (i === 0) return { ...m, src: '/assets/sesame/bottle-sesame-duo-square.jpg', alt: "First Day Toddlers' Starter Pack, Sesame Street edition: The Multi with Big Bird and the Pre + Post Probiotic with Elmo.", width: 1600, height: 1600 };
+  if (i === 0) return { ...m, src: MK.galleryBundle.src, alt: MK.galleryBundle.alt, width: 2000, height: 2000 };
   if (i === 2) return { ...m, src: '/assets/custom/ssm-nutrition.jpg', width: 1080, height: 1080, overlay: <OvNutritionMulti /> };
   if (i === 3) return { ...m, overlay: <OvDesigned /> };
   if (i === 6) return { ...m, overlay: <OvStrains /> };

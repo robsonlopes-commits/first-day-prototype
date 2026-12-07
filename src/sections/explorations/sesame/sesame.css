@@ -369,7 +369,15 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 .ss-page--probiotic .ss-sign b, .ss-page--multi .ss-sign b, .ss-page--bundle .ss-sign b { white-space: nowrap; } /* "Limited Edition" stays on one line */
 /* Meet The Gang to scale: Big Bird is the tallest (270px, 190px on phones), the others by the ratio of the chart; one height formula for all */
 .ss-gang--scaled { --ss-gh: 270px; }
-.ss-gang--scaled .ss-gang__row .ss-char { height: calc(var(--ss-gh) * var(--s)) !important; }
+.ss-gang--scaled .ss-gang__row li:nth-child(n) .ss-char { height: calc(var(--ss-gh) * var(--s)) !important; } /* li:nth-child(n): the older phone rule for the 2nd friend (170px, !important) used to win over this one and left Big Bird at 170px instead of 190px */
+/* Desktop: the generic desktop rules (a 185px cap on every friend and each one squeezed into a sixth of the row with object-fit: contain) flattened the scale: Big Bird (270px) and Cookie Monster (203px) both ended at 185px, so Big Bird looked small next to the bulky Cookie Monster
+   (feedback of 2026-12-07). Here every friend keeps the height of the chart and its own width, the row is centered. */
+@media (min-width: 990px) {
+  .ss-gang--scaled .ss-gang__row { justify-content: center; padding: 0 20px 6px; }
+  .ss-gang--scaled .ss-gang__row li { flex: 0 0 auto; }
+  .ss-gang--scaled .ss-gang__street { padding-top: 92px; } /* room for the bubble of the tallest friend (three lines) so it does not sit over the title */
+  .ss-page .ss-gang--scaled .ss-gang__row .ss-char { width: auto; max-height: none !important; }
+}
 @media (max-width: 749px) { .ss-gang--scaled { --ss-gh: 190px; } .ss-page .ss-gang--scaled .ss-gang__row { padding-top: 120px; } } /* the row scrolls sideways, so it clips upward: room for the tallest bubble (three lines, 78px) above Big Bird */
 /* Real Wholesome and the numbers without characters next to the claims */
 .ss-wholesome--plain .ss-wholesome__card { padding-top: 22px; }

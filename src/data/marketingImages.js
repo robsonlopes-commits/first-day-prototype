@@ -1,6 +1,7 @@
 // The lifestyle photos of the Sesame Street editions, sent by Marketing on 2026-12-07 (public/assets/marketing/). They REPLACE every lifestyle picture we had generated here (ss-kitchen, ss-bath, ss-essentials,
 // ss-berries, ss-boy, ss-lifestyle in the page body, ssm-banner, ssm-lifestyle in the page body).
-// The park and street scroll scenes (ParkScroll, StreetScroll) KEEP their own photos at the end (owner, 2026-12-07: "reverte os parallaxes"): ss-park-inside, ssm-house-inside, ssp-house-inside.
+// The park and street scroll scenes (ParkScroll, StreetScroll) use their own photos at the end: ss-park-inside, ssm-house-inside, ssp-house-inside. Marketing sent updated versions of the park (Probiotic) and the
+// living room (Multi) photos, desktop and phone, on 2026-12-07 (same file names in public/assets/custom/); the Starter Pack living room (ssp-house-inside) was not part of that delivery and is unchanged.
 // NOT replaced (the owner will send other pictures for them): the gallery of the buy box and the product list components (ss-card-*). The infographics (comparison tables, "Nutrition Never Tasted
 // So Good", "Developed with Harvard and Yale", the symptoms wheel) are not lifestyle pictures and stay.
 // Where there was no matching picture the same photo is used again. Multi bottle (Elmo): kids, girl, kitchen, tote. Probiotic bottle (Cookie Monster): all the others.
@@ -8,6 +9,7 @@ const D = '/assets/marketing/';
 export const MK = {
   // The MAIN image of the gallery of the buy box (2000 x 2000, "Limited Edition" art with the official bottle), sent by Marketing on 2026-12-07. Only the first slide of each gallery changes.
   galleryMulti: { src: `${D}mk-gallery-multi-limited-edition.webp`, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Elmo on the label, in front of a Sesame Street scene with the words Limited Edition.' },
+  galleryBundle: { src: `${D}mk-gallery-bundle-limited-edition.webp`, alt: "First Day Toddlers' Starter Pack, Sesame Street edition: The Multi with Elmo on the label and the Pre + Post Probiotic with Cookie Monster on the label, side by side in front of a Sesame Street sky and skyline." },
   galleryProbiotic: { src: `${D}mk-gallery-probiotic-limited-edition.webp`, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Cookie Monster on the label, in front of a park scene with the words Limited Edition.' },
   // Toddlers' Multi
   multiKidsSky: { src: `${D}mk-multi-kids-sky.jpg`, alt: 'Two children laugh at the camera against a blue sky, each holding The Multi bottle.' },
