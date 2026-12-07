@@ -48,7 +48,7 @@ const CFG = {
   audience: 'trmv',
   vanity: 'Yummy Gummies For Happy Growers And [Supported Growth & Development]',
   headline: "Neighbor, Meet The [Science–Driven Gummy Vitamin] That's Redefining Toddler Nutrition",
-  video: VIDEO_MULTI, // the hero video (AI mockup) and its prompts: src/data/btsVideos.js
+  video: VIDEO_MULTI, // the hero video: src/data/btsVideos.js
   gallery,
   acc1: { heading: 'Two Daily Gummies Target Six Symptoms Of Nutrient Deficiencies. Count Them, Neighbor!', image: '/assets/custom/ssb-wheel.png', sticker: <StSymptoms /> },
   acc2: { heading: 'Raising The Bar On Toddler Nutrition, One Sunny Day At A Time', image: '/assets/custom/ssb-raising.jpg', sticker: <StRaising /> },

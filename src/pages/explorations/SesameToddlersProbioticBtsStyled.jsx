@@ -33,7 +33,7 @@ const CFG = {
   audience: 'trpb',
   vanity: 'Gentle 3\u2060-\u2060In\u2060-\u20601 Tummy Helper For [Softer, Easier\u2060-\u2060To\u2060-\u2060Pass\u00a0Stools]',
   headline: 'Neighbor, Meet The [Gentle 3\u2060-\u2060In\u2060-\u20601 Gummy] For Softer, Easier\u2060-\u2060To\u2060-\u2060Pass\u00a0Stools',
-  video: VIDEO_PROBIOTIC, // the hero video (AI mockup) and its prompts: src/data/btsVideos.js
+  video: VIDEO_PROBIOTIC, // the hero video: src/data/btsVideos.js
   gallery,
   acc1: { heading: 'One, Two, Three Gut Helpers In One Yummy Daily Gummy', image: MK.probioticDuffel.src, sticker: <StHelpers /> },
   acc2: { heading: 'Raising The Bar On Toddler Gut Health, One Sunny Day At A Time', image: MK.probioticPicnic.src, sticker: <StBath /> },

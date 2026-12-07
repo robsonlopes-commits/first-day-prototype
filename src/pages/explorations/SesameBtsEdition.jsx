@@ -80,7 +80,7 @@ export default function SesameBtsEdition({ cfg, editionPicker }) {
   const hero = {
     ...withCss(heroSec),
     headline: cfg.headline, description: c.hero.description, cta_text: c.hero.cta, stars_text: c.hero.starsText,
-    hero_image: '', hero_image_mobile: '', mobile_image_full_width: c.hero.mobileImageFullWidth, // an AI video takes the place of the picture (BtsHeroVideo.jsx, in the .v1-hero-image-placeholder slot)
+    hero_image: '', hero_image_mobile: '', mobile_image_full_width: c.hero.mobileImageFullWidth, // the hero video takes the place of the picture (BtsHeroVideo.jsx, in the .v1-hero-image-placeholder slot)
   };
   const heroBlocks = heroSec.blocks.map((b) => (b.type === 'temp-testimonial'
     ? { ...b, settings: { ...b.settings, avatar: sh(c.hero.creator.avatar), name: c.hero.creator.name, quote: c.hero.creator.quote } }
