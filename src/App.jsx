@@ -30,12 +30,14 @@ const ProductRedirect = lazy(() => import('./pages/ProductRedirect.jsx'));
 const Sale = lazy(() => import('./pages/Sale.jsx'));
 const SharedPreview = lazy(() => import('./pages/SharedPreview.jsx'));
 const PrototypeIndex = lazy(() => import('./pages/PrototypeIndex.jsx'));
+const ColorPaletteComparison = lazy(() => import('./pages/explorations/ColorPaletteComparison.jsx'));
 
 export default function App() {
   return (
     <Routes>
       <Route path="/__shared" element={<Suspense fallback={null}><SharedPreview /></Suspense>} />
       <Route path="/__prototype" element={<Suspense fallback={null}><PrototypeIndex /></Suspense>} />
+      <Route path="/explorations/color-palette" element={<Suspense fallback={null}><ColorPaletteComparison /></Suspense>} />
       <Route
         path="*"
         element={
