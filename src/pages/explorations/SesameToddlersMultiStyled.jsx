@@ -53,7 +53,7 @@ const IMAGES = IM.map((im, i) => {
 const main = {
   ...BASE.main,
   PRODUCT: { ...BASE.main.PRODUCT, images: IMAGES, cartImage: BOTTLE_MULTI_SQ, vanityTitle: 'Yummy Gummies For Happy Growers And [Supported Growth & Development]' },
-  SLOT_INFO_TOP: <SignBadge limited />,
+  SLOT_INFO_TOP: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />,
   SLOT_QTY_HEADER: ({ qty }) => <CountBubble qty={qty} unit="bottle" />, // "Four bottles! Ah ah ah!" (as on the Probiotic page: the owner asked for the word, the guidelines would rather have only "Four!", check with Sesame at approval)
   onAddToCart: celebrate,
 };

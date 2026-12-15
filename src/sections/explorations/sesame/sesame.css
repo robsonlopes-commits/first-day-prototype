@@ -219,6 +219,34 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
   .ss-count-q__say .ss-bubble { display: inline-block; }
 }
 
+/* the sign wiggles for a moment every few seconds (a hint that it can be tapped), and not at all with reduced motion */
+@keyframes ss-sign-wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-5deg) scale(1.05); } 90% { transform: rotate(4deg) scale(1.05); } 94% { transform: rotate(-3deg); } 97% { transform: rotate(2deg); } }
+.ss-sign--wiggle img { animation: ss-sign-wiggle 5.5s ease-in-out 2s infinite; transform-origin: 50% 70%; }
+@media (prefers-reduced-motion: reduce) { .ss-sign--wiggle img { animation: none; } }
+
+/* the playful line is the whole card: it may wrap (the "Limited Edition" title is kept on one line by the rule below) and is a little smaller on phones */
+.ss-page .ss-sign.ss-sign--fun b { white-space: normal; text-wrap: balance; }
+@media (max-width: 749px) { .ss-page .ss-sign.ss-sign--fun b { font-size: 17px; } }
+
+/* the "Tap Me!" pill: a blue pill (so the yellow duckie pops) with a bobbing rubber duckie. A narrow card (phones, the buy box on small desktops): a small tilted sticker on the top right corner. A wide card: at the right end of the strip. */
+.ss-sign--fun { position: relative; }
+.ss-page .ss-sign .ss-sign__go { position: absolute; top: -13px; right: 14px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px 3px 6px; border-radius: 999px; background: #3b6fd8; color: #fff; transform: rotate(4deg); font-style: normal; }
+.ss-page .ss-sign .ss-sign__go img { width: 24px; height: auto; flex: none; animation: ss-go-bob 1.6s ease-in-out infinite; transform-origin: 50% 80%; }
+.ss-page .ss-sign .ss-sign__go em { font: 700 14px/1 var(--ss-font); font-style: normal; white-space: nowrap; }
+@keyframes ss-go-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-3px) rotate(6deg); } }
+.ss-sign--fun:hover .ss-sign__go { transform: rotate(0) scale(1.06); }
+.ss-sign-wrap { container-type: inline-size; }
+/* press and focus feedback of the playful card, subtle like a Material button: a soft translucent blue ring around the card that grows in about 120ms (an outline that follows the rounded corners, since box-shadow is not allowed on this page) */
+.ss-page .ss-sign--fun { outline: 0 solid rgba(59, 111, 216, 0); outline-offset: 0; transition: transform 140ms ease, outline-width 120ms ease-out, outline-color 120ms ease-out; }
+.ss-page .ss-sign--fun:active, .ss-page .ss-sign--fun:focus-visible { outline-width: 5px; outline-color: rgba(59, 111, 216, 0.22); }
+@container (min-width: 560px) {
+  .ss-page .ss-sign .ss-sign__go { position: static; margin-left: auto; flex: none; transform: none; padding: 7px 18px 7px 10px; gap: 8px; }
+  .ss-page .ss-sign .ss-sign__go img { width: 38px; }
+  .ss-page .ss-sign .ss-sign__go em { font-size: 17px; }
+  .ss-sign--fun:hover .ss-sign__go { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .ss-page .ss-sign .ss-sign__go img { animation: none; } .ss-page .ss-sign--fun { transition: none; } }
+
 /* desktop only: the title stays next to the sign and "Tap the sign for a surprise" goes to the right end of the strip */
 @media (min-width: 990px) {
   .ss-sign > span { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }

@@ -120,7 +120,7 @@ export default function SesameBtsEdition({ cfg, editionPicker }) {
       <AccordionBlock {...accordionProps(T.accordion_block_driBft, acc1, cfg.acc1.image)} />
       {cfg.acc1.sticker && <Stick sec={sid(acc1Id)} target=".accordion-block__image-wrapper">{cfg.acc1.sticker}</Stick>}
       <StandaloneProduct id={spSec.id} settings={withCss(spSec)} blocks={spSec.blocks} product={P}
-        ex={{ slotInfoTop: <SignBadge limited />, slotQtyHeader: ({ qty }) => <CountBubble qty={qty} unit="bottle" />, slotAfterQty: editionPicker, onAddToCart: celebrate }} />
+        ex={{ slotInfoTop: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />, slotQtyHeader: ({ qty }) => <CountBubble qty={qty} unit="bottle" />, slotAfterQty: editionPicker, onAddToCart: celebrate }} />
       <TempSelloutNotice id={sellSec.id} settings={sellSec.settings} />
       {cfg.scene /* the scroll scene right under the buy box, like the PDPs */}
       <Seam from={tl ? SKY : CREAM} to="transparent" flip className="ss-seam--up" /> {/* the wave of the next section lies over the end of the picture of the scene */}

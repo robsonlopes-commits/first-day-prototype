@@ -111,7 +111,7 @@ const CLOSING = {
 const main = {
   ...BASE.main,
   PDP_PRODUCT: { ...BASE.main.PDP_PRODUCT, media: MEDIA, vanityTitle: 'Gummy Multivitamins & Probiotic For Happy Growers And [Improved Immunity & Behavior]' },
-  SLOT_INFO_TOP: <SignBadge limited />,
+  SLOT_INFO_TOP: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />,
   SLOT_QTY_HEADER: ({ qty }) => <CountBubble qty={qty} unit="pack" />,
   onAddToCart: celebrate,
 };

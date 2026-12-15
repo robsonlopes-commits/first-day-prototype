@@ -8,13 +8,21 @@ export const duckRain = () => window.dispatchEvent(new CustomEvent('ss:ducks'));
 
 /* ---------- the strip above the title of the buy box: the Sesame Street sign (tap it for a surprise) ---------- */
 // `limited`: the title reads "Limited Edition" (the logo next to it already says Sesame Street)
-export function SignBadge({ limited = false }) {
-  return (
-    <button type="button" className="ss-sign" onClick={duckRain} aria-label={`${limited ? 'Limited edition, ' : ''}Sesame Street edition. Tap for a surprise.`}>
+// `fun`: a playful line that REPLACES the title (used where the picture already says "Limited Edition"): it is the whole message of the card, bold, with a blue "Tap Me!" pill (a rubber duckie that bobs) on the right.
+// The surprise is the rubber duckies rain (see Fx.jsx).
+// `wiggle`: the sign gives a small wiggle now and then, so it looks tappable.
+export function SignBadge({ limited = false, fun = '', wiggle = false }) {
+  const label = fun ? `Sesame Street. ${fun}` : `${limited ? 'Limited edition, ' : ''}Sesame Street edition. Tap for a surprise.`;
+  const button = (
+    <button type="button" className={`ss-sign${wiggle ? ' ss-sign--wiggle' : ''}${fun ? ' ss-sign--fun' : ''}`} onClick={duckRain} aria-label={label}>
       <img src={LOGO} alt="" draggable="false" />
-      <span><b>{limited ? 'Limited Edition' : 'Sesame Street Edition'}</b><small>Tap the sign for a surprise</small></span>
+      {fun
+        ? <><span><b>{fun}</b></span><i className="ss-sign__go" aria-hidden="true"><img src={PR('duck-front')} alt="" draggable="false" /><em>Tap Me!</em></i></>
+        : <span><b>{limited ? 'Limited Edition' : 'Sesame Street Edition'}</b><small>Tap the sign for a surprise</small></span>}
     </button>
   );
+  // the playful card sizes its "Tap Me!" pill by the width of the card (container query), so it sits in the wrapper
+  return fun ? <div className="ss-sign-wrap">{button}</div> : button;
 }
 
 /* ---------- under the quantity cards: the Count counts the bottles ---------- */

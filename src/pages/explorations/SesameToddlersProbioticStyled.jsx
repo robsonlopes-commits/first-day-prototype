@@ -104,7 +104,7 @@ const CLOSING = {
 const main = {
   ...BASE.main,
   PDP_PRODUCT: { ...BASE.main.PDP_PRODUCT, media: MEDIA, vanityTitle: 'Gentle 3-In-1 Tummy Helper For [Softer, Easier-To-Pass Stools]' },
-  SLOT_INFO_TOP: <SignBadge limited />,
+  SLOT_INFO_TOP: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />,
   SLOT_QTY_HEADER: ({ qty }) => <CountBubble qty={qty} unit="bottle" />, // "Four bottles! Ah ah ah!" (the owner asked for the word back; the license guidelines would rather have only "Four!", check with Sesame at approval)
   onAddToCart: celebrate,
 };
