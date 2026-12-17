@@ -1,0 +1,134 @@
+/* Decorate Your Bottle (buy box of /explorations/stickers). White page, no box-shadow (outline for glows), Sofia Pro from the page. */
+.st-studio { margin: 22px 0 -12px; /* the template adds 32px under the purchase block: this leaves 20px before Add To Cart (the owner's 36px template margin with this block at -16px) */ font-family: inherit; color: #2c3d50; }
+.st-studio__title { margin: 0 0 16px; }
+
+/* the stage: a pale sea, the bottle at real size, the stickers on top */
+.st-stage { position: relative; overflow: hidden; border: 1px solid #e3e3ee; border-radius: 16px; background: linear-gradient(180deg, #e6f5ff 0%, #f6fbff 100%); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.st-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; pointer-events: none; background-repeat: repeat-x; background-size: 123px 40px; background-position: bottom;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 52'%3E%3Cpath fill='%23d3ebfb' d='M0 22 C20 8 40 8 60 22 S100 36 120 22 S150 10 160 18 V52 H0Z'/%3E%3C/svg%3E"); }
+.st-bubble { position: absolute; bottom: -20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.35); pointer-events: none; animation: st-rise 9s linear infinite; }
+.st-bubble--s { width: 9px; height: 9px; animation-duration: 7s; }
+.st-bottle { position: absolute; left: 50%; top: 14px; height: 198px; width: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 92%; pointer-events: none; z-index: 1; }
+.st-bottle.is-hop { animation: st-hop 420ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+/* stickers on the bottle. The outer box is positioned and dragged, the inner picture plays the slap, the landing and the spin */
+.st-placed { position: absolute; left: 50%; top: 0; cursor: grab; touch-action: none; z-index: 2; }
+.st-placed.is-drag { cursor: grabbing; }
+.st-placed__img { display: block; width: 100%; height: auto; pointer-events: none; transform: rotate(var(--r, 0deg)); transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.st-placed.is-drag .st-placed__img { transform: rotate(calc(var(--r, 0deg) + 4deg)) scale(1.1); transition-duration: 120ms; }
+.st-placed__img.is-slap { animation: st-slap 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.st-placed__img.is-land { animation: st-land 240ms ease-out; }
+.st-placed:focus-visible { outline: 3px solid rgba(119, 108, 177, 0.5); outline-offset: 4px; border-radius: 12px; }
+
+/* the pun of the sticker you just stuck */
+.st-say { position: absolute; left: 0; right: 0; top: 8px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
+.st-hint { position: absolute; left: 50%; bottom: 5px; z-index: 70; transform: translateX(-50%); padding: 5px 12px; border: 1px solid #d9d6ec; border-radius: 999px; background: #fff; color: #776cb1; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; pointer-events: none; animation: st-hint 2.4s ease-in-out infinite; }
+.st-say b { padding: 7px 14px; border-radius: 999px; background: #776cb1; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; animation: st-say 1.7s ease-out forwards; }
+
+/* sparkles when all six are stuck */
+.st-sparks { position: absolute; left: 50%; top: 52%; z-index: 65; width: 0; height: 0; pointer-events: none; }
+.st-spark { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; fill: #ffc62f; opacity: 0; animation: st-spark 1.1s ease-out forwards; }
+
+/* the sheet: six places on the two sides of the bottle (3 and 3); a stuck one leaves an empty place */
+.st-tray { position: absolute; left: 0; right: 0; top: 34px; bottom: 30px; z-index: 1; display: flex; justify-content: space-between; padding: 0 8px; pointer-events: none; }
+.st-tray__col { display: flex; flex-direction: column; justify-content: space-between; width: 31%; max-width: 104px; }
+.st-tray__btn { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; margin: 2px 0; padding: 0; border: 2px dashed transparent; border-radius: 12px; touch-action: none; background: transparent; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; transition: transform 140ms ease; }
+.st-tray__btn img { max-width: 92%; max-height: 92%; width: auto; height: auto; pointer-events: none; transition: filter 200ms ease, opacity 200ms ease, transform 200ms ease; }
+.st-tray__btn:active { transform: scale(0.94); }
+.st-tray__btn:focus-visible { outline: 3px solid rgba(119, 108, 177, 0.5); outline-offset: 2px; }
+.st-tray__btn.is-used { border-color: #b9cfe4; touch-action: auto; }
+.st-tray__btn.is-used img { filter: grayscale(1); opacity: 0.18; transform: scale(0.9); }
+.st-tray__btn.is-hint img { animation: st-bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.22s); }
+/* the only button: start over (an icon, shown once something is stuck) */
+.st-reset { position: absolute; right: 8px; top: 8px; z-index: 80; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid #d9d6ec; border-radius: 50%; background: #fff; color: #776cb1; cursor: pointer; -webkit-tap-highlight-color: transparent; animation: st-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.st-reset svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms ease; }
+.st-reset:active { background: #eeedf6; }
+.st-reset:active svg { transform: rotate(-200deg); }
+.st-reset:focus-visible { outline: 3px solid rgba(119, 108, 177, 0.5); outline-offset: 2px; }
+
+/* the $1 add-on: one big, easy row */
+.st-add { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 16px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 16px; background: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color 140ms ease, background-color 140ms ease; }
+.st-add[data-nudge] { animation: st-nudge 700ms ease-out; }
+.st-add.is-on { border-color: #776cb1; outline: 1px solid #776cb1; outline-offset: -1px; background: #f6f5fb; } /* selected: 2px look without moving anything */
+.st-add__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.st-add__box { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #b8bccf; border-radius: 8px; background: #fff; will-change: transform; transition: background-color 140ms ease, border-color 140ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.st-add__box svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 220ms ease 60ms; }
+.st-add.is-on .st-add__box { background: #776cb1; border-color: #776cb1; transform: scale(1.08); }
+.st-add.is-on .st-add__box svg { stroke-dashoffset: 0; }
+.st-add__input:focus-visible + .st-add__box { outline: 3px solid rgba(119, 108, 177, 0.5); outline-offset: 3px; }
+.st-add__sheet { flex: none; width: 40px; height: 40px; object-fit: contain; transform: rotate(-6deg); will-change: transform; transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.st-add.is-on .st-add__sheet { transform: rotate(5deg) scale(1.08); animation: st-sheet 460ms cubic-bezier(0.25, 0.9, 0.35, 1) both; }
+.st-add__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.st-add__txt strong { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.st-add__txt small { font-size: 13.5px; line-height: 1.35; color: #5b6b7c; text-wrap: pretty; }
+.st-add__price { flex: none; padding: 6px 11px; border-radius: 999px; background: #ffc62f; color: #2c3d50; font-size: 16px; font-weight: 700; line-height: 1; transform: rotate(-4deg); }
+
+@keyframes st-pop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes st-hint { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-3px); } }
+@keyframes st-sheet { 0% { transform: rotate(-6deg) scale(1); } 35% { transform: rotate(11deg) scale(1.34); } 68% { transform: rotate(2deg) scale(0.97); } 100% { transform: rotate(5deg) scale(1.08); } }
+@keyframes st-rise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(-250px) translateX(10px); opacity: 0; } }
+@keyframes st-hop { 0% { transform: translateX(-50%) scale(1, 1); } 30% { transform: translateX(-50%) scale(1.04, 0.95); } 60% { transform: translateX(-50%) translateY(-6px) scale(0.98, 1.03); } 100% { transform: translateX(-50%) scale(1, 1); } }
+@keyframes st-slap { 0% { transform: scale(1.9) rotate(calc(var(--r, 0deg) - 28deg)); opacity: 0; } 55% { transform: scale(0.9) rotate(var(--r, 0deg)); opacity: 1; } 100% { transform: scale(1) rotate(var(--r, 0deg)); opacity: 1; } }
+@keyframes st-land { 0% { transform: scale(1.12) rotate(var(--r, 0deg)); } 60% { transform: scale(0.95) rotate(var(--r, 0deg)); } 100% { transform: scale(1) rotate(var(--r, 0deg)); } }
+@keyframes st-say { 0% { transform: translateY(8px) scale(0.7); opacity: 0; } 12% { transform: translateY(0) scale(1.06); opacity: 1; } 22% { transform: scale(1); } 80% { opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
+@keyframes st-spark { 0% { transform: rotate(var(--a)) translateY(0) scale(0.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1) rotate(140deg); opacity: 0; } }
+@keyframes st-bob { 0%, 70%, 100% { transform: translateY(0) rotate(0deg); } 80% { transform: translateY(-5px) rotate(-4deg); } 90% { transform: translateY(0) rotate(3deg); } }
+@keyframes st-nudge { 0% { transform: scale(1); } 25% { transform: scale(1.035) rotate(-0.6deg); } 50% { transform: scale(0.99) rotate(0.5deg); } 75% { transform: scale(1.02); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-studio * { animation: none !important; transition: none !important; }
+  .st-bubble { display: none; }
+}
+
+/* ---------- version B: the link on the checkbox row and the bottom sheet ---------- */
+.st-studio--b .st-add { margin-top: 0; }
+.st-add__link { align-self: flex-start; margin: 4px 0 0; padding: 4px 0; border: 0; background: none; color: #776cb1; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-add__link:focus-visible { outline: 3px solid rgba(119, 108, 177, 0.5); outline-offset: 2px; border-radius: 4px; }
+
+.st-sheet { position: fixed; inset: 0; z-index: 20000; font-family: inherit; color: #2c3d50; }
+.st-sheet__backdrop { position: absolute; inset: 0; background: rgba(44, 61, 80, 0.5); opacity: 0; transition: opacity 260ms ease; }
+.st-sheet.is-shown .st-sheet__backdrop { opacity: 1; }
+.st-sheet__panel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 92vh; max-height: 92dvh; border-radius: 24px 24px 0 0; background: #fff; transform: translateY(100%); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.st-sheet.is-shown .st-sheet__panel { transform: translateY(0); }
+.st-sheet__grab { flex: none; display: flex; justify-content: center; padding: 10px 0 6px; cursor: grab; touch-action: none; }
+.st-sheet__handle { width: 44px; height: 5px; border-radius: 3px; background: #d5d9e2; }
+.st-sheet__x { position: absolute; right: 12px; top: 12px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #f1f2f6; color: #2c3d50; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-sheet__x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.st-sheet__x:focus-visible { outline: 3px solid rgba(119, 108, 177, 0.5); outline-offset: 2px; }
+.st-sheet__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; }
+.st-sheet__title { margin: 0 44px 16px 0; font-size: 22px; font-weight: 700; line-height: 1.2; text-transform: none; letter-spacing: normal; color: #2c3d50; }
+.st-sheet__lead { margin: 16px 0 0; font-size: 15px; line-height: 1.4; color: #5b6b7c; }
+.st-sheet__lead span { display: block; } /* one sentence per line, so a line never breaks in the middle of a sentence */
+.st-sheet__lead strong { display: block; margin-bottom: 2px; font-size: 18px; font-weight: 700; line-height: 1.25; color: #2c3d50; }
+.st-sheet__foot { flex: none; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid #eef0f5; background: #fff; }
+.st-sheet__cta { width: 100%; min-height: 56px; }
+.st-sheet__cta:disabled { opacity: 0.7; cursor: default; }
+@media (min-width: 750px) {
+  .st-sheet__panel { left: 50%; right: auto; width: 480px; transform: translate(-50%, 100%); }
+  .st-sheet.is-shown .st-sheet__panel { transform: translate(-50%, 0); }
+}
+
+/* prototype only: the floating A/B switch */
+.st-ver { position: fixed; right: 10px; bottom: 10px; z-index: 9000; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: rgba(44, 61, 80, 0.92); color: #fff; font-family: inherit; }
+.st-ver__label { margin-right: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.st-ver__btn { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-ver__btn[aria-pressed='true'] { background: #fff; color: #2c3d50; }
+.st-ver__btn:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .st-sheet__panel, .st-sheet__backdrop { transition: none !important; } }
+
+/* narrow phones (360 and 375 wide): the small line "Six fun stickers included" must stay on one line */
+@media (max-width: 389px) {
+  .st-add { gap: 8px; }
+  .st-add__txt small { font-size: 12.5px; }
+  .st-add__price { padding: 6px 9px; font-size: 15px; }
+}
+
+/* version B: the sheet moves to the right, bigger, with the $1 badge hanging right under it like a price tag (it only touches the edge of the sheet, it does not cover the stickers) */
+.st-add__pair { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; width: 76px; }
+.st-add--b .st-add__sheet { width: 66px; height: 66px; }
+.st-add--b .st-add__price { position: relative; margin-top: -8px; }
+.st-add--b .st-add__txt { order: -1; } /* version B: text first, then the checkbox, then the sheet with its badge (the checkbox sits on the right, next to the image) */
+.st-add--b .st-add__box { order: 2; } /* version B, option 2: the checkbox goes after the image, at the far right */
+/* version B: 20px side padding and a wider gap between the image and the checkbox */
+.st-add--b { padding-left: 20px; padding-right: 20px; }
+.st-add--b .st-add__box { margin-left: 12px; }

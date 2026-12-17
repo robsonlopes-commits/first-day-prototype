@@ -11,6 +11,7 @@ const GROUPS = {
 };
 // { to: route, name, desc: 8 words or fewer, date: 'YYYY-MM-DD' (day it was started), group?: key of GROUPS }
 const explorations = [
+  { to: '/explorations/stickers', name: 'Stickers', desc: 'Kids Multi PDP with a $1 sticker sheet add-on.', date: '2026-12-17' },
   { to: '/explorations/color-palette', name: 'Color palette', desc: 'Design System to new brand colors, side by side.', date: '2026-12-15' },
   { to: '/explorations/sesame-home', name: 'Home', desc: 'Plain copy of the homepage, nothing changed yet.', date: '2026-11-24', group: 'sesame' },
   { to: '/explorations/sesame-sale', name: 'Sale', desc: 'Copy of the sale page with Sesame Street as a category.', date: '2026-12-07', group: 'sesame' },

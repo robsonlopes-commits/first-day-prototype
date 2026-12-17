@@ -10,5 +10,6 @@ export const reploImg = (name) => `/assets/replo/${name}`;
 export const themeAsset = (name) => `/assets/theme/${name}`;
 // Your own new images (not on the production CDN yet): drop the file in public/assets/custom/ and use customImg('name.png').
 // They are committed and deployed with the site.
+export const stickerImg = (name, ext = 'svg') => `/assets/stickers/sticker-${name}.${ext}`;
 export const customImg = (name) => `/assets/custom/${name}`;
 export const extImg = (hostAndPath) => `/assets/ext/${hostAndPath.replace(/^https?:\/\//, '')}`;
