@@ -103,9 +103,12 @@
 .st-sheet__foot { flex: none; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid #eef0f5; background: #fff; }
 .st-sheet__cta { width: 100%; min-height: 56px; }
 .st-sheet__cta:disabled { opacity: 0.7; cursor: default; }
-@media (min-width: 750px) {
-  .st-sheet__panel { left: 50%; right: auto; width: 480px; transform: translate(-50%, 100%); }
-  .st-sheet.is-shown .st-sheet__panel { transform: translate(-50%, 0); }
+@media (min-width: 750px) { /* desktop: a centered modal (fade and a small scale), not a bottom sheet */
+  .st-sheet__panel { top: 50%; left: 50%; right: auto; bottom: auto; width: 520px; max-height: 90vh; border-radius: 24px; opacity: 0; transform: translate(-50%, -47%) scale(0.97); transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease; }
+  .st-sheet.is-shown .st-sheet__panel { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .st-sheet__grab { display: none; } /* no swipe handle on desktop */
+  .st-sheet__body { padding-top: 24px; }
+  .st-sheet__x { top: 16px; right: 16px; }
 }
 
 /* prototype only: the floating A/B switch */
@@ -135,3 +138,39 @@
 /* version B: 20px side padding and a wider gap between the image and the checkbox */
 .st-add--b { padding-left: 20px; padding-right: 20px; }
 .st-add--b .st-add__box { margin-left: 12px; }
+
+/* ---- buy box look copied from the All-in-1 Bundle (scoped to this page, the real PDPs are untouched) ---- */
+.st-page .PBFCM-PDP-cart-summary__button { min-height: 64px; padding: 0 40px; font-size: 20px; gap: 12px; }
+.st-page .PBFCM-PDP-cart-summary__button .PBFCM-PDP-cart-summary__button-text { font-size: 20px; }
+.st-page .PBFCM-PDP-cart-summary__button svg { width: 28px; height: 28px; }
+.st-page .fd-savings-display { margin: 16px 0 12px !important; padding: 16px 20px !important; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-card); }
+.st-page .fd-savings-display__row { align-items: center; gap: 12px; }
+.st-page .fd-savings-display__label { font-size: 16px; font-weight: 600; color: var(--color-text-on-light-1); }
+.st-page .fd-savings-display__final { font-size: 24px; font-weight: 700; }
+.st-page .fd-savings-display__compare { font-size: 16px; color: var(--color-text-on-light-2); }
+.st-page .fd-savings-display__savings { border-radius: 4px; }
+.st-page .product__custom-liquid:has(> .usprow:not(.st-usp)) { display: none; } /* the three badge images are replaced by the trust card below */
+.st-page .usprow.st-usp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; margin: 0; padding: 14px 12px; border: 0; border-radius: var(--radius-xl); background: var(--color-surface-card); }
+.st-page .usp { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 0 4px; box-sizing: border-box; text-align: left; }
+.st-page .usp__icon { flex: 0 0 auto; display: inline-flex; color: var(--color-accent-purple); }
+.st-page .usp__label { font-size: 14px; line-height: 1.3; color: var(--color-text-on-light-2); }
+.st-page .usp__label strong { display: block; font-size: 15px; font-weight: 700; color: var(--color-text-on-light-1); }
+@media (max-width: 749px) {
+  .st-page .PBFCM-PDP-cart-summary__button { min-height: 60px; padding: 0 24px; }
+  .st-page .fd-savings-display { padding: 14px 16px !important; }
+  .st-page .fd-savings-display__final { font-size: 22px; }
+  .st-page .usprow.st-usp { padding: 14px 8px; gap: 4px; }
+  .st-page .usp { flex-direction: column; gap: 6px; text-align: center; padding: 0 2px; }
+  .st-page .usp__label { font-size: 12px; }
+  .st-page .usp__label strong { font-size: 13px; }
+}
+/* the sticker block now sits under the trust row: normal spacing instead of the one tuned to sit above Add To Cart */
+.st-page .st-studio { margin: 24px 0 0; }
+
+/* version A: the checkbox is on top (under the title), the playground below it */
+.st-studio--a .st-add { margin: 0 0 14px; }
+.st-page .fd-savings-display-attach--rows { display: none; } /* the free gift line under the Subtotal is hidden on this page */
+
+/* the footer strip must not poke out of the rounded corners, and the A/B switch hides while the sheet or modal is open */
+.st-sheet__panel { overflow: hidden; }
+body:has(.st-sheet) .st-ver { visibility: hidden; }

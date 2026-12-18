@@ -238,9 +238,10 @@ function PurchaseContent() {
 
   // PBFCM-PDP-controller.js: summary = unit price x qty; the free gift counts in the struck-through total once the order reaches the threshold
   const unit = monthly ? P.monthlyPrice : P.otpPrice;
-  const sale = unit * qty;
+  const extra = ex.useSubtotalExtra ? ex.useSubtotalExtra() : 0; // opt-in hook (explorations): dollars added to the Subtotal at full price (a $1 add-on), the saving stays the same
+  const sale = unit * qty + extra;
   const giftUnlocked = qty * PRODUCT.price >= P.gift.threshold;
-  const compare = qty * PRODUCT.price + (giftUnlocked ? P.gift.value : 0);
+  const compare = qty * PRODUCT.price + (giftUnlocked ? P.gift.value : 0) + extra;
   const saving = compare - sale;
   const onSale = saving > 0.004;
   const sd = SAVINGS_DISPLAY;
@@ -406,7 +407,7 @@ const ArrowRight = () => (
 );
 
 export default function MainProductV2({ id: idProp, onReadClinicianReviews }) {
-  const { SECTION_ID, PRODUCT, USP_IMAGES, COLLAPSIBLE_TABS, CROSSLINKS, FRONTROW_BADGE, SLOT_INFO_TOP } = usePdpNew(); // FRONTROW_BADGE (optional): { html } = widget document of the product
+  const { SECTION_ID, PRODUCT, USP_IMAGES, COLLAPSIBLE_TABS, CROSSLINKS, FRONTROW_BADGE, SLOT_INFO_TOP, SLOT_AFTER_USP } = usePdpNew(); // FRONTROW_BADGE (optional): { html } = widget document of the product
   const id = idProp || SECTION_ID;
   const jumpToReviews = (e) => {
     e?.preventDefault();
@@ -435,6 +436,7 @@ export default function MainProductV2({ id: idProp, onReadClinicianReviews }) {
                   {USP_IMAGES.map((u) => (<div key={u.alt} className="usp"><Img src={u.src} alt={u.alt} /></div>))}
                 </div>
               </div>
+              {SLOT_AFTER_USP /* opt-in (explorations): a node under the trust row */}
               {COLLAPSIBLE_TABS.map((t) => <CollapsibleTab key={t.heading} tab={t} />)}
               <div className="crosslinks-container">
                 <div className="crosslinks-header"><span className="crosslinks-header__age">{CROSSLINKS.age.prefix}<b>{CROSSLINKS.age.ages}</b></span></div>
