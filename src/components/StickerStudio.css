@@ -109,11 +109,14 @@
 }
 
 /* prototype only: the floating A/B switch */
-.st-ver { position: fixed; right: 10px; bottom: 10px; z-index: 9000; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: rgba(44, 61, 80, 0.92); color: #fff; font-family: inherit; }
-.st-ver__label { margin-right: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
-.st-ver__btn { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.st-ver__btn[aria-pressed='true'] { background: #fff; color: #2c3d50; }
-.st-ver__btn:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.st-ver { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 9000; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; border-radius: 999px; background: #0e0e10; color: #fff; outline: 2px solid #fff; outline-offset: -5px; font-family: inherit; white-space: nowrap; }
+.st-ver::before { content: ''; position: absolute; inset: 0; border-radius: inherit; outline: 3px solid #0e0e10; animation: st-ver-ping 1.8s ease-out 3; pointer-events: none; } /* three pings when the page opens, so it is hard to miss (transform and opacity only) */
+@keyframes st-ver-ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.28, 1.7); opacity: 0; } }
+.st-ver__label { margin-right: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; }
+.st-ver__btn { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.st-ver__btn[aria-pressed='true'] { background: #fff; color: #0e0e10; }
+.st-ver__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .st-ver::before { animation: none; display: none; } }
 @media (prefers-reduced-motion: reduce) { .st-sheet__panel, .st-sheet__backdrop { transition: none !important; } }
 
 /* narrow phones (360 and 375 wide): the small line "Six fun stickers included" must stay on one line */
