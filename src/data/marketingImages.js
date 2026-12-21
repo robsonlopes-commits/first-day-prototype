@@ -26,4 +26,12 @@ export const MK = {
   probioticPicnic: { src: `${D}mk-probiotic-picnic.jpg`, alt: 'Two toddlers play with picture cards on a picnic blanket in a park, with the Pre + Post Probiotic bottle, grapes, popcorn and sandwiches.' },
   probioticKitchen: { src: `${D}mk-probiotic-kitchen-veg.jpg`, alt: 'The Pre + Post Probiotic bottle on a wooden board in a sunny kitchen, with broccoli, carrots, red pepper, spinach, blueberries, an apple and an orange.' },
   probioticDuffel: { src: `${D}mk-probiotic-duffel-bag.jpg`, alt: 'The Pre + Post Probiotic bottle in an open yellow sports bag with soccer shoes, a jersey, a water bottle and a towel.' },
+  // Real photos (UGC) sent by the team on 2026-12-21 to replace the AI images on the two Sesame PDPs (Multi and Probiotic), see the de/para in Figma "temporary - SS photo replacement".
+  // Cropped square (1:1, heads and faces kept whole; the kitchen one comes from a 9:16 video frame), 1200 px wide, WebP. Only the two PDPs use them; the landing pages still use the Marketing images above.
+  ugcMultiBottles: { src: `${D}ugc-multi-bottles.webp`, alt: 'A woman in a cream knit set holds The Multi and the Pre + Post Probiotic bottles at her waist.' },
+  ugcProbioticKitchen: { src: `${D}ugc-probiotic-kitchen.webp`, alt: 'A mother smiles at her toddler daughter, who sits on the kitchen counter and laughs.' },
+  ugcProbioticDoor: { src: `${D}ugc-probiotic-door.webp`, alt: 'A young woman holds a toddler on her hip and offers him a small snack in the kitchen.' },
+  ugcProbioticBottles: { src: `${D}ugc-probiotic-bottles.webp`, alt: 'Two hands hold The Multi and the Pre + Post Probiotic bottles in front of green leaves.' },
+  ugcProbioticToddlerEating: { src: `${D}ugc-probiotic-toddler-eating.webp`, alt: 'A toddler girl in a white top sits on a patio chair and puts a small snack in her mouth.' },
+  ugcProbioticHandBottle: { src: `${D}ugc-probiotic-hand-bottle.webp`, alt: 'A hand holds The Multi bottle up against a blue sky in a sunny backyard.' },
 };

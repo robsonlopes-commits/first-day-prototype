@@ -1,14 +1,13 @@
-/* Abby's spell (EditionMagic): fixed over everything, about 3.1s */
-.fd-magic { position: fixed; inset: 0; z-index: 100000; overflow: hidden; cursor: progress; --h: min(34vh, 72vw); --tipx: 50vw; --tipy: 46vh; }
+/* The edition spell (EditionMagic): fixed over everything, about 3.1s. The bottle does the transition (no characters, Sesame team 2026-12-21) */
+.fd-magic { position: fixed; inset: 0; z-index: 100000; overflow: hidden; cursor: progress; --h: min(34vh, 72vw); --tipx: 50vw; --tipy: 50vh; }
 .fd-magic__veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); opacity: 0; animation: fd-magic-veil 3.1s ease both; }
 @keyframes fd-magic-veil { 0% { opacity: 0; } 10% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
-/* Abby: the wand tip (4% across, 28% down her flipped picture) lands on the middle of the screen, she stands to the right of it */
+/* the bottle: the Sesame Street bottle of the picker card takes off from the card, flies to the middle of the screen, shakes like a wand flick, and shrinks into the burst of light (the center of the bottle is the tip: --tipx, --tipy) */
 .fd-magic__stage { position: absolute; inset: 0; }
-.fd-magic__abby { position: absolute; height: var(--h); width: auto; aspect-ratio: 275 / 245; left: calc(var(--tipx) - var(--h) * 1.122 * 0.04); top: calc(var(--tipy) - var(--h) * 0.28); animation: fd-magic-fly 3.1s cubic-bezier(0.22, 0.9, 0.3, 1) both; transform-origin: 4% 28%; }
-/* the picture is flipped all the time: she faces left (toward the middle of the screen), the wand tip is on the LEFT of the picture (4% across, 28% down) */
-.fd-magic__abby-img { display: block; width: 100%; height: 100%; transform: scaleX(-1); }
+.fd-magic__bottle { position: absolute; left: calc(var(--tipx) - var(--bw, 0px) / 2); top: calc(var(--tipy) - var(--bh, 0px) / 2); width: var(--bw, auto); height: var(--bh, var(--h)); animation: fd-magic-fly 3.1s cubic-bezier(0.22, 0.9, 0.3, 1) both; transform-origin: 50% 50%; will-change: transform, opacity; }
+.fd-magic__bottle-img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @keyframes fd-magic-fly {
-  0% { transform: translate(var(--sx, 55vw), var(--sy, 45vh)) scale(var(--ss, 0.5)) rotate(0deg); opacity: var(--o0, 0); }
+  0% { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(var(--ss, 0.5)) rotate(0deg); opacity: var(--o0, 0); }
   4% { opacity: 1; }
   26% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
   32% { transform: translate(0, -1vh) rotate(-8deg); }
@@ -18,7 +17,7 @@
   66% { transform: translate(0, 0) scale(0.04) rotate(-8deg); opacity: 0; }
   100% { transform: translate(0, 0) scale(0.04); opacity: 0; }
 }
-/* the spell: a ring and stars from the wand tip, then the burst that covers the screen; Abby shrinks into the wand tip and disappears (no flying off) */
+/* the spell: a ring and stars from the bottle, then the burst that covers the screen; the bottle shrinks into the light and disappears (no flying off) */
 .fd-magic__tip { position: absolute; left: var(--tipx); top: var(--tipy); width: 0; height: 0; }
 .fd-magic__ring { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 5px solid #fff; opacity: 0; animation: fd-magic-ring 0.9s ease-out 1s both; }
 @keyframes fd-magic-ring { 0% { transform: scale(0.2); opacity: 0.95; } 100% { transform: scale(14); opacity: 0; } }
@@ -40,5 +39,5 @@
   70% { transform: scale(1); opacity: 1; }
   100% { transform: scale(1); opacity: 0; }
 }
-@media (max-width: 749px) { .fd-magic { --h: min(30vh, 56vw); --tipx: 36vw; } } /* phones: she stands to the right of the tip, so the tip moves left to keep her on screen */
+@media (max-width: 749px) { .fd-magic { --h: min(30vh, 56vw); } }
 @media (prefers-reduced-motion: reduce) { .fd-magic { display: none; } }

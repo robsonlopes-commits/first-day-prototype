@@ -3,9 +3,14 @@
 .ss-street__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #7fd0f7; contain: layout paint; }
 .ss-street__layer { position: absolute; left: 0; top: 0; pointer-events: none; } /* sized and placed in px by the script, no will-change on purpose */
 .ss-street__layer img { display: block; width: 100%; height: 100%; max-width: none; user-select: none; -webkit-user-drag: none; }
-/* the inside of the house: clipped to the glass of the window by the script, cover fit, a placeholder picture for now */
-.ss-street__inside { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: clip-path, opacity; }
-.ss-street__inside img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 50%; will-change: transform; }
+/* the inside of the house: full screen, cover fit, a placeholder picture for now. The script puts it on (opacity 1) while the flash covers the screen; it never zooms or grows out of the window (Sesame team ruling, 2026-12-21) */
+.ss-street__inside { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ss-street__inside img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* the flash of fairy light: the same look as the edition spell (EditionMagic.css): a glow that is white in the middle and lilac and pink at the edges, and four point sparkles in gold, pink, lilac and aqua.
+   The script sets the opacity of the glow and the size and opacity of every sparkle from the scroll (nothing here animates by itself). The glow is bigger than the screen and grows to it. */
+.ss-street__flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.ss-street__glow { position: absolute; inset: -40%; opacity: 0; background: radial-gradient(circle closest-side, #ffffff 0%, #ffffff 50%, #f8ecff 82%, #ffe6f3 100%); }
+.ss-street__spark { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 .ss-street__hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 20px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--ss-ink, #1f3a70); font: 700 15px/1 'sofia-pro', sans-serif; pointer-events: none; } /* always on, always see through; the padding is uneven on purpose, Sofia Pro sits low in its line box */
 .ss-street__hint span { position: relative; top: 1px; font-size: 17px; line-height: 1; animation: ss-street-nudge 1.4s ease-in-out infinite; }
 @keyframes ss-street-nudge { 50% { transform: translateY(3px); } }

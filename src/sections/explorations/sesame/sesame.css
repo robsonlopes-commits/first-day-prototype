@@ -67,11 +67,7 @@
 .ss-page .PBFCM-PDP-cart-summary__button-text { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
 /* Add To Cart: the brand blue, the original cart icon, big (66px). No character on the button (the guidelines: a character may not give a call to action); the confetti and Elmo's cheer after adding stay */
 .ss-page .PBFCM-PDP-cart-summary__button { position: relative; overflow: visible !important; }
-.ss-page .PBFCM-PDP-cart-summary__button::before { content: ''; position: absolute; left: calc(50% - 210px); top: -12px; width: 75px; height: 72px; background: url('/assets/sesame/characters/bigbird-head.svg') center / 100% 100% no-repeat; pointer-events: none; transform-origin: 50% 100%; animation: ss-bird-bob 2.8s ease-in-out infinite; }
-.ss-page .PBFCM-PDP-cart-summary__button:hover::before { animation: ss-bird-pop 0.55s ease-in-out infinite; }
-@keyframes ss-bird-bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
-@keyframes ss-bird-pop { 40% { transform: translateY(-8px) rotate(6deg); } 70% { transform: translateY(0) scale(1.04, 0.95); } }
-@media (max-width: 749px) { .ss-page .PBFCM-PDP-cart-summary__button { min-height: 60px; } .ss-page .PBFCM-PDP-cart-summary__button-text { font-size: 19px; } .ss-page .PBFCM-PDP-cart-summary__button::before { left: calc(50% - 164px); width: 56px; height: 54px; top: -10px; } }
+@media (max-width: 749px) { .ss-page .PBFCM-PDP-cart-summary__button { min-height: 60px; } .ss-page .PBFCM-PDP-cart-summary__button-text { font-size: 19px; } }
 .ss-page .PBFCM-PDP-cart-summary__button:hover { transform: translateY(2px); } .ss-page .PBFCM-PDP-cart-summary__button:active { transform: translateY(5px); }
 .ss-page .PBFCM-PDP-frequency-selector__title, .ss-page .PBFCM-PDP-quantity-selector__title { font-family: var(--ss-font); }
 
@@ -123,18 +119,14 @@
 
 .ss-gang { position: relative; padding: 0 0 48px; background: linear-gradient(180deg, #bfe6ff 0, #bfe6ff var(--ss-wave-h), #e9f7ff 100%); overflow: hidden; } /* solid under the wave so the wave and the section are the same blue */
 .ss-gang__inner { max-width: 1240px; margin: 0 auto; padding: 36px 20px 0; }
-.ss-gang__sub { margin: -8px 0 8px; text-align: center; font: 500 19px/1.2 var(--ss-font); color: var(--ss-ink); }
 .ss-gang__street { position: relative; padding: 24px 0 0; }
 .ss-gang::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 112px; background: #86cf84; border-top: 10px solid #9bdc98; z-index: 0; }
 .ss-gang__lamp { position: absolute; left: 10px; bottom: 0; height: 270px; width: auto; z-index: 0; } /* under the grass (it is painted before ::after), so the cut base of the art is hidden */ /* one post, in front of the grass so its base shows */
 .ss-gang__row { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0 0 6px; list-style: none; }
 .ss-gang__row li { position: relative; display: flex; flex-direction: column; align-items: center; }
-.ss-gang__row button { padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform 200ms cubic-bezier(0.2, 1.6, 0.4, 1); }
-.ss-gang__row button:hover { transform: scale(1.06) rotate(-2deg); } .ss-gang__row li.is-open button { animation: ss-hop 520ms ease; }
 .ss-gang__row .ss-char { position: static; height: 190px; width: auto; }
 .ss-gang__row li:nth-child(1) .ss-char { height: 190px; } .ss-gang__row li:nth-child(2) .ss-char { height: 250px; } .ss-gang__row li:nth-child(3) .ss-char { height: 200px; } .ss-gang__row li:nth-child(4) .ss-char { height: 210px; } .ss-gang__row li:nth-child(5) .ss-char { height: 150px; } .ss-gang__row li:nth-child(6) .ss-char { height: 215px; } .ss-gang__row li:nth-child(7) .ss-char { height: 170px; }
 .ss-gang__name { margin-top: 6px; padding: 3px 14px; border-radius: 999px; background: #fff; font: 600 15px/1.2 var(--ss-font); color: var(--ss-ink); box-shadow: 0 3px 10px rgba(31, 58, 112, 0.10); }
-.ss-gang__bubble { position: absolute; bottom: calc(100% + 18px); left: 50%; z-index: 4; width: max-content; max-width: 220px; margin-left: -40px; }
 @keyframes ss-hop { 30% { transform: scale(1.04, 0.97); } 60% { transform: scale(0.98, 1.03); } } /* a squash on the spot, no jump: the figure never leaves its surface */
 
 
@@ -143,13 +135,11 @@
 .ss-reveal--left { transform: translateX(-60px); } .ss-reveal--right { transform: translateX(60px); }
 .ss-reveal.is-in { opacity: 1; transform: none; }
 
-/* decoration of the sections that are the live ones */
+/* (the Oscar and the sitting Elmo that stood on the FAQ and the next live section were removed, 2026-12-21: no loose characters on sections, only in sections or cards made for a character) */
 .ss-page #shopify-section-cbd9ad2b-f52f-4a45-9c26-7fd50e23bd41 { position: relative; }
-.ss-page #shopify-section-cbd9ad2b-f52f-4a45-9c26-7fd50e23bd41::after { content: ''; position: absolute; right: 6%; top: -66px; width: 150px; height: 120px; background: url('/assets/sesame/characters/oscar-1.svg') no-repeat center bottom / contain; pointer-events: none; }
 .ss-page #shopify-section-cbd9ad2b-f52f-4a45-9c26-7fd50e23bd41 h2 { font-family: var(--ss-font) !important; font-weight: 700; text-transform: none; }
 .ss-page #shopify-section-f2ccb107-33fa-4ce5-9679-3345884e6e32 h2 { font-family: var(--ss-font) !important; font-weight: 700; text-transform: none; }
 .ss-page #shopify-section-1686676858452369a6 { position: relative; }
-.ss-page #shopify-section-1686676858452369a6::before { content: ''; position: absolute; right: 4%; top: 8px; width: 150px; height: 120px; background: url('/assets/sesame/characters/elmo-sit.svg') no-repeat center bottom / contain; pointer-events: none; }
 
 
 /* the FAQ: every question is a colored card */
@@ -318,8 +308,6 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
   .ss-gang__street { padding-top: 0; margin: 0 -20px; } /* the swipe row runs edge to edge (it used to stop 20px short of the screen edge, which cut a friend in the middle of the picture); a friend peeks in from the right edge so it is clear the row scrolls */
   .ss-gang__inner { padding-bottom: 0; }
   .ss-page .ss-gang__row .ss-char { max-height: none; width: auto; }
-  .ss-gang__bubble { margin-left: -60px; }
-  .ss-gang__row li:last-child .ss-gang__bubble { margin-left: -78px; } /* the last friend: the bubble keeps 18px from the screen edge */
 }
 /* the Multi page has no Oscar above the FAQ: its hero wave covers him and only the trash can was left loose */
 .ss-page--multi #shopify-section-cbd9ad2b-f52f-4a45-9c26-7fd50e23bd41::after { display: none; }
@@ -391,22 +379,25 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 
 /* ===== Sesame Workshop guidelines (2026-11-13), applied to the Toddlers' Probiotic page ===== */
 /* the Add To Cart button has no character on it (a character may not give a call to action) */
-.ss-page .PBFCM-PDP-cart-summary__button::before { content: none !important; display: none !important; }
 /* the strip with the logo: white on the sky, so it does not compete with the yellow of the logo */
 .ss-page .ss-sign { background: #ffffff; border: 2px solid #bfe0fa; }
 .ss-page--probiotic .ss-sign b, .ss-page--multi .ss-sign b, .ss-page--bundle .ss-sign b { white-space: nowrap; } /* "Limited Edition" stays on one line */
-/* Meet The Gang to scale: Big Bird is the tallest (270px, 190px on phones), the others by the ratio of the chart; one height formula for all */
-.ss-gang--scaled { --ss-gh: 270px; }
+/* Meet The Gang to scale: the exact proportions of Elisa's reference art (see SCALE in Sections.jsx); the height unit is Big Bird (300px, 210px on phones); the gap between friends is 0.167 of it, as in the art; one height formula for all */
+.ss-gang--scaled { --ss-gh: 300px; }
+.ss-page .ss-gang--scaled .ss-gang__row { gap: 6px calc(var(--ss-gh) * 0.1673); }
+.ss-gang--scaled .ss-gang__row li { transform: translateY(calc(var(--ss-gh) * var(--dy, 0))); } /* Cookie Monster stands 40 (of 499) in front of the others in the art; his name goes with him */
+.ss-page .ss-gang--scaled .ss-gang__row { padding-bottom: calc(var(--ss-gh) * 0.0801 + 6px); } /* room for that step down (the phone row scrolls and would clip it) */
 .ss-gang--scaled .ss-gang__row li:nth-child(n) .ss-char { height: calc(var(--ss-gh) * var(--s)) !important; } /* li:nth-child(n): the older phone rule for the 2nd friend (170px, !important) used to win over this one and left Big Bird at 170px instead of 190px */
 /* Desktop: the generic desktop rules (a 185px cap on every friend and each one squeezed into a sixth of the row with object-fit: contain) flattened the scale: Big Bird (270px) and Cookie Monster (203px) both ended at 185px, so Big Bird looked small next to the bulky Cookie Monster
    (feedback of 2026-12-07). Here every friend keeps the height of the chart and its own width, the row is centered. */
 @media (min-width: 990px) {
+  .ss-gang--scaled { --ss-gh: min(300px, calc((100vw - 96px) / 3.7)); } /* the whole row is 3.67 Big Birds wide: it shrinks to fit narrow desktops */
   .ss-gang--scaled .ss-gang__row { justify-content: center; padding: 0 20px 6px; }
   .ss-gang--scaled .ss-gang__row li { flex: 0 0 auto; }
-  .ss-gang--scaled .ss-gang__street { padding-top: 92px; } /* room for the bubble of the tallest friend (three lines) so it does not sit over the title */
+  .ss-gang--scaled .ss-gang__street { padding-top: 44px; }
   .ss-page .ss-gang--scaled .ss-gang__row .ss-char { width: auto; max-height: none !important; }
 }
-@media (max-width: 749px) { .ss-gang--scaled { --ss-gh: 190px; } .ss-page .ss-gang--scaled .ss-gang__row { padding-top: 120px; } } /* the row scrolls sideways, so it clips upward: room for the tallest bubble (three lines, 78px) above Big Bird */
+@media (max-width: 749px) { .ss-gang--scaled { --ss-gh: 210px; } .ss-page .ss-gang--scaled .ss-gang__row { padding-top: 24px; } }
 /* Real Wholesome and the numbers without characters next to the claims */
 .ss-wholesome--plain .ss-wholesome__card { padding-top: 22px; }
 .ss-wholesome--plain .ss-wholesome__icon { position: static; width: auto; height: 64px; margin: 0 auto 2px; }

@@ -1,12 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Char, Bubble, PALETTE, PR } from './ss.jsx';
+import { useEffect, useState } from 'react';
+import { Char, PALETTE, PR } from './ss.jsx';
 
-// The things that move on the Sesame Street edition: Elmo (bottom left, tap him), Tango who runs across the page, confetti when something is added to the cart,
+// The things that move on the Sesame Street edition (the floating Elmo and the Tango that ran across the page were removed on 2026-12-21, the Sesame team does not allow them): confetti when something is added to the cart,
 // a rain of rubber duckies (tap the Sesame Street sign) and the characters that pop in when a section scrolls into view.
-// only poses with both feet on the ground (the guidelines: characters stay right side up and connected to a surface, never floating or hovering)
-const POSES = ['elmo-wave', 'elmo-hello', 'elmo-cheer', 'elmo-point', 'elmo-think'];
-// only catchphrases and generic phrases true to the character (Sesame Workshop guidelines): never a word about the product
-const LINES = ['Hi! Elmo is so happy you are here!', 'Elmo loves you!', 'Elmo wants to grow big and strong!', 'Hello, neighbor!', 'Elmo loves to play with friends!', 'Rubber duckies! Splish splash!'];
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function useReveal() {
@@ -20,46 +16,23 @@ function useReveal() {
   }, []);
 }
 
-export default function SesameFx({ lines = LINES }) {
+export default function SesameFx() {
   useReveal();
-  const [pose, setPose] = useState(0);
-  const [line, setLine] = useState(null);
-  const [hop, setHop] = useState(0);
-  const [tango, setTango] = useState(0); // a key: each change runs Tango across the page once
   const [bursts, setBursts] = useState([]);
   const [rain, setRain] = useState(0);
-  const lineTimer = useRef(null);
-  const next = useRef(0);
-
-  const say = useCallback((text, ms = 3200) => { setLine(text); clearTimeout(lineTimer.current); lineTimer.current = setTimeout(() => setLine(null), ms); }, []);
-  const tap = () => {
-    next.current += 1; setPose((next.current) % POSES.length); setHop((h) => h + 1); say(lines[next.current % lines.length]);
-    if (next.current % 4 === 0) setTango((k) => k + 1);
-  };
 
   useEffect(() => {
-    const onCelebrate = () => {
-      setPose(POSES.indexOf('elmo-cheer')); setHop((h) => h + 1); say('Yay! Elmo is so happy!', 3600); setTango((k) => k + 1);
-      if (!reduced()) setBursts((b) => [...b, Date.now()]);
-    };
-    const onDucks = () => { setRain((k) => k + 1); say('Rubber duckies! Splish splash!', 3600); setPose(POSES.indexOf('elmo-cheer')); };
+    const onCelebrate = () => { if (!reduced()) setBursts((b) => [...b, Date.now()]); };
+    const onDucks = () => setRain((k) => k + 1);
     window.addEventListener('ss:celebrate', onCelebrate);
     window.addEventListener('ss:ducks', onDucks);
-    const t = setTimeout(() => { setTango(1); say('Hi! Tap Elmo to play!', 4200); }, 2200);
-    return () => { window.removeEventListener('ss:celebrate', onCelebrate); window.removeEventListener('ss:ducks', onDucks); clearTimeout(t); clearTimeout(lineTimer.current); };
-  }, [say]);
+    return () => { window.removeEventListener('ss:celebrate', onCelebrate); window.removeEventListener('ss:ducks', onDucks); };
+  }, []);
 
   useEffect(() => { if (!bursts.length) return undefined; const t = setTimeout(() => setBursts((b) => b.slice(1)), 3200); return () => clearTimeout(t); }, [bursts]);
 
   return (
     <div className="ss-fx" aria-hidden="false">
-      <div className="ss-mascot">
-        {line && <Bubble key={line} tail="left" className="ss-mascot__bubble">{line}</Bubble>}
-        <button type="button" className="ss-mascot__btn" onClick={tap} aria-label="Say hello to Elmo">
-          <span key={hop} className="ss-mascot__hop"><Char n={POSES[pose]} className="ss-mascot__img" /></span>
-        </button>
-      </div>
-      {tango > 0 && <div key={`t${tango}`} className="ss-tango" aria-hidden="true"><Char n="tango-run" className="ss-tango__img" /></div>}
       {bursts.map((id) => <Confetti key={id} />)}
       {rain > 0 && <DuckRain key={`r${rain}`} />}
     </div>

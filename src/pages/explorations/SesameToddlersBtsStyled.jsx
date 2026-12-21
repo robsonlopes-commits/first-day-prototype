@@ -1,22 +1,18 @@
 import SesameBtsEdition from './SesameBtsEdition.jsx';
 import { VIDEO_MULTI } from '../../data/btsVideos.js';
 import StreetScroll from '../../sections/explorations/sesame/StreetScroll.jsx';
-import { OvNutrients, OvDesigned, OvWhyMulti, OvLifestyleMulti, OvNutritionMulti } from '../../sections/explorations/sesame/StickersMulti.jsx';
-import { StSymptoms, StRaising, StTimelineCount } from '../../sections/explorations/sesame/StickersBts.jsx';
 import { MK } from '../../data/marketingImages.js';
 
 // EXPLORATION (not a production page): the Sesame Street EDITION of /explorations/sesame-toddlers-bts  ("Toddlers' Multi, Behind the Science"). The page starts directly as this edition (no picker). Layout: SesameBtsEdition.jsx. Product: the Toddlers' Multi
 // (Elmo on the label). The words of the sections are the live ones of /pages/trmv-behind-the-science-lp; the headings, the video script and the lines below are written for the page:
 // invented, pending the owner's review and the Sesame Workshop approval.
 
-// the gallery of the buy box: the live slides (files). 0 = the owner's Sesame bottle on flat #e7f4fe, 5, 7 and 8 are the pictures made for the Multi PDP, 1 and 2 get a sticker
+// the gallery of the buy box: the live slides (files). 0 = the owner's Sesame bottle on flat #e7f4fe, 5, 7 and 8 are the pictures made for the Multi PDP
 const gallery = (c) => c.product.gallery.map(([file, alt], i) => {
   if (i === 0) return [MK.galleryMulti.src, MK.galleryMulti.alt];
-  if (i === 1) return [file, alt, <OvNutrients />];
-  if (i === 2) return [file, alt, <OvDesigned />];
-  if (i === 5) return ['/assets/custom/ssm-why.jpg', alt, <OvWhyMulti />];
-  if (i === 7) return ['/assets/custom/ssm-nutrition.jpg', alt, <OvNutritionMulti />];
-  if (i === 8) return ['/assets/custom/ssm-lifestyle.jpg', alt, <OvLifestyleMulti />];
+  if (i === 5) return ['/assets/custom/ssm-why.jpg', alt];
+  if (i === 7) return ['/assets/custom/ssm-nutrition.jpg', alt];
+  if (i === 8) return ['/assets/custom/ssm-lifestyle.jpg', alt];
   return [file, alt];
 });
 
@@ -29,12 +25,12 @@ const STATS = [
 ];
 // Sesame Workshop guidelines: a character only says his catchphrases or generic phrases true to him, never a word about the product (same lines as the PDPs)
 const GANG = [
-  ['elmo-wave', 'Elmo', 'Elmo loves hugs and sunny days!'],
-  ['bigbird', 'Big Bird', 'Hello, neighbor! Let’s grow big and strong together!'],
-  ['grover-3', 'Grover', 'Hello! It is I, Grover! Be brave, be super!'],
-  ['abby', 'Abby', 'Wow! Every day is a little bit magical!'],
-  ['count-1', 'The Count', 'Count the days! One, two, three! Ah ah ah!'],
-  ['cookie-eat', 'Cookie Monster', 'Me love cookies! Om nom nom!'],
+  ['elmo-wave', 'Elmo'],
+  ['bigbird', 'Big Bird'],
+  ['grover-3', 'Grover'],
+  ['abby', 'Abby'],
+  ['count-1', 'The Count'],
+  ['cookie-eat', 'Cookie Monster'],
 ];
 // the street scene under the buy box, the same as the Toddlers' Multi PDP: no character speaks there, the logo stands alone above the words
 const STREET_COPY = {
@@ -50,9 +46,9 @@ const CFG = {
   headline: "Neighbor, Meet The [Science–Driven Gummy Vitamin] That's Redefining Toddler Nutrition",
   video: VIDEO_MULTI, // the hero video: src/data/btsVideos.js
   gallery,
-  acc1: { heading: 'Two Daily Gummies Target Six Symptoms Of Nutrient Deficiencies. Count Them, Neighbor!', image: '/assets/custom/ssb-wheel.png', sticker: <StSymptoms /> },
-  acc2: { heading: 'Raising The Bar On Toddler Nutrition, One Sunny Day At A Time', image: '/assets/custom/ssb-raising.jpg', sticker: <StRaising /> },
-  timeline: { line1: 'Count Along, Neighbor!', line2: "Here Is What To Expect From The Toddlers' Daily Multi", image: MK.multiTote.src, sticker: <StTimelineCount /> },
+  acc1: { heading: 'Two Daily Gummies Target Six Symptoms Of Nutrient Deficiencies. Count Them, Neighbor!', image: '/assets/custom/ssb-wheel.png' },
+  acc2: { heading: 'Raising The Bar On Toddler Nutrition, One Sunny Day At A Time', image: '/assets/custom/ssb-raising.jpg' },
+  timeline: { line1: 'Count Along, Neighbor!', line2: "Here Is What To Expect From The Toddlers' Daily Multi", image: MK.multiTote.src },
   stats: STATS,
   trust: 'Doctors And Real Neighbors Share \n[<strong>Life Changing</strong> <strong>Results</strong>]',
   comparison: 'Same Neighborhood, Different Multis. Why Choose First Day?',

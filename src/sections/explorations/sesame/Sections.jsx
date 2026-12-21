@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Char, Bubble, Digits, Sparkles, LOGO, PR } from './ss.jsx';
+import { Char, Sparkles, LOGO, PR } from './ss.jsx';
 import { ESSENTIAL_EIGHT_ICONS } from '../../essentialEightIcons.js';
 import ModernWave from '../../../components/ModernWave.jsx';
 
@@ -23,22 +23,6 @@ export function SignBadge({ limited = false, fun = '', wiggle = false }) {
   );
   // the playful card sizes its "Tap Me!" pill by the width of the card (container query), so it sits in the wrapper
   return fun ? <div className="ss-sign-wrap">{button}</div> : button;
-}
-
-/* ---------- under the quantity cards: the Count counts the bottles ---------- */
-const NUM = ['', 'One', 'Two', 'Three', 'Four'];
-// the Count only counts ("One!", "Two!"): no word about the product or the purchase (a character may not take part in a call to action)
-export function CountBubble({ qty, unit = '' }) {
-  const word = unit ? `${NUM[qty] || qty} ${unit}${qty === 1 ? '' : 's'}!` : `${NUM[qty] || qty}!`;
-  return (
-    <div className="ss-count-q" aria-live="polite">
-      <Char n="count-1" className="ss-count-q__count" />
-      <span key={qty} className="ss-count-q__say">
-        <Digits value={qty} />
-        <Bubble tail="left">{word} Ah ah ah!</Bubble>
-      </span>
-    </div>
-  );
 }
 
 /* ---------- Real Wholesome (the 8 icons of the live page, as 8 friends) ---------- */
@@ -131,22 +115,25 @@ export function CountSection({ bg, stats = STATS, title = 'The Count Counts It',
 
 /* ---------- Meet the gang ---------- */
 const GANG = [
-  ['elmo-wave', 'Elmo', 'Elmo wants happy tummies for everybody!'],
-  ['bigbird', 'Big Bird', 'Big Bird learned that good bacteria live in tummies!'],
-  ['grover-3', 'Grover', 'Hello! It is I, Grover! Pre, pro and post support a happy gut!'],
-  ['abby', 'Abby', 'Abby thinks a happy gut is so magic!'],
-  ['count-1', 'The Count', 'Two gummies a day! One, two! Ah ah ah!'],
-  ['cookie-eat', 'Cookie Monster', 'Me love cookies! Cookies are a sometimes food. Me try new food too!'],
+  ['elmo-wave', 'Elmo'],
+  ['bigbird', 'Big Bird'],
+  ['grover-3', 'Grover'],
+  ['abby', 'Abby'],
+  ['count-1', 'The Count'],
+  ['cookie-eat', 'Cookie Monster'],
 ];
-// height of each friend relative to Big Bird, from the scale chart of the guidelines (characters must keep their scale: pupils of the same size)
-const SCALE = { bigbird: 1, 'cookie-eat': 0.75, 'grover-3': 0.62, 'count-1': 0.53, 'elmo-wave': 0.41, abby: 0.38 };
-// `scaled`: use the chart above; the lines of `gang` must be catchphrases or generic phrases
-export function MeetTheGang({ waveFrom = '#f2fbff', gang = GANG, title = 'Meet The Gang', sub = 'Tap a friend to say hello.', scaled = false }) {
-  const [open, setOpen] = useState(null);
-  // drag to scroll with a mouse (on phones the row scrolls by touch, but a mouse cannot drag an overflow row by itself); a drag does not count as a tap on a friend
+// Scale of the friends: the exact proportions of the reference art made by Elisa (meet-the-gang-elisa.svg, 2026-12-21). Heights are the size of each character box in that file (2000 x 811 canvas),
+// Big Bird is the unit. Between two boxes the gap is 83.55 (0.167 of Big Bird) and the boxes share a baseline, except Cookie Monster, whose box hangs 40 below it (his art has empty space under the feet),
+// so DY is how far a friend is moved down, as a fraction of Big Bird. This replaces the earlier scale by pupil size: the reference art is the rule now.
+const REF_H = { 'elmo-wave': 225.54, bigbird: 499.41, 'grover-3': 298.93, abby: 200.48, 'count-1': 309.67, 'cookie-eat': 334.82 };
+const REF_DY = { 'cookie-eat': 40 };
+const SCALE = Object.fromEntries(Object.entries(REF_H).map(([k, v]) => [k, v / REF_H.bigbird]));
+const DY = Object.fromEntries(Object.entries(REF_DY).map(([k, v]) => [k, v / REF_H.bigbird]));
+// `scaled`: use the scale above. The friends are NOT interactive (Sesame team, 2026-12-21): no "tap a friend", no word bubbles, no hover. Each one is just a picture and a name.
+// On phones the row scrolls sideways by touch; with a mouse it can be dragged.
+export function MeetTheGang({ waveFrom = '#f2fbff', gang = GANG, title = 'Meet The Gang', scaled = false }) {
   const rowRef = useRef(null);
   const drag = useRef(null);
-  const dragged = useRef(false);
   const onDown = (e) => {
     const el = rowRef.current;
     if (e.pointerType !== 'mouse' || e.button !== 0 || !el || el.scrollWidth <= el.clientWidth) return;
@@ -156,37 +143,22 @@ export function MeetTheGang({ waveFrom = '#f2fbff', gang = GANG, title = 'Meet T
     const d = drag.current; const el = rowRef.current;
     if (!d || !el) return;
     const dx = e.clientX - d.x;
-    if (!dragged.current && Math.abs(dx) < 6) return;
-    if (!dragged.current) { dragged.current = true; el.classList.add('is-dragging'); el.setPointerCapture?.(d.id); setOpen(null); }
+    if (Math.abs(dx) < 6 && !el.classList.contains('is-dragging')) return;
+    if (!el.classList.contains('is-dragging')) { el.classList.add('is-dragging'); el.setPointerCapture?.(d.id); }
     el.scrollLeft = d.left - dx;
   };
-  const onUp = () => {
-    const el = rowRef.current;
-    el?.classList.remove('is-dragging');
-    drag.current = null;
-    if (dragged.current) setTimeout(() => { dragged.current = false; }, 0); // the click that ends the drag is ignored
-  };
-  // a bubble closes when you press anywhere outside it (a friend's own button still toggles it)
-  useEffect(() => {
-    if (open === null) return undefined;
-    const close = (e) => { if (!e.target.closest?.('.ss-gang__bubble, .ss-gang__row button')) setOpen(null); };
-    document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
-  }, [open]);
-  const onClickCapture = (e) => { if (dragged.current) { e.preventDefault(); e.stopPropagation(); } };
+  const onUp = () => { rowRef.current?.classList.remove('is-dragging'); drag.current = null; };
   return (
     <section className={`ss-gang${scaled ? ' ss-gang--scaled' : ''}`} id="shopify-section-ss-gang">
       <ModernWave position="top" color="#bfe6ff" containerBackground={waveFrom} />
       <div className="ss-gang__inner">
         <h2 className="ss-h2">{title}</h2>
-        <p className="ss-gang__sub">{sub}</p>
         <div className="ss-gang__street">
           <Char n="lamp-post" prop className="ss-gang__lamp" />
-          <ul className="ss-gang__row" ref={rowRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClickCapture={onClickCapture}>
-            {gang.map(([ch, name, line], i) => (
-              <li key={name} className={open === i ? 'is-open' : ''} style={scaled ? { '--s': SCALE[ch] || 0.5 } : undefined}>
-                {open === i && <Bubble tail="left" className="ss-gang__bubble">{line}</Bubble>}
-                <button type="button" onClick={() => setOpen(open === i ? null : i)} aria-label={`${name} says hello`} aria-expanded={open === i}><Char n={ch} /></button>
+          <ul className="ss-gang__row" ref={rowRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+            {gang.map(([ch, name]) => (
+              <li key={name} style={scaled ? { '--s': SCALE[ch] || 0.5, '--dy': DY[ch] || 0 } : undefined}>
+                <Char n={ch} alt={name} />
                 <span className="ss-gang__name">{name}</span>
               </li>
             ))}

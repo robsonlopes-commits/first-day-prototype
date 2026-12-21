@@ -13,7 +13,6 @@ import Benefits from '../../sections/Benefits.jsx';
 import { TRUST_HOME, COMPARISON_HOME, BENEFITS_HOME, TEMP_HERO_HOME } from '../../data/sharedSections.js';
 import LimitedBanner from '../../sections/explorations/sesame/LimitedBanner.jsx';
 import SesameAnnouncement from '../../sections/explorations/sesame/SesameAnnouncement.jsx';
-import ElmoPeek from '../../sections/explorations/sesame/ElmoPeek.jsx';
 import { HOME_PRODUCT_CAROUSEL } from '../../data/carouselConfigs.js';
 
 // EXPLORATION: /explorations/sesame-home. A plain COPY of the Home (src/pages/Home.jsx), nothing changed yet: the starting point of the Sesame Street edition of the homepage.
@@ -35,7 +34,6 @@ export default function SesameHome() {
       <TempHero {...TEMP_HERO_HOME} />
       <Benefits {...BENEFITS_HOME} />
       <SesameAnnouncement />
-      <ElmoPeek />
     </>
   );
 }

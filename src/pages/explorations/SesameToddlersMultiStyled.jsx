@@ -19,10 +19,9 @@ import CustomLiquid from '../../sections/CustomLiquid.jsx';
 import { PdpNewContext } from '../../lib/pdpData.jsx';
 import { TODDLERS_MULTI_PAGE as BASE } from '../../data/pdp/toddlersMultivitamin.js';
 import { shopImg } from '../../lib/assets.js';
-import { SignBadge, CountBubble, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
-import { Stick, LOGO, useSofiaInIframes } from '../../sections/explorations/sesame/ss.jsx';
+import { SignBadge, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
+import { LOGO, useSofiaInIframes } from '../../sections/explorations/sesame/ss.jsx';
 import StreetScroll from '../../sections/explorations/sesame/StreetScroll.jsx';
-import { OvNutrients, OvDesigned, OvWhyMulti, OvLifestyleMulti, OvNutritionMulti, StBanner, StWords, StMeltdown, StMilestones, StIceberg, StHero } from '../../sections/explorations/sesame/StickersMulti.jsx';
 import Seam from '../../sections/explorations/sesame/Seam.jsx';
 import SesameFx from '../../sections/explorations/sesame/Fx.jsx';
 import '../../sections/explorations/sesame/sesame.css';
@@ -34,19 +33,17 @@ import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 // generic phrases, never a word about the product; no character on a call to action; Meet The Gang to scale; legal notice), the street scene under the buy box, the Limited Edition strip.
 // A DUPLICATE of /products/the-no-junk-toddlers-multivitamin (the NEW PDP template, src/data/pdp/toddlersMultivitamin.js, rendered like src/pages/ProductNew.jsx) made a Sesame Street
 // edition with the playbook of the skill `sesamestreetize`. Header and footer untouched. Rules: every picture or video slot stays a FILE (the live one, or one generated with the real
-// Sesame bottle of this page, Elmo on the label); the library SVGs only sit on top (stickers, <Stick>) or live in new sections; only Sofia Pro; no shadows; headings with a small
+// Sesame bottle of this page, Elmo on the label); the library SVGs live in new sections only (no characters on the pictures, Sesame Workshop 2026-12-21); only Sofia Pro; no shadows; headings with a small
 // play on the show; every line of a character tied to the product. The new template already has flat waves and its own rhythm, so only colors and the pieces below change.
 const BOTTLE_MULTI_SQ = '/assets/sesame/bottle-multi-square.jpg';
 
-// ---------- the gallery: the live slides (files). 0 = the Sesame bottle of the owner, 1 and 2 get a sticker, 5, 7 and 8 are generated ----------
+// ---------- the gallery: the live slides (files). 0 = the Sesame bottle of the owner, 5, 7 and 8 are generated ----------
 const IM = BASE.main.PRODUCT.images;
 const IMAGES = IM.map((im, i) => {
   if (i === 0) return { ...im, src: MK.galleryMulti.src, alt: MK.galleryMulti.alt }; // main image of the gallery: the Limited Edition art of Marketing (the cart keeps the plain bottle)
-  if (i === 1) return { ...im, overlay: <OvNutrients /> };
-  if (i === 2) return { ...im, overlay: <OvDesigned /> };
-  if (i === 5) return { ...im, src: '/assets/custom/ssm-why.jpg', overlay: <OvWhyMulti /> };
-  if (i === 7) return { ...im, src: '/assets/custom/ssm-nutrition.jpg', overlay: <OvNutritionMulti /> };
-  if (i === 8) return { ...im, src: '/assets/custom/ssm-lifestyle.jpg', overlay: <OvLifestyleMulti /> };
+  if (i === 5) return { ...im, src: '/assets/custom/ssm-why.jpg' };
+  if (i === 7) return { ...im, src: '/assets/custom/ssm-nutrition.jpg' };
+  if (i === 8) return { ...im, src: '/assets/custom/ssm-lifestyle.jpg' };
   return im;
 });
 
@@ -54,13 +51,12 @@ const main = {
   ...BASE.main,
   PRODUCT: { ...BASE.main.PRODUCT, images: IMAGES, cartImage: BOTTLE_MULTI_SQ, vanityTitle: 'Yummy Gummies For Happy Growers And [Supported Growth & Development]' },
   SLOT_INFO_TOP: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />,
-  SLOT_QTY_HEADER: ({ qty }) => <CountBubble qty={qty} unit="bottle" />, // "Four bottles! Ah ah ah!" (as on the Probiotic page: the owner asked for the word, the guidelines would rather have only "Four!", check with Sesame at approval)
   onAddToCart: celebrate,
 };
 
 // the headings of the page (marketing only; a play on the show; the claim words are kept)
 const set = (sec, settings) => ({ ...sec, settings: { ...sec.settings, ...settings } });
-const BRAND = set(BASE.BRAND_NARRATIVE, { image: MK.multiKidsSky.src, heading: 'Our Neighbors Made Us The [#1 Fastest Growing] Teens & Kids Vitamin' });
+const BRAND = set(BASE.BRAND_NARRATIVE, { image: MK.ugcMultiBottles.src, image_alt: MK.ugcMultiBottles.alt, heading: 'Our Neighbors Made Us The [#1 Fastest Growing] Teens & Kids Vitamin' });
 const PAD = { padding_top_desktop: 75, padding_bottom_desktop: 75, padding_top_mobile: 48, padding_bottom_mobile: 48 }; // --ss-pad, the vertical rhythm of the page
 const NOWAVE = { wave_top: false, wave_bottom: false }; // the tall theme waves are replaced by <Seam> (the flat modern wave) between the sections
 const BLUE = '#486ced';
@@ -86,12 +82,12 @@ const CLOSING = set(BASE.TEMP_HERO, {
 // the new sections
 // Sesame Workshop guidelines: a character only says his catchphrases or generic phrases true to him, never a word about the product (same lines as the Probiotic page)
 const GANG = [
-  ['elmo-wave', 'Elmo', 'Elmo loves hugs and sunny days!'],
-  ['bigbird', 'Big Bird', 'Hello, neighbor! Let’s grow big and strong together!'],
-  ['grover-3', 'Grover', 'Hello! It is I, Grover! Be brave, be super!'],
-  ['abby', 'Abby', 'Wow! Every day is a little bit magical!'],
-  ['count-1', 'The Count', 'Count the days! One, two, three! Ah ah ah!'],
-  ['cookie-eat', 'Cookie Monster', 'Me love cookies! Om nom nom!'],
+  ['elmo-wave', 'Elmo'],
+  ['bigbird', 'Big Bird'],
+  ['grover-3', 'Grover'],
+  ['abby', 'Abby'],
+  ['count-1', 'The Count'],
+  ['cookie-eat', 'Cookie Monster'],
 ];
 // the words on the wall of the street scene (invented for this page, pending owner review): no character speaks here, the logo stands alone above them
 const STREET_COPY = {
@@ -130,17 +126,12 @@ export default function SesameToddlersMultiStyled({ editionPicker }) {
         <Seam from="#ffffff" to="transparent" flip className="ss-seam--up" />
         <FdPdpJumpNav {...page.JUMP_NAV} />
         <FdBrandNarrative {...BRAND} />
-        <Stick sec={sid(BRAND.id)} target=".fd-bn__media"><StBanner /></Stick>
         <Seam from="#ffffff" to={SKY} />
         <FdProblemSigns {...SIGNS} />
-        <Stick sec={sid(SIGNS.id)} target=".fd-psc-card__media" at={0} parent><StWords /></Stick>
-        <Stick sec={sid(SIGNS.id)} target=".fd-psc-card__media" at={1} parent><StMeltdown /></Stick>
-        <Stick sec={sid(SIGNS.id)} target=".fd-psc-card__media" at={2} parent><StMilestones /></Stick>
         <Seam from={SKY} to="#ffffff" />
         <PdpV2TwoUp {...DOSAGE} />
         <Seam from="#ffffff" to={LILAC} />
         <PdpV2TwoUp {...ROOT} />
-        <Stick sec={sid(ROOT.id)} target=".pdp-v2-two-up__media"><StIceberg /></Stick>
         <Seam from={LILAC} to={BLUE} />
         <PdpV2TwoUp {...FORMULA} />
         <Seam from={BLUE} to="#ffffff" />
@@ -151,7 +142,6 @@ export default function SesameToddlersMultiStyled({ editionPicker }) {
         <MeetTheGang scaled waveFrom="#ffffff" gang={GANG} />
         <Seam from="#86cf84" to="transparent" className="ss-seam--over" />
         <PdpV2Hero {...HERO} />
-        <Stick sec={sid(HERO.id)} target=".pdp-v2-hero__inner, .pdp-v2-hero"><StHero /></Stick>
         <Seam from="#ffffff" to="transparent" className="ss-seam--up" flip />
         <CollapsibleContent {...page.COLLAPSIBLE} />
         <RichText {...FAQ} />

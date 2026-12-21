@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
 import ProductLegacy from '../ProductLegacy.jsx';
 import { TODDLERS_PROBIOTIC_PAGE as BASE } from '../../data/pdp/toddlersProbiotic.js';
-import { OvWhy, OvLifestyle, OvKitchen, OvBath, OvEssentials, OvBerries, OvBoy, OvCompare, OvStrains, OvFruity } from '../../sections/explorations/sesame/Stickers.jsx';
 import { LOGO } from '../../sections/explorations/sesame/ss.jsx';
-import { SignBadge, CountBubble, Wholesome, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
+import { SignBadge, Wholesome, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
 import Waves from '../../components/Waves.jsx';
 import TempHero from '../../sections/TempHero.jsx';
 import Benefits from '../../sections/Benefits.jsx';
@@ -20,17 +19,17 @@ import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 // are not touched. The words of the page are the live words. What changed: the colors, the shapes, the motion, some new sections (Real Wholesome as 8 friends, The Count Counts It,
 // Meet The Gang, a closing) and the pictures. RULE OF THE OWNER (2026-11-10): in the Shopify theme a picture or video slot is an image field, not HTML. So every picture slot here
 // is a FILE: the real image of the live page, or an image generated with the image API from the live image and the Sesame bottle (public/assets/custom/ss-*.jpg, mockups). The library
-// SVGs only sit ON TOP of those files as stickers (Stickers.jsx), or live in the new sections. A montage of SVGs never replaces a picture.
+// SVGs live in the new sections only: no characters sit on the pictures (Sesame Workshop, 2026-12-21). A montage of SVGs never replaces a picture.
 const SKY = '#d6efff'; const SUN = '#fff1a8'; const MINT = '#d4f5df'; const LILAC = '#e8dcfa'; const ROSE = '#ffe0ec'; const PEACH = '#ffe2bf';
 const INK = '#1f3a70';
 // Sesame Workshop guidelines: a character only says his catchphrases or generic phrases true to him, never a word about the product
 const GANG = [
-  ['elmo-wave', 'Elmo', 'Elmo loves hugs and sunny days!'],
-  ['bigbird', 'Big Bird', 'Hello, neighbor! Let’s grow big and strong together!'],
-  ['grover-3', 'Grover', 'Hello! It is I, Grover! Be brave, be super!'],
-  ['abby', 'Abby', 'Wow! Every day is a little bit magical!'],
-  ['count-1', 'The Count', 'Count the days! One, two, three! Ah ah ah!'],
-  ['cookie-eat', 'Cookie Monster', 'Me love cookies! Om nom nom!'],
+  ['elmo-wave', 'Elmo'],
+  ['bigbird', 'Big Bird'],
+  ['grover-3', 'Grover'],
+  ['abby', 'Abby'],
+  ['count-1', 'The Count'],
+  ['cookie-eat', 'Cookie Monster'],
 ];
 
 const byId = (id) => BASE.SECTIONS.find((s) => s.id === id);
@@ -57,16 +56,16 @@ const custom = (id, render) => ({ id, type: 'custom', render });
 
 const SECTIONS = [
   custom('ss-street2', () => <ParkScroll />), // right under the buy box: the street scene that moves with the scroll and zooms into a window (ParkScroll.jsx)
-  custom('ss-street2-seam', () => <Seam from={SKY} to="transparent" flip className="ss-seam--up" />), // the sky blue wave of the next section lies over the end of the picture of the inside, whatever that picture is (before, the wave was a flat color that clashed with it)
-  head(tint('image_with_text_6Q3NK6', SKY, SKY, 'transparent', <OvKitchen />, MK.probioticDadToddler.src), 'Potty Time Feeling Stuck? We Can Help, Neighbor!'),
+  custom('ss-street2-seam', () => <Seam from={SKY} to="transparent" flip className="ss-seam--up" />), // (the next section draws no top wave of its own: this one is its wave, a second one was 100px of empty sky) the sky blue wave of the next section lies over the end of the picture of the inside, whatever that picture is (before, the wave was a flat color that clashed with it)
+  head(tint('image_with_text_6Q3NK6', SKY, SKY, 'transparent', null, MK.ugcProbioticKitchen.src, { top_waves: false, image_alt: MK.ugcProbioticKitchen.alt }), 'Potty Time Feeling Stuck? We Can Help, Neighbor!'),
   custom('ss-wholesome', () => <Wholesome friends={false} />),
   custom('ss-wave-join', () => <div className="ss-wave-join"><Waves position="top" color="#f2fbff" containerBackground="transparent" modern /></div>),
   head({ ...byId('c321e181-639c-4980-9b70-3f399c6c3e96'), settings: { ...byId('c321e181-639c-4980-9b70-3f399c6c3e96').settings, background_color: '#ffffff', colors_text: '#00ab4e' } }, 'What Is Going On In That Little Tummy, Neighbor?'),
-  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, '#f2fbff', LILAC, <OvBath />, MK.probioticBathroom.src, { bottom_waves: false }), 'Easy Does It, Rubber Duckie! Softer Potty Time'),
-  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', LILAC, MINT, ROSE, <OvEssentials />, MK.probioticDuffel.src, { bottom_waves: false }), 'One, Two, Three Helpers In One Gummy'),
-  head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', ROSE, LILAC, SKY, <OvBerries />, MK.probioticBoyBerries.src, { bottom_waves: false }), 'Every Day Counts, And This One Is Safe For Daily Use'),
-  head(tint('image_with_text_iUBfca', SKY, ROSE, SUN, <OvBoy />, MK.probioticBoyEating.src, { bottom_waves: false }), 'Filling In The Gaps, One Sunny Day At A Time'),
-  head(tint('image_with_text_yraceP', SUN, SKY, '#f2fbff', <OvCompare />, '/assets/custom/ss-compare.jpg'), 'No Junk Here, So Nothing To Grouch About'),
+  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, '#f2fbff', LILAC, null, MK.ugcProbioticDoor.src, { bottom_waves: false, image_alt: MK.ugcProbioticDoor.alt }), 'Easy Does It, Rubber Duckie! Softer Potty Time'),
+  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', LILAC, MINT, ROSE, null, MK.ugcProbioticBottles.src, { bottom_waves: false, image_alt: MK.ugcProbioticBottles.alt }), 'One, Two, Three Helpers In One Gummy'),
+  head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', ROSE, LILAC, SKY, null, MK.ugcProbioticToddlerEating.src, { bottom_waves: false, image_alt: MK.ugcProbioticToddlerEating.alt }), 'Every Day Counts, And This One Is Safe For Daily Use'),
+  head(tint('image_with_text_iUBfca', SKY, ROSE, SUN, null, MK.ugcProbioticHandBottle.src, { bottom_waves: false, image_alt: MK.ugcProbioticHandBottle.alt }), 'Filling In The Gaps, One Sunny Day At A Time'),
+  head(tint('image_with_text_yraceP', SUN, SKY, '#f2fbff', null, '/assets/custom/ss-compare.jpg'), 'No Junk Here, So Nothing To Grouch About'),
   head(byId('f2ccb107-33fa-4ce5-9679-3345884e6e32'), 'Meet The Grown Ups Behind The Science'),
   custom('ss-gang', () => <MeetTheGang scaled gang={GANG} />),
   head(tint('1668ba59-402b-43aa-82e4-477c210704cd', PEACH, '#86cf84', '#ffffff'), 'Count On A Money Back Guarantee For 45 Days'),
@@ -83,13 +82,11 @@ const SECTIONS = [
   custom('ss-legal', () => <><p className="ss-legal">Sesame Street® and associated characters, trademarks and design elements are owned and licensed by Sesame Workshop. © 2026 Sesame Workshop. All Rights Reserved.</p><FooterLegal /></>),
 ].filter(Boolean);
 
-// the gallery: the live slides (files). The first one is the Sesame bottle of the owner, two are generated (the comparison and the lifestyle one), two live infographics get a sticker, the rest are the live ones.
+// the gallery: the live slides (files). The first one is the Sesame bottle of the owner, two are generated (the comparison and the lifestyle one), the rest are the live ones. No characters on the pictures (Sesame Workshop, 2026-12-21).
 const MEDIA = BASE.main.PDP_PRODUCT.media.map((m, i) => {
   if (i === 0) return { ...m, src: MK.galleryProbiotic.src, alt: MK.galleryProbiotic.alt, width: 2000, height: 2000 }; // main image of the gallery: the Limited Edition art of Marketing
-  if (i === 5) return { ...m, overlay: <OvStrains /> };
-  if (i === 6) return { ...m, overlay: <OvFruity /> };
-  if (i === 8) return { ...m, src: '/assets/custom/ss-why.jpg', width: 2048, height: 2048, overlay: <OvWhy /> };
-  if (i === 10) return { ...m, src: '/assets/custom/ss-lifestyle.jpg', width: 2048, height: 2048, overlay: <OvLifestyle /> };
+  if (i === 8) return { ...m, src: '/assets/custom/ss-why.jpg', width: 2048, height: 2048 };
+  if (i === 10) return { ...m, src: '/assets/custom/ss-lifestyle.jpg', width: 2048, height: 2048 };
   return m;
 });
 
@@ -105,7 +102,6 @@ const main = {
   ...BASE.main,
   PDP_PRODUCT: { ...BASE.main.PDP_PRODUCT, media: MEDIA, vanityTitle: 'Gentle 3-In-1 Tummy Helper For [Softer, Easier-To-Pass Stools]' },
   SLOT_INFO_TOP: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />,
-  SLOT_QTY_HEADER: ({ qty }) => <CountBubble qty={qty} unit="bottle" />, // "Four bottles! Ah ah ah!" (the owner asked for the word back; the license guidelines would rather have only "Four!", check with Sesame at approval)
   onAddToCart: celebrate,
 };
 const PAGE = { ...BASE, main, SECTIONS };

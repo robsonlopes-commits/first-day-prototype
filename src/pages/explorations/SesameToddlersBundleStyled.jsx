@@ -1,13 +1,10 @@
 import { useEffect } from 'react';
 import ProductLegacy from '../ProductLegacy.jsx';
 import { TODDLER_TLC_STARTER_PACK_PAGE as BASE } from '../../data/pdp/toddlerTlcStarterPack.js';
-import { OvStrains, OvLifestyle } from '../../sections/explorations/sesame/Stickers.jsx';
-import { OvDesigned, OvNutritionMulti } from '../../sections/explorations/sesame/StickersMulti.jsx';
-import { OvBMulti, OvBProbiotic, OvBSugar, OvBCompare } from '../../sections/explorations/sesame/StickersBundle.jsx';
 import { LOGO, useSofiaInIframes } from '../../sections/explorations/sesame/ss.jsx';
 import StreetScroll from '../../sections/explorations/sesame/StreetScroll.jsx';
 import Seam from '../../sections/explorations/sesame/Seam.jsx';
-import { SignBadge, CountBubble, Wholesome, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
+import { SignBadge, Wholesome, MeetTheGang, celebrate } from '../../sections/explorations/sesame/Sections.jsx';
 import Waves from '../../components/Waves.jsx';
 import TempHero from '../../sections/TempHero.jsx';
 import Benefits from '../../sections/Benefits.jsx';
@@ -57,24 +54,24 @@ const STREET_COPY = {
 const STREET_PICS = { inside: '/assets/custom/ssp-house-inside.webp', insideM: '/assets/custom/ssp-house-inside-mobile.webp', alt: 'A family on a sofa at home, the toddler holds The Multi and a parent holds the Pre + Post Probiotic' };
 // Sesame Workshop guidelines: a character only says his catchphrases or generic phrases true to him, never a word about the product (same lines as the Probiotic and Multi pages)
 const GANG = [
-  ['elmo-wave', 'Elmo', 'Elmo loves hugs and sunny days!'],
-  ['bigbird', 'Big Bird', 'Hello, neighbor! Let’s grow big and strong together!'],
-  ['grover-3', 'Grover', 'Hello! It is I, Grover! Be brave, be super!'],
-  ['abby', 'Abby', 'Wow! Every day is a little bit magical!'],
-  ['count-1', 'The Count', 'Count the days! One, two, three! Ah ah ah!'],
-  ['cookie-eat', 'Cookie Monster', 'Me love cookies! Om nom nom!'],
+  ['elmo-wave', 'Elmo'],
+  ['bigbird', 'Big Bird'],
+  ['grover-3', 'Grover'],
+  ['abby', 'Abby'],
+  ['count-1', 'The Count'],
+  ['cookie-eat', 'Cookie Monster'],
 ];
 
 // the headings (marketing only; a rewrite with a play on the show, not a prefix; the claim words are kept). The two bottles are a pair: Elmo (Multi) and Cookie Monster (Probiotic) are on the labels.
 const SECTIONS = [
   custom('ss-street', () => <StreetScroll wide copy={STREET_COPY} pictures={STREET_PICS} />), // right under the buy box: the street scene that moves with the scroll and zooms into a window (StreetScroll.jsx)
   custom('ss-street-seam', () => <Seam from={MINT} to="transparent" flip className="ss-seam--up" />), // the mint wave of the next section lies over the end of the picture of the inside
-  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, MINT, 'transparent', <OvBMulti />, MK.multiKitchen.src), 'Count Them Up, Neighbor! 21 Organic Superfoods Are Inside'),
+  head(tint('05081b91-f5a2-42de-8aa2-42cac5756c94', MINT, MINT, 'transparent', null, MK.multiKitchen.src, { top_waves: false }), 'Count Them Up, Neighbor! 21 Organic Superfoods Are Inside'),
   custom('ss-wholesome', () => <Wholesome friends={false} />),
   custom('ss-wave-join', () => <div className="ss-wave-join"><Waves position="top" color={PALE} containerBackground="transparent" modern /></div>),
-  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', ROSE, PALE, SKY, <OvBProbiotic />, MK.probioticKitchen.src, { bottom_waves: false }), 'Hello, Happy Tummy! Pre, Post And Probiotic Are Inside'),
-  head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', SKY, ROSE, SUN, <OvBSugar />, null, { bottom_waves: false }), 'Sunny Days Need Less Sugar, Up To 75% Less Than Others'),
-  head(tint('image_with_text_yraceP', SUN, SKY, PALE, <OvBCompare />, null), 'Smooth, Fruity, Sweet And Natural, So Nothing To Grouch About'),
+  head(tint('2e1dde27-b7de-463d-b1e5-6b4fddf0520f', ROSE, PALE, SKY, null, MK.probioticKitchen.src, { bottom_waves: false }), 'Hello, Happy Tummy! Pre, Post And Probiotic Are Inside'),
+  head(tint('9bb086b7-8e0b-4a49-8b79-f40e6c083942', SKY, ROSE, SUN, null, null, { bottom_waves: false }), 'Sunny Days Need Less Sugar, Up To 75% Less Than Others'),
+  head(tint('image_with_text_yraceP', SUN, SKY, PALE, null, null), 'Smooth, Fruity, Sweet And Natural, So Nothing To Grouch About'),
   head(byId('f2ccb107-33fa-4ce5-9679-3345884e6e32'), 'Meet The Grown Ups Behind The Science'),
   custom('ss-gang', () => <MeetTheGang scaled gang={GANG} />),
   head(tint('1668ba59-402b-43aa-82e4-477c210704cd', PEACH, '#86cf84', '#ffffff'), 'Count On A Money Back Guarantee For 45 Days'),
@@ -92,12 +89,10 @@ const SECTIONS = [
 ].filter(Boolean);
 
 // the gallery: the live slides (files). First = the Marketing hero of the two Sesame bottles side by side (2000 x 2000, 2026-12-07; before: our own composite of the real cutouts), the nutrition slide is the Sesame one made for the Multi
-// page, three live infographics get a sticker, the rest are the live ones.
+// page, the rest are the live ones. No characters on the pictures (Sesame Workshop, 2026-12-21).
 const MEDIA = BASE.main.PDP_PRODUCT.media.map((m, i) => {
   if (i === 0) return { ...m, src: MK.galleryBundle.src, alt: MK.galleryBundle.alt, width: 2000, height: 2000 };
-  if (i === 2) return { ...m, src: '/assets/custom/ssm-nutrition.jpg', width: 1080, height: 1080, overlay: <OvNutritionMulti /> };
-  if (i === 3) return { ...m, overlay: <OvDesigned /> };
-  if (i === 6) return { ...m, overlay: <OvStrains /> };
+  if (i === 2) return { ...m, src: '/assets/custom/ssm-nutrition.jpg', width: 1080, height: 1080 };
   return m;
 });
 
@@ -112,7 +107,6 @@ const main = {
   ...BASE.main,
   PDP_PRODUCT: { ...BASE.main.PDP_PRODUCT, media: MEDIA, vanityTitle: 'Gummy Multivitamins & Probiotic For Happy Growers And [Improved Immunity & Behavior]' },
   SLOT_INFO_TOP: <SignBadge wiggle fun="Tap the sign for a squeaky surprise!" />,
-  SLOT_QTY_HEADER: ({ qty }) => <CountBubble qty={qty} unit="pack" />,
   onAddToCart: celebrate,
 };
 const PAGE = { ...BASE, main, SECTIONS };
