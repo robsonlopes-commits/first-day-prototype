@@ -23,6 +23,7 @@ const SesameToddlersBundle = lazy(() => import('./pages/explorations/SesameToddl
 const SesameToddlersBts = lazy(() => import('./pages/explorations/SesameToddlersBts.jsx'));
 const SesameToddlersProbioticBts = lazy(() => import('./pages/explorations/SesameToddlersProbioticBts.jsx'));
 const Stickers = lazy(() => import('./pages/explorations/Stickers.jsx'));
+const TrustedExperts = lazy(() => import('./pages/explorations/TrustedExperts.jsx'));
 const FamilyBoxBuilder = lazy(() => import('./pages/explorations/FamilyBoxBuilder.jsx'));
 const ProductToddlersMultivitamin = lazy(() => import('./pages/pdp/ProductToddlersMultivitamin.jsx'));
 const ProductToddlersProbiotic = lazy(() => import('./pages/pdp/ProductToddlersProbiotic.jsx'));
@@ -72,6 +73,7 @@ export default function App() {
                   <Route path="/explorations/sesame-toddlers-probiotic-bts" element={<SesameToddlersProbioticBts />} />
                   <Route path="/explorations/sesame-toddlers-bundle" element={<SesameToddlersBundle />} />
                   <Route path="/explorations/stickers" element={<Stickers />} />
+                  <Route path="/explorations/trusted-experts" element={<TrustedExperts />} />
                   <Route path="/explorations/family-box-builder" element={<FamilyBoxBuilder />} />
                   <Route path="/pages/sale" element={<Sale />} />
                 </Routes>
