@@ -51,7 +51,7 @@ const STREET_COPY = {
   text: 'Our Starter Pack pairs The Multi, with 10 essential vitamins and 21 organic superfoods, and the 3 in 1 Pre + Post Probiotic to support growth, immunity and digestion,* with no junk and nothing fake. Because every little grower deserves a strong start.',
   cta: 'Start The Adventure',
 };
-const STREET_PICS = { inside: '/assets/custom/ssp-house-inside.webp', insideM: '/assets/custom/ssp-house-inside-mobile.webp', alt: 'A family on a sofa at home, the toddler holds The Multi and a parent holds the Pre + Post Probiotic' };
+const STREET_PICS = { inside: '/assets/custom/ss-scene-pack.webp', insideM: '/assets/custom/ss-scene-pack-mobile.webp', alt: 'The Toddlers Multi and Pre + Post Probiotic bottles, Sesame Street edition, standing on a wall under a blue sky' };
 // Sesame Workshop guidelines: a character only says his catchphrases or generic phrases true to him, never a word about the product (same lines as the Probiotic and Multi pages)
 const GANG = [
   ['elmo-wave', 'Elmo'],

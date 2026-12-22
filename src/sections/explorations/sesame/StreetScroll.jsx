@@ -4,8 +4,8 @@ import { LOGO } from './ss.jsx';
 import './street.css';
 
 // EXPLORATION Sesame Street: the street scene section (right under the buy box). A full width, full height scene made from the owner's street.svg, drawn as separate raster layers
-// (public/assets/sesame/street/, cut from the SVG by z order, art never redrawn) that move while the shopper scrolls, and then a flash of fairy light (the same light and sparkles as the edition spell of the picker, EditionMagic) changes the scene to a picture of the inside
-// of a house (an AI generated mockup of a family at home for now).
+// (public/assets/sesame/street/, cut from the SVG by z order, art never redrawn) that move while the shopper scrolls, and then a flash of fairy light (the same light and sparkles as the edition spell of the picker, EditionMagic) changes the scene to the picture of the bottles
+// (sent by the team 2026-12-22; before it was an AI mockup of a family at home).
 // Sesame team ruling (2026-12-21): NO zoom into the house or the window (the next scene must not look like it is "entering the world of Sesame Street"), a flash of light changes the scene instead.
 // How it works: the section is a tall runway (RUNWAY of screen heights) with a sticky stage of one screen. The scroll progress P (0 to 1) drives a camera over the scene (cx, cy, zoom):
 //   phase A (P 0 to A_END): the camera pans along the street while the characters hop a little towards the house and the layers move at their own speed (parallax)
@@ -204,7 +204,7 @@ export default function StreetScroll({ copy: c, pictures, wide: wideProp = false
   }, [still, LY]);
 
   return (
-    <section ref={section} className={`ss-street${still ? ' is-still' : ''}`} style={still ? undefined : { '--ss-street-runway': RUNWAY, '--ss-street-runway-m': RUNWAY_M }} aria-label="A Sesame Street scene. Keep scrolling to see a family at home.">
+    <section ref={section} className={`ss-street${still ? ' is-still' : ''}`} style={still ? undefined : { '--ss-street-runway': RUNWAY, '--ss-street-runway-m': RUNWAY_M }} aria-label="A Sesame Street scene. Keep scrolling to see the Sesame Street bottles.">
       {/* the flat wave of the Sesame pages where the buy box (white) meets the scene, instead of a straight line. It belongs to the top of the runway, so it scrolls away once the stage sticks */}
       {still ? null : <div className="ss-street__wave" aria-hidden="true"><ModernWave position="bottom" color="#ffffff" containerBackground="transparent" /></div>}
       <div ref={stage} className="ss-street__stage">
@@ -215,7 +215,7 @@ export default function StreetScroll({ copy: c, pictures, wide: wideProp = false
         ))}
         {still ? null : (
           <div ref={inside} className="ss-street__inside">
-            <picture><source media="(max-width: 749px)" srcSet={INSIDE_PM.src} /><img src={INSIDE_P.src} alt="" draggable="false" decoding="async" /></picture>
+            <picture><source media="(max-width: 749px), (orientation: portrait)" srcSet={INSIDE_PM.src} /><img src={INSIDE_P.src} alt="" draggable="false" decoding="async" /></picture>
           </div>
         )}
         {still ? null : (
@@ -227,7 +227,7 @@ export default function StreetScroll({ copy: c, pictures, wide: wideProp = false
         {still ? null : <Copy innerRef={copy} c={c} />}
         {still ? null : <div ref={hint} className="ss-street__hint" aria-hidden="true">Scroll<span aria-hidden="true">↓</span></div>}
       </div>
-      {still ? <div className="ss-street__still-wrap"><picture><source media="(max-width: 749px)" srcSet={INSIDE_PM.src} /><img className="ss-street__still" src={INSIDE_P.src} alt={insideAlt} draggable="false" /></picture><Copy still c={c} /></div> : null}
+      {still ? <div className="ss-street__still-wrap"><picture><source media="(max-width: 749px), (orientation: portrait)" srcSet={INSIDE_PM.src} /><img className="ss-street__still" src={INSIDE_P.src} alt={insideAlt} draggable="false" /></picture><Copy still c={c} /></div> : null}
     </section>
   );
 }

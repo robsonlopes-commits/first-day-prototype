@@ -23,7 +23,7 @@ body.ss-in-park .ss-mascot, body.ss-in-park .ss-tango { opacity: 0; visibility: 
 .ss-park__wave svg { display: block; width: 100%; height: var(--ss-wave-h, 99px); }
 
 /* phone: the portrait photo, centred */
-@media (max-width: 749px) { .ss-park__photo img, .ss-park__still { object-position: 50% 50%; } .ss-park__photo img { transform-origin: 50% 0%; } }
+@media (max-width: 749px), (orientation: portrait) { .ss-park__photo img, .ss-park__still { object-position: 85% 50%; } .ss-park__photo img { transform-origin: 50% 0%; } } /* the tall picture: 85% keeps the bottle on the bench whole */
 
 /* the sparkles of the fairy: they twinkle all the time (CSS only, not tied to the scroll). Stars grow, turn and fade; the dots only fade. Reduced motion: the rule at the top of sesame.css stops it. */
 .ss-park__tw img { animation: ss-park-glint var(--tw-dur, 2s) ease-in-out var(--tw-delay, 0s) infinite; }

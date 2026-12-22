@@ -95,7 +95,7 @@ const STREET_COPY = {
   text: 'Our toddler multi packs 10 essential vitamins and 21 organic superfoods into two yummy gummies a day to support growth and development,* with no junk and nothing fake. Because every little grower deserves a strong start.',
   cta: 'Start The Adventure',
 };
-const STREET_PICS = { inside: '/assets/custom/ssm-house-inside.webp', insideM: '/assets/custom/ssm-house-inside-mobile.webp', alt: 'A family on a sofa at home, the toddler holds the Toddlers Multi bottle' };
+const STREET_PICS = { inside: '/assets/custom/ss-scene-multi.webp', insideM: '/assets/custom/ss-scene-multi-mobile.webp', alt: 'The Toddlers Multi bottle, Sesame Street edition, standing on a wall under a blue sky' };
 
 const sid = (id) => `shopify-section-${id}`;
 

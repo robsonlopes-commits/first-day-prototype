@@ -8,13 +8,13 @@ import './parkV2.css';
 //   phase A (0 to A_END): the camera pans across the park, the characters hop, the foreground slides faster than the background (parallax); clouds, butterfly, ladybug, caterpillar, flower,
 //                          the ball and Abby's sparkles keep moving on their own (CSS, whatever the scroll does)
 //   phase B (A_END to B_END): the camera tilts up and zooms into the sky (the sky is extended far above the scene, with more clouds), until the screen is only sky
-//   phase C (B_END to C_END): the photo of the family in a park (AI generated mockup, which has a blue sky too) fades in, zoomed into its own sky
-//   phase D (C_END to D_END): the photo zooms OUT and reveals the family on the bench; then the text comes in.
+//   phase C (B_END to C_END): the picture of the bottle on a park bench (sent by the team 2026-12-22, it has a blue sky too) fades in, zoomed into its own sky
+//   phase D (C_END to D_END): the photo zooms OUT and reveals the bottle on the bench; then the text comes in.
 // The scene is 958 x 327 units (the viewBox of Park.svg). Every layer is sized and moved in real pixels each frame (no big scaled compositor layers).
 // Sesame Workshop guidelines: no character speaks or touches the product here, characters keep their size ratio, are not flipped and stay right side up.
 const BASE = '/assets/sesame/park/';
-const PHOTO = { src: '/assets/custom/ss-park-inside.webp', sky: '#74abd7', zoom: 2.4, pos: '100% 50%' };
-const PHOTO_M = { src: '/assets/custom/ss-park-inside-mobile-v2.webp', sky: '#5c9fd2', zoom: 2.6 };
+const PHOTO = { src: '/assets/custom/ss-scene-probiotic.webp', sky: '#8ac0f2', zoom: 2.4, pos: '100% 50%' };
+const PHOTO_M = { src: '/assets/custom/ss-scene-probiotic-mobile.webp', sky: '#84bdf2', zoom: 2.6 };
 const isPhone = () => window.matchMedia('(max-width: 749px)').matches;
 const SCENE = { w: 958, h: 327 };
 const RUNWAY = 6.4; // screen heights of scroll
@@ -168,7 +168,7 @@ export default function ParkScroll() {
         if (l.deep) el.style.opacity = String(clamp((tB - 0.35) / 0.65, 0, 1));
       });
 
-      // the photo: fades in over the sky zoomed into its own sky, then zooms out and reveals the family
+      // the photo: fades in over the sky zoomed into its own sky, then zooms out and reveals the bench
       const ph = photo.current;
       if (ph) {
         const M = isPhone() ? PHOTO_M : PHOTO;
@@ -209,13 +209,13 @@ export default function ParkScroll() {
         ))}
         {still ? null : (
           <div ref={photo} className="ss-park__photo">
-            <picture><source media="(max-width: 749px)" srcSet={PHOTO_M.src} /><img ref={photoImg} src={PHOTO.src} alt="" draggable="false" decoding="async" /></picture>
+            <picture><source media="(max-width: 749px), (orientation: portrait)" srcSet={PHOTO_M.src} /><img ref={photoImg} src={PHOTO.src} alt="" draggable="false" decoding="async" /></picture>
           </div>
         )}
         {still ? null : <Copy innerRef={copy} />}
         {still ? null : <div ref={hint} className="ss-park__hint" aria-hidden="true">Scroll<span aria-hidden="true">↓</span></div>}
       </div>
-      {still ? <div className="ss-park__still-wrap"><picture><source media="(max-width: 749px)" srcSet={PHOTO_M.src} /><img className="ss-park__still" src={PHOTO.src} alt="A family on a bench in a park, the toddler holds the probiotic bottle" draggable="false" /></picture><Copy still /></div> : null}
+      {still ? <div className="ss-park__still-wrap"><picture><source media="(max-width: 749px), (orientation: portrait)" srcSet={PHOTO_M.src} /><img className="ss-park__still" src={PHOTO.src} alt="The Toddlers Pre + Post Probiotic bottle, Sesame Street edition, on a wooden bench in a sunny park" draggable="false" /></picture><Copy still /></div> : null}
     </section>
   );
 }

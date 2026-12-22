@@ -5,7 +5,7 @@
 .ss-street__layer img { display: block; width: 100%; height: 100%; max-width: none; user-select: none; -webkit-user-drag: none; }
 /* the inside of the house: full screen, cover fit, a placeholder picture for now. The script puts it on (opacity 1) while the flash covers the screen; it never zooms or grows out of the window (Sesame team ruling, 2026-12-21) */
 .ss-street__inside { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.ss-street__inside img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.ss-street__inside img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; } /* the bottles stand on the right of the wide picture: 80% keeps them whole and clear of the words from 1024 up */
 /* the flash of fairy light: the same look as the edition spell (EditionMagic.css): a glow that is white in the middle and lilac and pink at the edges, and four point sparkles in gold, pink, lilac and aqua.
    The script sets the opacity of the glow and the size and opacity of every sparkle from the scroll (nothing here animates by itself). The glow is bigger than the screen and grows to it. */
 .ss-street__flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
@@ -28,7 +28,7 @@ body.ss-in-street .ss-mascot, body.ss-in-street .ss-tango { opacity: 0; visibili
 .ss-street__wave svg { display: block; width: 100%; height: var(--ss-wave-h, 99px); }
 
 /* the picture is 21:9 with the family at about 67% of its width: on a phone only a thin slice shows, so centre it on the family (the plain wall for text is on the left, seen on wide screens) */
-@media (max-width: 749px) { .ss-street__inside img, .ss-street__still { object-position: 78% 50%; } }
+@media (max-width: 749px), (orientation: portrait) { .ss-street__inside img, .ss-street__still { object-position: 97% 50%; } } /* the tall picture: bottles on the right edge of the art */
 
 /* the sparkles of the fairy: they twinkle all the time (CSS only, not tied to the scroll). Stars grow, turn and fade; the dots only fade. Reduced motion: the rule at the top of sesame.css stops it. */
 .ss-street__tw img { animation: ss-street-glint var(--tw-dur, 2s) ease-in-out var(--tw-delay, 0s) infinite; }
@@ -44,7 +44,12 @@ body.ss-in-street .ss-mascot, body.ss-in-street .ss-tango { opacity: 0; visibili
 @keyframes ss-street-fly { 0%, 100% { transform: translate(0, 0) rotate(-2deg); } 25% { transform: translate(7%, -9%) rotate(2deg); } 50% { transform: translate(13%, -2%) rotate(-1deg); } 75% { transform: translate(5%, 8%) rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) { .ss-street__cloud img, .ss-street__fly { animation: none !important; transform: none !important; } }
 
-/* the content on the plain wall of the inside picture: Sesame Street logo, title, description, text and one button. No shadows. */
+/* wide screens: the words sit on the same soft white cloud as in the park scene (the picture behind them is blue sky) */
+@media (min-width: 750px) {
+  .ss-street__copy::before { content: ''; position: absolute; z-index: -1; inset: -120px -150px; background: radial-gradient(closest-side ellipse at 50% 50%, rgba(232, 245, 255, 0.9) 0%, rgba(232, 245, 255, 0.8) 55%, rgba(232, 245, 255, 0) 100%); }
+}
+
+/* the content on the sky of the picture: Sesame Street logo, title, description, text and one button. No shadows. */
 .ss-street__copy { position: absolute; z-index: 4; left: max(40px, 5vw); top: 50%; width: min(440px, 34vw); color: #000; text-align: left; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(calc(-50% + var(--ty, 0px))); font-family: 'sofia-pro', sans-serif; }
 .ss-street__logo { display: block; width: 150px; height: auto; margin: 0 0 26px; }
 .ss-street .ss-street__title { margin: 0 0 14px; font: 400 clamp(30px, 3.2vw, 46px) / 1.1 'sofia-pro', sans-serif !important; line-height: 1.1 !important; color: inherit; text-wrap: balance; }
@@ -55,10 +60,10 @@ body.ss-in-street .ss-mascot, body.ss-in-street .ss-tango { opacity: 0; visibili
 /* reduced motion: the text sits on the picture, always there */
 .ss-street__still-wrap { position: relative; }
 .ss-street__copy.is-still { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%); }
-/* phone: only a slice of the picture shows (the family), so the words sit over its top on a soft beige veil, short version (no long text) */
+/* phone: only a slice of the picture shows (the family), so the words sit over its top on a soft sky veil, short version (no long text) */
 @media (max-width: 749px) {
   .ss-street__copy { left: 22px; right: 22px; width: auto; top: 92px; transform: translateY(var(--ty, 0px)); }
-  .ss-street__copy::before { content: ''; position: absolute; z-index: -1; inset: -100px -22px -46px; background: linear-gradient(180deg, rgba(246, 236, 222, 0.96) 0%, rgba(246, 236, 222, 0.92) 68%, rgba(246, 236, 222, 0) 100%); }
+  .ss-street__copy::before { content: ''; position: absolute; z-index: -1; inset: -130px -90px -120px; background: radial-gradient(closest-side ellipse at 50% 50%, rgba(232, 245, 255, 0.9) 0%, rgba(232, 245, 255, 0.8) 55%, rgba(232, 245, 255, 0) 100%); }
   .ss-street__logo { width: 104px; margin-bottom: 14px; }
   .ss-street .ss-street__title { font-size: 28px !important; margin-bottom: 8px; }
   .ss-street__desc { font-size: 16px; margin-bottom: 14px; }
@@ -76,7 +81,7 @@ body.ss-in-street .ss-mascot, body.ss-in-street .ss-tango { opacity: 0; visibili
   .ss-street .ss-street__title { font-size: 40px !important; margin-bottom: 14px; }
   .ss-street__desc { font-size: 21px; margin-bottom: 22px; }
   .ss-street__cta { padding: 17px 34px; font-size: 20px; }
-  .ss-street__copy::before { inset: -110px -24px -70px; }
+  .ss-street__copy::before { inset: -150px -100px -130px; }
 }
 
 .ss-street .ss-street__title .ss-street__hl { color: inherit; font-weight: 700 !important; } /* the title is regular, only "Start At Home" is bold, all black */

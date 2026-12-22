@@ -1,7 +1,8 @@
 // The lifestyle photos of the Sesame Street editions, sent by Marketing on 2026-12-07 and improved by them on 2026-12-09 (public/assets/marketing/; all replaced except kids-sky, kitchen-veg and bathroom, which came back identical). They REPLACE every lifestyle picture we had generated here (ss-kitchen, ss-bath, ss-essentials,
 // ss-berries, ss-boy, ss-lifestyle in the page body, ssm-banner, ssm-lifestyle in the page body).
-// The park and street scroll scenes (ParkScroll, StreetScroll) use their own photos at the end: ss-park-inside, ssm-house-inside, ssp-house-inside. Marketing sent updated versions of the park (Probiotic) and the
-// living room (Multi) photos, desktop and phone, on 2026-12-07 and again on 2026-12-09 (same file names in public/assets/custom/); the Starter Pack living room (ssp-house-inside) was not part of those deliveries and is unchanged.
+// The park and street scroll scenes (ParkScroll, StreetScroll) use their own pictures at the end, sent by the team on 2026-12-22 (public/assets/custom/, desktop 2400x1018 and phone 1045x1400 WebP):
+// ss-scene-multi (Toddlers' Multi PDP and its landing), ss-scene-pack (Starter Pack), ss-scene-probiotic (Probiotic PDP and its landing). They replace the AI mockups (ss-park-inside, ssm-house-inside,
+// ssp-house-inside), which stay in the folder but are not used.
 // NOT replaced (the owner will send other pictures for them): the gallery of the buy box and the product list components (ss-card-*). The infographics (comparison tables, "Nutrition Never Tasted
 // So Good", "Developed with Harvard and Yale", the symptoms wheel) are not lifestyle pictures and stay.
 // Where there was no matching picture the same photo is used again. Multi bottle (Elmo): kids, girl, kitchen, tote. Probiotic bottle (Cookie Monster): all the others.
