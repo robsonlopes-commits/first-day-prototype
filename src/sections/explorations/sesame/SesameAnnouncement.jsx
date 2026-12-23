@@ -31,7 +31,7 @@ export default function SesameAnnouncement() {
         </span>
         <span className="ss-ann__row">
           <img className="ss-ann__logo" src={LOGO} alt="" aria-hidden="true" draggable="false" />
-          <span className="ss-ann__text">New <strong>Limited Edition</strong></span>
+          <span className="ss-ann__text">New <strong>Special Edition</strong></span>
           <span className="ss-ann__badge">See What&rsquo;s New</span>
           <svg className="ss-ann__arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.6308 17.2157L12.9846 16.5454L17.0731 12.4569H5.15381V11.5339H17.0731L12.9846 7.44542L13.6308 6.78467L18.8463 12.0002L13.6308 17.2157Z" fill="currentColor" /></svg>
         </span>

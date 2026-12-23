@@ -28,7 +28,7 @@ import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 // every audience, one config per page (SesameToddlersBtsStyled.jsx, SesameToddlersProbioticBtsStyled.jsx). Rules: the Sesame Workshop license guidelines (the characters only say
 // catchphrases or generic phrases and never touch the product or give a call to action; one lead character per section; to scale; the 2D logo; the legal notice), the playbook of the skill
 // `sesame-streetize` (every picture slot stays a FILE, the library art only sits on top, only Sofia Pro, no shadows, flat waves between the sections) and what was learned on the PDPs
-// (the scroll scene right under the buy box, "Limited Edition", the generic Meet The Gang, a closing without a character). Header and footer are the real ones.
+// (the scroll scene right under the buy box, "Special Edition", the generic Meet The Gang, a closing without a character). Header and footer are the real ones.
 //
 // cfg = { audience, vanity, gallery(c) -> [file, alt, overlay?][], headline, video, acc1: { heading, image, sticker }, acc2: { heading, image, sticker }, timeline?: { line1, line2, image, sticker },
 //         stats[], trust, comparison, founder, closing: { heading, subheading }, gang[], scene (a node: the scroll scene) }

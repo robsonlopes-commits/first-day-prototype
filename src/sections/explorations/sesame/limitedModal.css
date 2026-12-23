@@ -1,4 +1,4 @@
-/* The modal of the Limited Edition banner (LimitedModal.jsx). Desktop: a dialog. Phone: a bottom sheet. No shadows, only Sofia Pro. */
+/* The modal of the Special Edition banner (LimitedModal.jsx). Desktop: a dialog. Phone: a bottom sheet. No shadows, only Sofia Pro. */
 body.ss-limm-open { overflow: hidden; }
 .ss-limm { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(31, 58, 112, 0.5); animation: ss-limm-fade 220ms ease both; font-family: 'sofia-pro', sans-serif; }
 .ss-limm__sheet { position: relative; width: min(1040px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: #fff; animation: ss-limm-pop 380ms cubic-bezier(0.2, 1.2, 0.4, 1) both; }

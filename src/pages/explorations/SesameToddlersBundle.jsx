@@ -16,7 +16,7 @@ const Styled = lazy(loadStyled);
 // the cards show the pair of bottles of the pack, whole and at the same size (picker prop `duo`)
 const EDITIONS = [
   { id: 'original', label: 'Original', image: shopImg('First_Day_Toddlers_Supplement_Duo.png'), alt: "First Day Toddlers' Starter Pack: The Multi and the Pre + Post Probiotic" },
-  { id: 'sesame', label: 'Sesame Street', image: '/assets/sesame/bottle-sesame-toddlers-duo.png', alt: "First Day Toddlers' Starter Pack, Sesame Street edition: The Multi with Big Bird and the Pre + Post Probiotic with Elmo" },
+  { id: 'sesame', label: 'Sesame Street', image: '/assets/sesame/bottle-sesame-toddlers-duo.png', alt: "First Day Toddlers' Starter Pack, Sesame Street edition: The Multi with Elmo and the Pre + Post Probiotic with Cookie Monster" },
 ];
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 

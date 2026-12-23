@@ -9,7 +9,7 @@ import '../../../styles/theme/fd-button.css';
 import '../../../styles/theme/pbfcm-product-carousel-alt.css';
 import './limitedModal.css';
 
-// EXPLORATION Sesame Street (the Home): the modal of the Limited Edition banner. It lists the three products that have the Sesame Street edition (the Toddlers' Multi, the Toddlers'
+// EXPLORATION Sesame Street (the Home): the modal of the Special Edition banner. It lists the three products that have the Sesame Street edition (the Toddlers' Multi, the Toddlers'
 // Probiotic and the Toddlers' Starter Pack with both) so the shopper can pick one, with the card of the Home carousel (AltProductCard: price, rating, See Ingredients, Add To Cart).
 // The title, the picture and the link of each card go to the SESAME edition of its page (?sesame=1 opens it directly). Desktop: a dialog with three cards. Phone: a bottom sheet
 // with the cards in a row you swipe. Closes with the X, the backdrop, the Escape key or the handle of the sheet. Prices are the Home prices (30% off).
@@ -57,7 +57,7 @@ export default function LimitedModal({ open, onClose }) {
           </div>
           <div className="ss-limm__headtext">
           <img className="ss-limm__logo" src={LOGO} alt="" aria-hidden="true" draggable="false" />
-          <h2 className="ss-limm__title" id="ss-limm-title"><span className="ss-limm__sr">Sesame Street </span>New <strong>Limited Edition</strong></h2>
+          <h2 className="ss-limm__title" id="ss-limm-title"><span className="ss-limm__sr">Sesame Street </span>New <strong>Special Edition</strong></h2>
           <p className="ss-limm__sub">Pick the one you want, or take both in the Starter Pack.</p>
           </div>
         </header>

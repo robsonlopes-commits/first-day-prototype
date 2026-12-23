@@ -9,9 +9,9 @@
 const D = '/assets/marketing/';
 export const MK = {
   // The MAIN image of the gallery of the buy box (2000 x 2000, "Limited Edition" art with the official bottle), sent by Marketing on 2026-12-07. Only the first slide of each gallery changes.
-  galleryMulti: { src: `${D}mk-gallery-multi-limited-edition.webp`, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Elmo on the label, in front of a Sesame Street scene with the words Limited Edition.' },
+  galleryMulti: { src: `${D}mk-gallery-multi-limited-edition.webp`, alt: 'First Day Toddlers The Multi, Sesame Street edition, with Elmo on the label, in front of a Sesame Street scene made for the Special Edition.' },
   galleryBundle: { src: `${D}mk-gallery-bundle-limited-edition.webp`, alt: "First Day Toddlers' Starter Pack, Sesame Street edition: The Multi with Elmo on the label and the Pre + Post Probiotic with Cookie Monster on the label, side by side in front of a Sesame Street sky and skyline." },
-  galleryProbiotic: { src: `${D}mk-gallery-probiotic-limited-edition.webp`, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Cookie Monster on the label, in front of a park scene with the words Limited Edition.' },
+  galleryProbiotic: { src: `${D}mk-gallery-probiotic-limited-edition.webp`, alt: 'First Day Toddlers Pre + Post Probiotic, Sesame Street edition, with Cookie Monster on the label, in front of a park scene made for the Special Edition.' },
   // Toddlers' Multi
   multiKidsSky: { src: `${D}mk-multi-kids-sky.jpg`, alt: 'Two children laugh at the camera against a blue sky, each holding The Multi bottle.' },
   multiGirlSoup: { src: `${D}mk-multi-girl-soup.jpg`, alt: 'A girl eats a bowl of chicken noodle soup at a table seen from above, with nuggets, carrot sticks, an apple, blueberries and The Multi bottle beside her.' },

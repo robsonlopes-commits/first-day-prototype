@@ -5,7 +5,7 @@ import '../../../styles/ui-kit.css';
 import '../../../styles/theme/fd-button.css';
 import './limitedBanner.css';
 
-// EXPLORATION Sesame Street (the Home): the banner of the Limited Edition. Its button goes to the Sesame Street copy of the Sale page (/explorations/sesame-sale), like the first card of the offers modal (owner, 2026-12-07); the old modal with the three products (LimitedModal.jsx) is no longer opened from here. Same place and same frame as the coupon banner of the Home (rounded box, text on the left, a button on the right),
+// EXPLORATION Sesame Street (the Home): the banner of the Special Edition. Its button goes to the Sesame Street copy of the Sale page (/explorations/sesame-sale), like the first card of the offers modal (owner, 2026-12-07); the old modal with the three products (LimitedModal.jsx) is no longer opened from here. Same place and same frame as the coupon banner of the Home (rounded box, text on the left, a button on the right),
 // but a sky and a lawn instead of the beach, no coupon, only the news: the two Sesame Street toddler bottles. Sesame Workshop rules: the characters say nothing and do not hold or touch a
 // bottle, they stand on the lawn at their own scale (Big Bird is taller than Elmo), nobody is flipped, and there is (no legal notice here, the owner removed it). It all moves a little (clouds, a float,
 // a hop, a sway, twinkles, the bottles pop in when the banner comes on screen) and everything stops with prefers-reduced-motion.
@@ -33,7 +33,7 @@ export default function LimitedBanner() {
     return () => { window.removeEventListener('ss:lim-wow', on); window.clearTimeout(t); };
   }, []);
   return (
-    <section className={`ss-lim${seen ? ' is-in' : ''}${wow ? ' is-wow' : ''}`} ref={root} aria-label="Sesame Street Limited Edition">
+    <section className={`ss-lim${seen ? ' is-in' : ''}${wow ? ' is-wow' : ''}`} ref={root} aria-label="Sesame Street Special Edition">
       <div className="ss-lim__container">
         <div className="ss-lim__banner">
           <div className="ss-lim__sky" aria-hidden="true">
@@ -48,8 +48,8 @@ export default function LimitedBanner() {
             <div className="ss-lim__top">
               <img className="ss-lim__logo" src={LOGO} alt="" aria-hidden="true" draggable="false" />
             </div>
-            <h2 className="ss-lim__title"><span className="ss-lim__sr">Sesame Street </span>New <strong>Limited Edition</strong></h2>
-            <p className="ss-lim__sub">Now available in the <strong>Toddlers&nbsp;Multi</strong> and <strong>Probiotic</strong>.</p>
+            <h2 className="ss-lim__title"><span className="ss-lim__sr">Sesame Street </span>New <strong>Special Edition</strong></h2>
+            <p className="ss-lim__sub">Now available in the <strong>Toddlers’&nbsp;Multi</strong> and <strong>Probiotic</strong>.</p>
           </div>
 
           <div className="ss-lim__scene" aria-hidden="true">
@@ -62,7 +62,7 @@ export default function LimitedBanner() {
             <span className="ss-lim__it ss-lim__it--bigbird" style={{ '--d': '0.14s' }}><img src={`${A}/characters/bigbird.svg`} alt="" draggable="false" /></span>
           </div>
 
-          <Link to="/explorations/sesame-sale" className="ss-lim__cta fd-btn fd-btn--large fd-btn--primary fd-btn-shape--pill"><span className="fd-btn-text">Shop The Edition</span></Link>
+          <Link to="/explorations/sesame-sale" className="ss-lim__cta fd-btn fd-btn--large fd-btn--primary fd-btn-shape--pill"><span className="fd-btn-text">Shop Now</span></Link>
         </div>
       </div>
     </section>

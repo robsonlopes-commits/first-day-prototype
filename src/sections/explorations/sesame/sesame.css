@@ -214,7 +214,7 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 .ss-sign--wiggle img { animation: ss-sign-wiggle 5.5s ease-in-out 2s infinite; transform-origin: 50% 70%; }
 @media (prefers-reduced-motion: reduce) { .ss-sign--wiggle img { animation: none; } }
 
-/* the playful line is the whole card: it may wrap (the "Limited Edition" title is kept on one line by the rule below) and is a little smaller on phones */
+/* the playful line is the whole card: it may wrap (the "Special Edition" title is kept on one line by the rule below) and is a little smaller on phones */
 .ss-page .ss-sign.ss-sign--fun b { white-space: normal; text-wrap: balance; }
 @media (max-width: 749px) { .ss-page .ss-sign.ss-sign--fun b { font-size: 17px; } }
 
@@ -381,7 +381,7 @@ body.sesame-street h4.primary-title.mini-cart-upsell-message { font-family: 'sof
 /* the Add To Cart button has no character on it (a character may not give a call to action) */
 /* the strip with the logo: white on the sky, so it does not compete with the yellow of the logo */
 .ss-page .ss-sign { background: #ffffff; border: 2px solid #bfe0fa; }
-.ss-page--probiotic .ss-sign b, .ss-page--multi .ss-sign b, .ss-page--bundle .ss-sign b { white-space: nowrap; } /* "Limited Edition" stays on one line */
+.ss-page--probiotic .ss-sign b, .ss-page--multi .ss-sign b, .ss-page--bundle .ss-sign b { white-space: nowrap; } /* "Special Edition" stays on one line */
 /* Meet The Gang to scale: the exact proportions of Elisa's reference art (see SCALE in Sections.jsx); the height unit is Big Bird (300px, 210px on phones); the gap between friends is 0.167 of it, as in the art; one height formula for all */
 .ss-gang--scaled { --ss-gh: 300px; }
 .ss-page .ss-gang--scaled .ss-gang__row { gap: 6px calc(var(--ss-gh) * 0.1673); }

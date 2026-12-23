@@ -17,7 +17,7 @@ import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 // EXPLORATION (not a production page): /explorations/sesame-toddlers-bundle  ("Sesame Street Toddlers' Starter Pack"). THIS file is the Sesame Street EDITION; the page starts as the original
 // (SesameToddlersBundle.jsx) and loads this one when the shopper picks it in "Choose The Edition". It follows what was learned on the Probiotic and the Multi pages: the Sesame Workshop license guidelines
 // (characters only say catchphrases or generic phrases, nothing about the product, no character on a call to action, grounded stickers, Meet The Gang to scale, legal notice), the street scene under
-// the buy box, the Limited Edition strip, no Count section.
+// the buy box, the Special Edition strip, no Count section.
 // A DUPLICATE of /products/toddler-tlc-starter-pack (the legacy PDP, src/data/pdp/toddlerTlcStarterPack.js: The Multi with Big Bird + the Pre + Post Probiotic with Elmo) made a Sesame
 // Street edition with the playbook of the skill `sesame-streetize` (the recipe of the Toddlers' Probiotic page, legacy template). Header and footer untouched, the words of the sections
 // are the live ones. Every picture slot stays a FILE (live, or generated before: ss-lifestyle, ssm-nutrition, ssm-banner; the duo of the two Sesame bottles is composited with the real

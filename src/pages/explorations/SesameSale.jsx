@@ -26,12 +26,12 @@ const SESAME_CAROUSEL = {
   ...base,
   id: 'ss_sale_carousel',
   anchorId: 'sesame',
-  title: 'Sesame Street Limited Edition',
+  title: 'Sesame Street Special Edition',
   paddingTop: 16,
   blocks: [
-    { handle: 'the-no-junk-toddlers-multivitamin', url: '/explorations/sesame-toddlers-multi?sesame=1', customImage: customImg('ss-card-multi.jpg'), showBadge: true, badgeText: 'Limited Edition' },
-    { handle: 'toddlers-3-in-1-probiotic', url: '/explorations/sesame-toddlers-probiotic?sesame=1', customImage: customImg('ss-card-probiotic.jpg'), showBadge: true, badgeText: 'Limited Edition' },
-    { handle: STARTER.handle, product: STARTER, url: '/explorations/sesame-toddlers-bundle?sesame=1', customImage: customImg('ss-card-pack.jpg'), showBadge: true, badgeText: 'Limited Edition' },
+    { handle: 'the-no-junk-toddlers-multivitamin', url: '/explorations/sesame-toddlers-multi?sesame=1', customImage: customImg('ss-card-multi.jpg'), showBadge: true, badgeText: 'Special Edition' },
+    { handle: 'toddlers-3-in-1-probiotic', url: '/explorations/sesame-toddlers-probiotic?sesame=1', customImage: customImg('ss-card-probiotic.jpg'), showBadge: true, badgeText: 'Special Edition' },
+    { handle: STARTER.handle, product: STARTER, url: '/explorations/sesame-toddlers-bundle?sesame=1', customImage: customImg('ss-card-pack.jpg'), showBadge: true, badgeText: 'Special Edition' },
   ],
 };
 // the live "Save More with Starter Bundles" group lost its top padding because it came first: now it follows the Sesame Street group

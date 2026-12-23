@@ -30,7 +30,7 @@ import FooterLegal from '../../sections/explorations/sesame/FooterLegal.jsx';
 
 // EXPLORATION (not a production page): /explorations/sesame-toddlers-multi  ("Sesame Street Toddlers' Multi"). THIS file is the Sesame Street EDITION; the page starts as the original (SesameToddlersMulti.jsx)
 // and loads this one when the shopper picks it in "Choose The Edition". Same rules as the Toddlers' Probiotic edition: Sesame Workshop license guidelines (characters only say catchphrases or
-// generic phrases, never a word about the product; no character on a call to action; Meet The Gang to scale; legal notice), the street scene under the buy box, the Limited Edition strip.
+// generic phrases, never a word about the product; no character on a call to action; Meet The Gang to scale; legal notice), the street scene under the buy box, the Special Edition strip.
 // A DUPLICATE of /products/the-no-junk-toddlers-multivitamin (the NEW PDP template, src/data/pdp/toddlersMultivitamin.js, rendered like src/pages/ProductNew.jsx) made a Sesame Street
 // edition with the playbook of the skill `sesamestreetize`. Header and footer untouched. Rules: every picture or video slot stays a FILE (the live one, or one generated with the real
 // Sesame bottle of this page, Elmo on the label); the library SVGs live in new sections only (no characters on the pictures, Sesame Workshop 2026-12-21); only Sofia Pro; no shadows; headings with a small
@@ -40,7 +40,7 @@ const BOTTLE_MULTI_SQ = '/assets/sesame/bottle-multi-square.jpg';
 // ---------- the gallery: the live slides (files). 0 = the Sesame bottle of the owner, 5, 7 and 8 are generated ----------
 const IM = BASE.main.PRODUCT.images;
 const IMAGES = IM.map((im, i) => {
-  if (i === 0) return { ...im, src: MK.galleryMulti.src, alt: MK.galleryMulti.alt }; // main image of the gallery: the Limited Edition art of Marketing (the cart keeps the plain bottle)
+  if (i === 0) return { ...im, src: MK.galleryMulti.src, alt: MK.galleryMulti.alt }; // main image of the gallery: the Special Edition art of Marketing (the cart keeps the plain bottle)
   if (i === 5) return { ...im, src: '/assets/custom/ssm-why.jpg' };
   if (i === 7) return { ...im, src: '/assets/custom/ssm-nutrition.jpg' };
   if (i === 8) return { ...im, src: '/assets/custom/ssm-lifestyle.jpg' };
