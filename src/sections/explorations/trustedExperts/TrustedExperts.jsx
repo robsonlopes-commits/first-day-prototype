@@ -15,7 +15,7 @@ import './trustedExperts.css';
 //   malki TikTok @adoseofwellness | tran TikTok @rphreviews and a video label "Paul Tran, RPh" | beldini sundala.com | warsh integrativepediatricsandmedicine.com/about
 // Portraits (public/assets/experts/<id>.webp, 4:5) were taken on 2026-12-22 from public pages, matched by the name or the account on the source. Permission to use them is NOT confirmed yet:
 //   chen medicine.yale.edu | giovannucci nationalgeographic.com.es (credit Harvard T.H. Chan) | phil philsmypharmacist.com
-//   rivera: his company Slack profile photo, cropped (casual, to be replaced by a proper headshot)
+//   rivera: his company Slack profile photo, cropped (casual; he said on 2026-12-23 that he will send a proper one)
 //   simpson TikTok avatar | figura uclahealth.org (cropped above the UCLA Health logo) | melillo thedigitaldept.com | malki TikTok Shop HealthPro card posted on LinkedIn
 //   tran linktr.ee/TheRphreviews avatar | beldini sundala.com (UGC portfolio) | warsh integrativepediatricsandmedicine.com
 // giovannucci, rivera, malki, tran and beldini were AI restored (gemini-nano-banana-2.1) from small or soft files: fine detail is reconstructed, so likeness needs an OK before publishing.
@@ -46,11 +46,11 @@ const SCIENTISTS = [
     details: "A pharmacist and the voice behind Phil's My Pharmacist. He shares First Day with his community.", // pending: bio to confirm with Phil
   },
   {
-    // First Day employee (not a clinician, no "Dr."): added at Drew's request. Title from the company profile, degree and publications from the ResearchGate profile "Nicholas L Rivera".
+    // First Day employee (not a clinician, no "Dr."): added at Drew's request. Credentials and title as Nicholas sent them (2026-12-23), degree details and publications from the ResearchGate profile "Nicholas L Rivera".
     id: 'rivera',
     name: 'Nicholas Rivera',
-    creds: 'MS, Food Science',
-    role: 'Senior Director of Product & Regulatory Affairs, First Day',
+    creds: 'MSc, Food Science',
+    role: 'Sr. Director of Product & Regulatory Affairs, First Day',
     photo: '/assets/experts/rivera.webp',
     details: 'On the First Day team. Holds a master\u2019s degree in Food Science and Human Nutrition from Colorado State University, with research published in peer reviewed journals.',
   },
