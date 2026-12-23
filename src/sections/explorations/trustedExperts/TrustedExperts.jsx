@@ -16,9 +16,10 @@ import './trustedExperts.css';
 // Portraits (public/assets/experts/<id>.webp, 4:5) were taken on 2026-12-22 from public pages, matched by the name or the account on the source. Permission to use them is NOT confirmed yet:
 //   chen medicine.yale.edu | giovannucci nationalgeographic.com.es (credit Harvard T.H. Chan) | phil philsmypharmacist.com
 //   rivera: his company Slack profile photo, cropped (casual; he said on 2026-12-23 that he will send a proper one)
-//   simpson TikTok avatar | figura uclahealth.org (cropped above the UCLA Health logo) | melillo thedigitaldept.com | malki TikTok Shop HealthPro card posted on LinkedIn
-//   tran linktr.ee/TheRphreviews avatar | beldini sundala.com (UGC portfolio) | warsh integrativepediatricsandmedicine.com
-// giovannucci, rivera, malki, tran and beldini were AI restored (gemini-nano-banana-2.1) from small or soft files: fine detail is reconstructed, so likeness needs an OK before publishing.
+//   simpson TikTok avatar | melillo thedigitaldept.com | malki TikTok Shop HealthPro card posted on LinkedIn
+//   tran linktr.ee/TheRphreviews avatar | warsh integrativepediatricsandmedicine.com
+//   figura and beldini: sent by the partner team (2026-12-23). The figura file is named "Generated_Image", so it looks AI generated; it is cropped above the coat embroidery, which misspells the surname.
+// giovannucci, rivera, malki and tran were AI restored (gemini-nano-banana-2.1) from small or soft files: fine detail is reconstructed, so likeness needs an OK before publishing.
 // Anything marked `pending` is NOT confirmed yet.
 const SCIENTISTS = [
   {
@@ -39,8 +40,8 @@ const SCIENTISTS = [
   },
   {
     id: 'phil',
-    name: 'Phil',
-    creds: "Phil's My Pharmacist", // pending: full name and credentials to confirm with Phil
+    name: 'Phil Cowley', // full name from the partner team (2026-12-23)
+    creds: "Phil's My Pharmacist", // pending: credentials to confirm with Phil
     role: 'Pharmacist',
     photo: '/assets/experts/phil.webp',
     details: "A pharmacist and the voice behind Phil's My Pharmacist. He shares First Day with his community.", // pending: bio to confirm with Phil
