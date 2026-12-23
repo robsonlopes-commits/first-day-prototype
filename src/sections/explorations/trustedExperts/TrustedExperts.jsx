@@ -1,18 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Img from '../../../components/Img.jsx';
-import { VERIFIED } from '../../frontrowmdIcons.js';
-import { extImg } from '../../../lib/assets.js';
+import FdInfoModal from '../../../components/FdInfoModal.jsx';
 import './trustedExperts.css';
 
 // EXPLORATION SECTION: "Trusted Experts" for the Home. Built from the ClickUp task "Medical Board Concept for Trust" and the Slack thread about it (2026-12-17 and 18):
 //   * the headline says "experts", never "medical board"
-//   * two kinds of people: the Scientific Advisors (Harvard and Yale) and the experts who recommend First Day (a pharmacist and the clinicians on FrontrowMD)
-//   * no badges on the cards; the details of each person sit behind an info icon that only shows on hover (always visible on touch screens, tap to open)
-//   * a carousel that follows the page grid (the product carousel of the Home: 64px side padding on desktop, 16px on mobile, 4 cards per view, round arrows and dots under the track)
-// Facts come from production. Scientists: src/data/pdpLegacySections.js "Our Scientific Advisors". Clinicians: the FrontrowMD widgets live on firstday.com
-// (qual widget product 4197 for the two pediatricians with their evaluations, the "Clinicians who shared this product" modal for the rest) and the public FrontrowMD profile API
-// (app.thefrontrowhealth.com/api/consumers/provider_profiles/<slug>: specialty, is_doctor, location), all read 2026-12-18.
-// FrontrowMD only stores 100px portraits (no larger version on its CDN or in its API), so the clinician cards use a round avatar at its native size instead of a full photo.
+//   * two kinds of people: our own (the Harvard and Yale Scientific Advisors, a pharmacist and one scientist of the First Day team) and the partners (physicians, pharmacists and a physical therapist who work with First Day)
+//   * no badges on the cards; a tap on a card (plus button in its corner) opens the person in a panel: bottom sheet on mobile (full width photo, drag down to close), centered modal on desktop (the global FdInfoModal)
+//   * name, role and credentials sit inside the photo, over a dark gradient (asked by the owner with the live solution cards as the reference; the one gradient on this section)
+//   * a carousel that follows the page grid (the same edges and gap as the solution cards below, 4 cards per view, round arrows and dots under the track like the product carousel)
+// Facts for the advisors come from production (src/data/pdpLegacySections.js "Our Scientific Advisors").
+// Partners: the two Slack messages with the partner list in group C0CTPKZDU0L (2026-12-22) replaced the FrontrowMD clinicians. Credentials were read the same day from:
+//   simpson drterrysimpson.com/about and his TikTok | figura uclahealth.org provider page and health.usnews.com (search result summaries) | melillo web.uri.edu and his TikTok
+//   malki TikTok @adoseofwellness | tran TikTok @rphreviews and a video label "Paul Tran, RPh" | beldini sundala.com | warsh integrativepediatricsandmedicine.com/about
+// Portraits (public/assets/experts/<id>.webp, 4:5) were taken on 2026-12-22 from public pages, matched by the name or the account on the source. Permission to use them is NOT confirmed yet:
+//   chen medicine.yale.edu | giovannucci nationalgeographic.com.es (credit Harvard T.H. Chan) | phil philsmypharmacist.com
+//   rivera: his company Slack profile photo, cropped (casual, to be replaced by a proper headshot)
+//   simpson TikTok avatar | figura uclahealth.org (cropped above the UCLA Health logo) | melillo thedigitaldept.com | malki TikTok Shop HealthPro card posted on LinkedIn
+//   tran linktr.ee/TheRphreviews avatar | beldini sundala.com (UGC portfolio) | warsh integrativepediatricsandmedicine.com
+// giovannucci, rivera, malki, tran and beldini were AI restored (gemini-nano-banana-2.1) from small or soft files: fine detail is reconstructed, so likeness needs an OK before publishing.
 // Anything marked `pending` is NOT confirmed yet.
 const SCIENTISTS = [
   {
@@ -20,8 +26,7 @@ const SCIENTISTS = [
     name: 'Dr. Lei Chen',
     creds: 'MD, MHS',
     role: 'Pediatrician, Yale University',
-    photo: '/assets/experts/chen.jpg',
-    pos: '50% 38%',
+    photo: '/assets/experts/chen.webp',
     details: 'A pediatrician at Yale University. He earned his medical degree at New York University in 1997 and a Master of Health Science at the Yale School of Medicine in 2010.',
   },
   {
@@ -29,8 +34,7 @@ const SCIENTISTS = [
     name: 'Dr. Ed Giovannucci',
     creds: 'MD, MPH, ScD',
     role: 'Professor of Nutrition and Epidemiology, Harvard',
-    photo: '/assets/experts/ed.jpg',
-    pos: '50% 40%',
+    photo: '/assets/experts/giovannucci.webp',
     details: 'A professor of Nutrition and Epidemiology at Harvard. He earned his medical degree at the University of Pittsburgh in 1984, then spent 8 years at Harvard on his Doctor of Science degree.',
   },
   {
@@ -38,89 +42,79 @@ const SCIENTISTS = [
     name: 'Phil',
     creds: "Phil's My Pharmacist", // pending: full name and credentials to confirm with Phil
     role: 'Pharmacist',
-    photo: '/assets/experts/phil.jpg',
-    pos: '50% 30%',
+    photo: '/assets/experts/phil.webp',
     details: "A pharmacist and the voice behind Phil's My Pharmacist. He shares First Day with his community.", // pending: bio to confirm with Phil
+  },
+  {
+    // First Day employee (not a clinician, no "Dr."): added at Drew's request. Title from the company profile, degree and publications from the ResearchGate profile "Nicholas L Rivera".
+    id: 'rivera',
+    name: 'Nicholas Rivera',
+    creds: 'MS, Food Science',
+    role: 'Senior Director of Product & Regulatory Affairs, First Day',
+    photo: '/assets/experts/rivera.webp',
+    details: 'On the First Day team. Holds a master\u2019s degree in Food Science and Human Nutrition from Colorado State University, with research published in peer reviewed journals.',
   },
 ];
 
-const where = (c) => `Pediatrician in ${c}.`;
-const SHARES = 'Shares First Day with patients on FrontrowMD';
-const NETWORK = 'Shares First Day with patients on FrontrowMD, an independent platform. Clinicians are never compensated for sharing.';
-const EVAL = 'Evaluated the Kids\u2019 Multi on FrontrowMD. Clinicians can receive product samples and are never compensated to submit evaluations.';
-const CLINICIANS = [
-  { id: 'caputo', name: 'Dr. Enza Caputo', creds: 'MD', role: 'Pediatrics, 37 years in practice', img: 'qp5jngl05tsjlwbi65fhg1swj8os', says: '\u201CKids daily multivitamin made with easily absorbable nutrients\u201D', details: `Pediatrician with 37 years in practice. ${EVAL}` },
-  { id: 'nikolaidis', name: 'Dr. Andreas Nikolaidis', creds: 'MD', role: 'Pediatrics, 30 years in practice', img: '5xb6ex7x00p07wwhzprtmp018055', says: '\u201CSuperfood blend supports nutrient intake for healthy growth and development\u201D', details: `Pediatrician with 30 years in practice. ${EVAL}` },
-  { id: 'jassey', name: 'Dr. Jonathan Jassey', creds: 'Pediatrician', role: 'Dix Hills, NY', img: 'jgsl01mi7a7e9lg1x6m43i59je9i', says: SHARES, details: `${where('Dix Hills, NY')} ${NETWORK}` },
-  { id: 'garcia', name: 'Dr. Alicia Rodriguez Garcia', creds: 'Pediatrician', role: 'Panama City Beach, FL', img: 'xoji8pwr7w1bq5scq4ysmzjbhhp2', says: SHARES, details: `${where('Panama City Beach, FL')} ${NETWORK}` },
-  { id: 'friedman', name: 'Dr. Traci Friedman', creds: 'Pediatrician', role: 'West Hartford, CT', img: 'bwqjg55boo0kl6l5dcs076w06vt4', says: SHARES, details: `${where('West Hartford, CT')} ${NETWORK}` },
-  { id: 'kholwadwala', name: 'Dr. Priya Kholwadwala', creds: 'Pediatrician', role: 'Long Island City, NY', img: 'sjf4b07u7o0hilu5ispjbiq1qk8d', says: SHARES, details: `${where('Long Island City, NY')} ${NETWORK}` },
-  { id: 'hull', name: 'Dr. Jane Hull', creds: 'Pediatrician', role: 'Culpeper, VA', img: 'zhskjfjm9ubbfy1xyn0wc0a2tbgv', says: SHARES, details: `${where('Culpeper, VA')} ${NETWORK}` },
-  { id: 'zhao', name: 'Dr. Wenying Zhao', creds: 'Pediatrician', role: 'Tampa, FL', img: '3yhp5q1dmuzyb5shp46a1trqzwi5', says: SHARES, details: `${where('Tampa, FL')} ${NETWORK}` },
-  { id: 'glass', name: 'Dr. Rachel Glass', creds: 'Pediatrician', role: 'Alma, GA', img: 'gx3szj1x2z744796y6yx6rsarz4b', says: SHARES, details: `${where('Alma, GA')} ${NETWORK}` },
+// Partners. No per card disclosure line (owner decision, 2026-12-22); the subtitle says they partner with First Day. No quotes: nothing here was said by them about First Day.
+// Order: malki and beldini go last because their photos are the most casual (owner decision, 2026-12-22).
+// Status on the Slack list: simpson past, warsh inactive, melillo upcoming, the others active. Confirm each before publishing.
+const PARTNERS = [
+  { id: 'simpson', name: 'Dr. Terry Simpson', creds: 'MD, FACS', role: 'Weight Loss Surgeon', photo: '/assets/experts/simpson.webp', details: 'Physician, research scientist and weight loss surgeon. Studied medicine at the University of Chicago and is a Fellow of the American College of Surgeons.' },
+  { id: 'figura', name: 'Dr. Myro Figura', creds: 'MD', role: 'Anesthesiologist', photo: '/assets/experts/figura.webp', details: 'Board certified anesthesiologist with a medical degree from Rutgers Robert Wood Johnson Medical School. Known online as Doctor Myro.' },
+  { id: 'melillo', name: 'Dr. Ethan Melillo', creds: 'PharmD', role: 'Pharmacist', photo: '/assets/experts/melillo.webp', details: 'Pharmacist and University of Rhode Island pharmacy alum, class of 2017. Known online as MillennialRx for making medicine and skincare simple.' },
+  { id: 'tran', name: 'Paul Tran', creds: 'RPh', role: 'Pharmacist', photo: '/assets/experts/tran.webp', details: 'Licensed pharmacist with more than 18 years of experience, known online as RPhReviews.' },
+  { id: 'warsh', name: 'Dr. Joel \u201CGator\u201D Warsh', creds: 'MD', role: 'Pediatrician', photo: '/assets/experts/warsh.webp', details: 'Board certified pediatrician and founder of Integrative Pediatrics and Medicine in Los Angeles. Medical degree from Thomas Jefferson.' },
+  { id: 'malki', name: 'Riva Malki', creds: 'PharmD', role: 'Pharmacist', photo: '/assets/experts/malki.webp', details: 'Pharmacist and health and wellness creator, known online as A Dose of Wellness.' },
+  { id: 'beldini', name: 'Dr. Bianca Beldini', creds: 'DPT, MSOM, LAc', role: 'Physical Therapist and Acupuncturist', photo: '/assets/experts/beldini.webp', details: 'Doctor of Physical Therapy and acupuncturist, working in health and wellness since 1997. Founder of Sundala Wellness in New York.' },
 ];
 
 const ARROW_PREV = <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const ARROW_NEXT = <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-const INFO = <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M10 9v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /><circle cx="10" cy="6.2" r="1.1" fill="currentColor" /></svg>;
+const PLUS = <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
 
-// Info icon: only appears when the card is hovered or focused (always visible on touch screens, where there is no hover). Hover or focus on the icon, or a tap, opens the text over the top of the photo.
-function InfoTip({ id, text }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className={`te-info${open ? ' is-open' : ''}`} onMouseLeave={() => setOpen(false)}>
-      <button type="button" className="te-info__btn" aria-label="More information" aria-expanded={open} aria-describedby={`te-tip-${id}`} onClick={() => setOpen((o) => !o)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)} onMouseEnter={() => setOpen(true)}>
-        <span className="te-info__dot">{INFO}</span>
-      </button>
-      <p id={`te-tip-${id}`} role="tooltip" className="te-info__tip">{text}</p>
-    </div>
-  );
-}
-
-function Info({ name, creds, role }) {
-  return (
-    <div className="te-card__info">
-      <p className="te-card__name">{name}</p>
-      <p className="te-card__creds">{creds}</p>
-      <p className="te-card__role">{role}</p>
-    </div>
-  );
-}
-
-function ScientistCard({ e }) {
+// Photo card with the text inside it, over a dark overlay (same look as the solution cards of the live site). CSS puts the role above the name; reading order stays name first.
+function ExpertCard({ e, onOpen }) {
   return (
     <li className="te-card">
       <div className="te-card__photo">
-        <Img src={e.photo} alt={`${e.name}, ${e.role}`} style={{ objectPosition: e.pos }} loading="lazy" />
-        <InfoTip id={e.id} text={e.details} />
+        <Img src={e.photo} alt="" loading="lazy" />
+        <div className="te-card__info">
+          <p className="te-card__name">{e.name}</p>
+          <p className="te-card__role">{e.role}</p>
+          <p className="te-card__creds">{e.creds}</p>
+        </div>
+        <button type="button" className="te-card__open" aria-label={`About ${e.name}`} aria-haspopup="dialog" onClick={(ev) => onOpen(e, ev.currentTarget)}>
+          <span className="te-card__plus">{PLUS}</span>
+        </button>
       </div>
-      <Info {...e} />
     </li>
   );
 }
 
-function ClinicianCard({ c }) {
+// What the panel shows about one person. It lives inside FdInfoModal, which is portaled on <body>, so its styles are scoped to #fd-info-modal.te-sheet.
+function ExpertDetails({ e }) {
   return (
-    <li className="te-card">
-      <div className="te-card__photo te-cl">
-        <Img className="te-cl__avatar" src={extImg(`assets.app.thefrontrowhealth.com/${c.img}`)} alt={c.name} loading="lazy" />
-        <p className="te-cl__verified"><span className="te-cl__check" dangerouslySetInnerHTML={{ __html: VERIFIED }} />Verified clinician</p>
-        <p className="te-cl__says">{c.says}</p>
-        <InfoTip id={c.id} text={c.details} />
+    <div className="te-sheet__layout">
+      <div className="te-sheet__photo"><Img src={e.photo} alt={e.name} draggable={false} /></div>
+      <div className="te-sheet__text">
+        <p className="te-sheet__role">{e.role}</p>
+        <h3 className="te-sheet__name">{e.name}</h3>
+        <p className="te-sheet__creds">{e.creds}</p>
+        <p className="te-sheet__details">{e.details}</p>
       </div>
-      <Info name={c.name} creds={c.creds} role={c.role} />
-    </li>
+    </div>
   );
 }
 
 // Same behavior as the product carousel of the Home: round arrows, dots, scroll by one page. State only changes when a value really changes.
 function useCarouselNav(trackRef) {
   const [nav, setNav] = useState({ prev: true, next: false, dots: 0, active: 0 });
-  const GAP = 12;
+  const gapOf = (t) => parseFloat(getComputedStyle(t).columnGap) || 0; // the gap differs per screen size
   const update = useCallback(() => {
     const t = trackRef.current;
     if (!t) return;
-    const page = t.clientWidth + GAP;
+    const page = t.clientWidth + gapOf(t);
     const max = t.scrollWidth - t.clientWidth;
     const dots = max <= 2 ? 0 : Math.ceil(max / page) + 1;
     let active = t.scrollLeft >= max - 5 ? dots - 1 : Math.round(t.scrollLeft / page);
@@ -134,25 +128,28 @@ function useCarouselNav(trackRef) {
     window.addEventListener('resize', update);
     return () => { t.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [trackRef, update]);
-  const goTo = (i) => { const t = trackRef.current; t.scrollTo({ left: Math.max(0, Math.min(i * (t.clientWidth + GAP), t.scrollWidth - t.clientWidth)), behavior: 'smooth' }); };
-  const scrollBy = (dir) => { const t = trackRef.current; goTo(Math.round(t.scrollLeft / (t.clientWidth + GAP)) + dir); }; // by page index, so two quick clicks never land between pages
+  const goTo = (i) => { const t = trackRef.current; t.scrollTo({ left: Math.max(0, Math.min(i * (t.clientWidth + gapOf(t)), t.scrollWidth - t.clientWidth)), behavior: 'smooth' }); };
+  const scrollBy = (dir) => { const t = trackRef.current; goTo(Math.round(t.scrollLeft / (t.clientWidth + gapOf(t))) + dir); }; // by page index, so two quick clicks never land between pages
   return { nav, scrollBy, goTo };
 }
 
 export default function TrustedExperts() {
   const trackRef = useRef(null);
   const { nav, scrollBy, goTo } = useCarouselNav(trackRef);
+  const [person, setPerson] = useState(null);
+  const opener = useRef(null);
+  const openPerson = (e, button) => { opener.current = button; setPerson(e); };
+  const closePerson = useCallback(() => { setPerson(null); opener.current?.focus({ preventScroll: true }); }, []);
   return (
     <section className="te" aria-labelledby="te-title">
       <div className="te__wrap">
         <div className="te__head">
-          <span className="te-eyebrow">Trusted Experts</span>
           <h2 id="te-title" className="te__title">Experts Who Stand Behind <strong>First Day</strong></h2>
-          <p className="te__sub">Harvard and Yale scientists guide how we formulate. Pharmacists and clinicians recommend what they trust.</p>
+          <p className="te__sub">Harvard and Yale scientists guide our formulas. Partner experts share them.</p>
         </div>
         <ul className="te__track" ref={trackRef} aria-label="Experts who stand behind First Day">
-          {SCIENTISTS.map((e) => <ScientistCard key={e.id} e={e} />)}
-          {CLINICIANS.map((c) => <ClinicianCard key={c.id} c={c} />)}
+          {SCIENTISTS.map((e) => <ExpertCard key={e.id} e={e} onOpen={openPerson} />)}
+          {PARTNERS.map((e) => <ExpertCard key={e.id} e={e} onOpen={openPerson} />)}
         </ul>
         <div className="te__nav" aria-label="Carousel navigation">
           <button type="button" className={`te__arrow${nav.prev ? ' disabled' : ''}`} aria-label="View previous experts" aria-disabled={nav.prev} onClick={() => scrollBy(-1)}>{ARROW_PREV}</button>
@@ -162,6 +159,9 @@ export default function TrustedExperts() {
           <button type="button" className={`te__arrow${nav.next ? ' disabled' : ''}`} aria-label="View next experts" aria-disabled={nav.next} onClick={() => scrollBy(1)}>{ARROW_NEXT}</button>
         </div>
       </div>
+      <FdInfoModal className="te-sheet" motion="soft" dragToClose open={!!person} onClose={closePerson} product={person ? { title: person.name } : null}>
+        {person && <ExpertDetails e={person} />}
+      </FdInfoModal>
     </section>
   );
 }

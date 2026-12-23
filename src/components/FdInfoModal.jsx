@@ -10,11 +10,13 @@ import './fdInfoModal.css';
 // and footer = { label, onClick } for the sticky button under the content ("Choose the 2 Pack"). defaultTab = the index the tabs open on.
 // motion="up": the panel always moves in from the bottom (the default drawer comes from the right on desktop), slower and softer.
 // motion="soft": the default places (bottom sheet on mobile, drawer from the right on desktop), with the same slower and softer ease.
+// children replaces the product layout with custom content (product then only gives the dialog its title); className goes on the dialog so that content can restyle the panel.
+// dragToClose: on phones the sheet follows the finger (or the mouse) when pulled down and closes past 100px or with a quick flick. Its content only takes over once it is scrolled to the top.
 // Rendered in a portal on <body> (#fd-info-modal) like the theme shell; Escape / overlay / X close it.
 const MAX_IMAGES = 6;
 const money = (cents) => `$${((Number(cents) || 0) / 100).toFixed(2)}`;
 
-export default function FdInfoModal({ open, onClose, product, offer, onAdd, addLabel = 'Add to cart', tabs, footer, defaultTab = 0, motion }) {
+export default function FdInfoModal({ open, onClose, product, offer, onAdd, addLabel = 'Add to cart', tabs, footer, defaultTab = 0, motion, className, children, dragToClose }) {
   const [mounted, setMounted] = useState(false);
   const [state, setState] = useState('closed');
   const [index, setIndex] = useState(0);
@@ -25,21 +27,37 @@ export default function FdInfoModal({ open, onClose, product, offer, onAdd, addL
   const lastOffer = useRef(null);
   const trackRef = useRef(null);
   const closeRef = useRef(null);
+  const panelRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const lastChildren = useRef(null);
+  const lastClassName = useRef(className);
+  if (children) { lastChildren.current = children; lastClassName.current = className; }
   const cur = tabs && tabs.length ? (tabs[tab] || tabs[0]) : null;
   if (cur) { last.current = cur.product; lastOffer.current = cur.offer; }
   else if (product) { last.current = product; lastOffer.current = offer; }
   if (cur || product) { lastTabs.current = cur ? tabs : null; lastFooter.current = footer || null; }
 
   useEffect(() => {
-    if (open) {
-      setMounted(true); setIndex(0); setTab(defaultTab);
-      const raf = requestAnimationFrame(() => requestAnimationFrame(() => setState('open')));
-      return () => cancelAnimationFrame(raf);
-    }
+    if (open) { setMounted(true); setIndex(0); setTab(defaultTab); return undefined; }
     setState('closed');
     const t = setTimeout(() => setMounted(false), motion ? 440 : 320);
     return () => clearTimeout(t);
   }, [open]);
+  // The panel only moves in once it is in the page, its photo is decoded (200ms at most) and a frame of it was drawn off screen.
+  // Counting frames from before it existed let it sometimes show up already open, with no motion.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!open || !mounted || !panel) return undefined;
+    let live = true; let raf = 0; let wait = 0;
+    const photos = [...panel.querySelectorAll('img:not([loading="lazy"])')].map((img) => (img.decode ? img.decode().catch(() => {}) : null));
+    Promise.race([Promise.all(photos), new Promise((done) => { wait = setTimeout(done, 200); })]).then(() => {
+      if (!live) return;
+      panel.getBoundingClientRect(); // computes the off screen position the motion starts from
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setState('open')); });
+    });
+    return () => { live = false; clearTimeout(wait); cancelAnimationFrame(raf); };
+  }, [open, mounted]);
   useEffect(() => {
     document.body.classList.toggle('fd-info-modal-open', open);
     if (open && state === 'open' && closeRef.current) closeRef.current.focus({ preventScroll: true });
@@ -52,6 +70,52 @@ export default function FdInfoModal({ open, onClose, product, offer, onAdd, addL
     return () => document.removeEventListener('keydown', onKey, true);
   }, [open, onClose]);
   useEffect(() => { if (trackRef.current) trackRef.current.scrollLeft = 0; setIndex(0); }, [cur ? cur.id : product && product.title]);
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!dragToClose || !open || !mounted || !panel) return undefined;
+    const overlay = panel.previousElementSibling;
+    const content = panel.querySelector('.fd-info-modal__content');
+    const reset = () => { panel.style.transition = ''; panel.style.transform = ''; overlay.style.transition = ''; overlay.style.opacity = ''; };
+    reset(); // a sheet dragged away and opened again must not keep the old position
+    let from = null; let dy = 0; let dragging = false; let last = null; let speed = 0;
+    const start = (x, y) => { if (window.matchMedia('(max-width: 749px)').matches) { from = { x, y }; dy = 0; dragging = false; speed = 0; last = { y, t: performance.now() }; } };
+    const move = (x, y) => {
+      if (!from) return false;
+      if (!dragging) {
+        if (y - from.y < 6 || y - from.y < Math.abs(x - from.x) || content.scrollTop > 0) return false;
+        dragging = true; from = { x, y };
+        panel.style.transition = 'none'; overlay.style.transition = 'none';
+      }
+      const now = performance.now();
+      if (now > last.t) speed = (y - last.y) / (now - last.t);
+      last = { y, t: now };
+      dy = Math.max(0, y - from.y);
+      panel.style.transform = `translateY(${dy}px)`;
+      overlay.style.opacity = String(0.5 * (1 - Math.min(dy / panel.offsetHeight, 1)));
+      return true;
+    };
+    const end = () => {
+      const was = dragging;
+      from = null; dragging = false;
+      if (!was) return;
+      panel.style.transition = ''; overlay.style.transition = '';
+      if (dy > 100 || (dy > 30 && speed > 0.5)) { panel.style.transform = 'translateY(100%)'; overlay.style.opacity = '0'; onCloseRef.current(); } else { panel.style.transform = ''; overlay.style.opacity = ''; }
+    };
+    const touchStart = (e) => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); };
+    const touchMove = (e) => { if (move(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); };
+    const mouseMove = (e) => { move(e.clientX, e.clientY); };
+    const mouseUp = () => { window.removeEventListener('pointermove', mouseMove); window.removeEventListener('pointerup', mouseUp); end(); };
+    const mouseDown = (e) => { if (e.pointerType === 'touch' || e.button !== 0) return; start(e.clientX, e.clientY); window.addEventListener('pointermove', mouseMove); window.addEventListener('pointerup', mouseUp); };
+    panel.addEventListener('touchstart', touchStart, { passive: true });
+    panel.addEventListener('touchmove', touchMove, { passive: false });
+    panel.addEventListener('touchend', end);
+    panel.addEventListener('touchcancel', end);
+    panel.addEventListener('pointerdown', mouseDown);
+    return () => {
+      panel.removeEventListener('touchstart', touchStart); panel.removeEventListener('touchmove', touchMove); panel.removeEventListener('touchend', end); panel.removeEventListener('touchcancel', end);
+      panel.removeEventListener('pointerdown', mouseDown); window.removeEventListener('pointermove', mouseMove); window.removeEventListener('pointerup', mouseUp);
+    };
+  }, [dragToClose, open, mounted]);
 
   const p = (cur && cur.product) || product || last.current;
   const tabList = cur ? tabs : (product ? null : lastTabs.current);
@@ -68,9 +132,9 @@ export default function FdInfoModal({ open, onClose, product, offer, onAdd, addL
   const hasCompare = shownOffer && shownOffer.compare && shownOffer.compare > shownOffer.price;
 
   return createPortal(
-    <div id="fd-info-modal" role="dialog" aria-modal="true" aria-hidden={!open} data-state={state} className={`${tabList ? 'has-tabs ' : ''}${shownFooter ? 'has-footer ' : ''}${motion === 'up' ? 'fd-info-modal--up' : motion === 'soft' ? 'fd-info-modal--soft' : ''}`.trim() || undefined} aria-label={`${p.title} information`}>
+    <div id="fd-info-modal" role="dialog" aria-modal="true" aria-hidden={!open} data-state={state} className={`${tabList ? 'has-tabs ' : ''}${shownFooter ? 'has-footer ' : ''}${motion === 'up' ? 'fd-info-modal--up' : motion === 'soft' ? 'fd-info-modal--soft' : ''} ${lastClassName.current || ''}`.trim() || undefined} aria-label={`${p.title} information`}>
       <div className="fd-info-modal__overlay" data-fd-info-modal-close tabIndex={-1} onClick={onClose} />
-      <div className="fd-info-modal__panel" role="document">
+      <div className="fd-info-modal__panel" role="document" ref={panelRef}>
         <span className="fd-info-modal__grabber" aria-hidden="true" />
         <div className="fd-info-modal__head">
           <div className="fd-info-modal__tabs" role="tablist" hidden={!tabList}>
@@ -83,6 +147,7 @@ export default function FdInfoModal({ open, onClose, product, offer, onAdd, addL
           </button>
         </div>
         <div className="fd-info-modal__content">
+          {children || lastChildren.current || (
           <div className="fd-info-modal__product">
             <div className="fd-info-modal__gallery">
               <div className="fd-info-modal__track" ref={trackRef} onScroll={onScroll}>
@@ -121,6 +186,7 @@ export default function FdInfoModal({ open, onClose, product, offer, onAdd, addL
               ) : null}
             </div>
           </div>
+          )}
         </div>
         {shownFooter ? (
           <div className="fd-info-modal__footer">

@@ -8,3 +8,6 @@ reference/
 .env
 .env.*
 !.env.example
+
+# expert portraits before AI restoration, local only
+reference/expert-originals/
