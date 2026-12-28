@@ -1,0 +1,52 @@
+/* Header of /explorations/navbar-overlay, scoped to .navbar-overlay-header. First the Bundle Builder card that is
+   live on firstday.com (2026-12-28) and missing from the shared header, then the overlay. */
+.navbar-overlay-header .mobile-nav-v3__banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 112px; margin-bottom: 24px; padding: 16px; border-radius: var(--mnv3-radius-md); background-color: var(--nav-banner-background-color, var(--mnv3-surface-light)); overflow: hidden; text-decoration: none; color: inherit; }
+.navbar-overlay-header .mobile-nav-v3__banner-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.navbar-overlay-header .mobile-nav-v3__banner-text,
+.navbar-overlay-header .mobile-nav-v3__banner-btn { position: relative; }
+.navbar-overlay-header .mobile-nav-v3__banner-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.navbar-overlay-header .mobile-nav-v3__banner-heading { font-size: 18px; font-weight: 500; line-height: 1.25; text-transform: capitalize; color: var(--nav-banner-heading-color, var(--mnv3-text-primary)); }
+.navbar-overlay-header .mobile-nav-v3__banner-heading p { margin: 0; }
+.navbar-overlay-header .mobile-nav-v3__banner-offer { margin: 0; padding: 4px 8px; border-radius: var(--mnv3-radius-sm); background: rgba(0, 0, 0, 0.5); color: #ffffff; font-size: 12px; font-weight: 500; line-height: 1.3; text-transform: uppercase; }
+.navbar-overlay-header .mobile-nav-v3__banner-btn { flex-shrink: 0; padding: 10px 16px; border-radius: var(--mnv3-radius-full); background: var(--mnv3-accent-blue); color: #ffffff; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; }
+
+/* THE IDEA OF THIS EXPLORATION: with a desktop menu open, header and menu are solid white and a dark, see-through
+   overlay covers the rest of the page below them. It replaces the frosted 90% white dropdown of production.
+   On phones the menu drawer is already solid white over a dark overlay. */
+@media screen and (min-width: 990px) {
+  .navbar-overlay-header .desktop-nav-v3__dropdown,
+  .navbar-overlay-header .desktop-nav-v3__dropdown.is-active { background-color: #ffffff; }
+
+  /* Product cards take the grey border of the category buttons; hover stays blue, as on those buttons. */
+  .navbar-overlay-header .desktop-nav-v3__product-card { border-color: rgba(0, 0, 0, 0.05); }
+  .navbar-overlay-header .desktop-nav-v3__product-card:hover { border-color: var(--dnv3-accent-blue); }
+  /* A very light grey behind the cut-out product pictures, instead of the light blue. */
+  .navbar-overlay-header .desktop-nav-v3__product-image img { background: var(--color-surface-card, #fafafa); }
+
+  .navbar-overlay-header .header-wrapper-container-nav-bar::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 99; /* one under the dropdowns (100) */
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .navbar-overlay-header .header-wrapper-container-nav-bar:has(.desktop-nav-v3__dropdown.is-active)::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-overlay-header .header-wrapper-container-nav-bar::after { transition: none; }
+}
+
+/* The desktop card takes its colors from the card itself (the shared rule has no override for them). */
+.navbar-overlay-header .desktop-nav-v3__banner { background-color: var(--nav-banner-background-color, #f2fbff); }
+.navbar-overlay-header .desktop-nav-v3__banner-heading { color: var(--nav-banner-heading-color, var(--dnv3-text-primary)); }

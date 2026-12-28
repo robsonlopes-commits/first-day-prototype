@@ -12,7 +12,7 @@ const Arrow = () => (
   </svg>
 );
 
-export default function MobileMenuDrawer({ open, onClose }) {
+export default function MobileMenuDrawer({ open, onClose, families = navFamilies, categories = navCategories, banner }) {
   const drawerRef = useRef(null);
   const [learnOpen, setLearnOpen] = useState(false);
 
@@ -54,10 +54,20 @@ export default function MobileMenuDrawer({ open, onClose }) {
 
                   <div className="mobile-nav-v3__content">
                     <div>
+                      {banner && (
+                        <SiteLink href={banner.url} className="mobile-nav-v3__banner" style={{ '--nav-banner-background-color': '#292929', '--nav-banner-heading-color': '#ffffff' }} onClick={onClose}>
+                          <img src={banner.image} alt="" width="540" height="540" loading="lazy" className="mobile-nav-v3__banner-image" />
+                          <div className="mobile-nav-v3__banner-text">
+                            <div className="mobile-nav-v3__banner-heading"><p>{banner.heading}</p></div>
+                            <p className="mobile-nav-v3__banner-offer"><span>{banner.offer}</span></p>
+                          </div>
+                          <span className="mobile-nav-v3__banner-btn">{banner.button}</span>
+                        </SiteLink>
+                      )}
                       <div className="mobile-nav-v3__section">
                         <h3 className="mobile-nav-v3__section-title">Shop By Category</h3>
                         <div className="mobile-nav-v3__list">
-                          {navCategories.map((c) => (
+                          {categories.map((c) => (
                             <SiteLink key={c.title} href={c.url} className="mobile-nav-v3__category-item">
                               <div className="mobile-nav-v3__category-image"><Img src={c.image} alt={c.title} width="44" height="44" loading="lazy" /></div>
                               <div className="mobile-nav-v3__category-content"><span className="mobile-nav-v3__category-title">{c.title}</span></div>
@@ -69,7 +79,7 @@ export default function MobileMenuDrawer({ open, onClose }) {
                       <div className="mobile-nav-v3__section">
                         <h3 className="mobile-nav-v3__section-title">Shop By Family Member</h3>
                         <div className="mobile-nav-v3__list">
-                          {navFamilies.map((f) => (
+                          {families.map((f) => (
                             <SiteLink key={f.id} href={f.url} className="mobile-nav-v3__family-item">
                               <div className="mobile-nav-v3__family-image">
                                 {f.image ? (

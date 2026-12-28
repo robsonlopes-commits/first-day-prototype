@@ -100,9 +100,10 @@ function MenuItem({ title, url, dropdown, active, onEnter, onLeave, onFocus, onK
   );
 }
 
-export default function Header() {
+// families / categories / banner: optional menu content, so an exploration can show another menu on its own route.
+export default function Header({ families = navFamilies, categories, banner }) {
   const [active, setActive] = useState(null); // 'shop' | 'learn' | null
-  const [family, setFamily] = useState((navFamilies.find((f) => f.openByDefault) || navFamilies[0]).id);
+  const [family, setFamily] = useState((families.find((f) => f.openByDefault) || families[0]).id);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileHidden, setMobileHidden] = useState(false);
   const openTimer = useRef(null);
@@ -211,7 +212,7 @@ export default function Header() {
               <div className="desktop-nav-v3__dropdown-inner desktop-nav-v3__dropdown-inner--mega">
                 <div className="desktop-nav-v3__mega">
                   <div className="desktop-nav-v3__mega-families" role="tablist" aria-label="Shop by family member">
-                    {navFamilies.map((f) => (
+                    {families.map((f) => (
                       <SiteLink
                         key={f.id}
                         href={f.url}
@@ -235,7 +236,7 @@ export default function Header() {
                     ))}
                   </div>
                   <div className="desktop-nav-v3__mega-products">
-                    {navFamilies.map((f) => (
+                    {families.map((f) => (
                       <div key={f.id} className={`desktop-nav-v3__family-panel${family === f.id ? ' is-active' : ''}`} role="tabpanel">
                         <h3 className="desktop-nav-v3__family-panel-title">
                           <span className="desktop-nav-v3__family-panel-name">{f.title}</span>
@@ -247,6 +248,19 @@ export default function Header() {
                       </div>
                     ))}
                   </div>
+                  {banner && (
+                    <div className="desktop-nav-v3__mega-banner">
+                      <SiteLink
+                        href={banner.url}
+                        className="desktop-nav-v3__banner"
+                        style={{ '--nav-banner-image': `url(${banner.image})`, '--nav-banner-background-color': '#292929', '--nav-banner-heading-color': '#ffffff' }}
+                      >
+                        <div className="desktop-nav-v3__banner-heading"><p>{banner.heading}</p></div>
+                        <p className="desktop-nav-v3__banner-offer"><span>{banner.offer}</span></p>
+                        <span className="desktop-nav-v3__banner-btn">{banner.button}</span>
+                      </SiteLink>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -284,7 +298,7 @@ export default function Header() {
           </div>
         </div>
       </div>
-      <MobileMenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} families={families} categories={categories} banner={banner} />
     </>
   );
 }
